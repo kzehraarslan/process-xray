@@ -183,3 +183,5 @@ cython_debug/
 # Exclude raw and processed datasets from version control
 /data/raw/
 /data/processed/
+# macOS system files
+.DS_Store
