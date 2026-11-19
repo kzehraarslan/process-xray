@@ -7,13 +7,13 @@ Models:
     - Random Forest
 
 Evaluation:
-    - Chronological train / validation / test split
-    - PR-AUC (Average Precision)
-    - ROC-AUC
-    - Precision, Recall, F1
-    - Precision@Top10%
+    - Chronological train/validation/test split
+    - Label availability checks
+    - Case-level isolation
+    - PR-AUC, ROC-AUC, F1, Precision@10%
 
-The test set is used only after model selection.
+Model selection uses validation data only.
+The test set remains untouched until final evaluation.
 """
 
 import json
@@ -40,7 +40,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 # ==========================================================
-# 1. CONFIGURATION
+# CONFIGURATION
 # ==========================================================
 
 RANDOM_STATE = 42
@@ -50,29 +50,22 @@ MODEL_PATH = Path("data/processed/best_baseline_model.joblib")
 METRICS_PATH = Path("reports/ml_baseline_metrics.json")
 
 TARGET_COLUMN = "label_future_event"
-
-METADATA_COLUMNS = [
-    "case_id",
-    "group_id",
-    "case_start_time",
-    "prediction_time",
-    "prefix_length",
-]
+LABEL_TIME_COLUMN = "label_available_time"
 
 TRAIN_RATIO = 0.70
 VALIDATION_RATIO = 0.15
 
 
 # ==========================================================
-# 2. DATA LOADING AND VALIDATION
+# DATA LOADING
 # ==========================================================
 
-def load_dataset(path: Path = DATA_PATH) -> pd.DataFrame:
-    """Load and validate the feature dataset."""
+def load_dataset(path=DATA_PATH):
+    """Load dataset and validate its basic structure."""
 
     if not path.exists():
         raise FileNotFoundError(
-            f"Feature dataset not found: {path}"
+            f"Dataset not found: {path}"
         )
 
     df = pd.read_parquet(path)
@@ -80,80 +73,76 @@ def load_dataset(path: Path = DATA_PATH) -> pd.DataFrame:
     if df.empty:
         raise ValueError("Dataset is empty.")
 
-    required_columns = {
-        TARGET_COLUMN,
+    required = {
         "case_id",
         "group_id",
         "prediction_time",
+        TARGET_COLUMN,
     }
 
-    missing = required_columns - set(df.columns)
+    missing = required - set(df.columns)
 
     if missing:
         raise ValueError(
-            f"Missing required columns: {sorted(missing)}"
+            f"Missing columns: {sorted(missing)}"
         )
 
-    if df[list(required_columns)].isna().any().any():
+    if df[list(required)].isna().any().any():
         raise ValueError(
             "Required columns contain missing values."
         )
 
     if not df[TARGET_COLUMN].isin([0, 1]).all():
         raise ValueError(
-            "Target column must contain only 0 and 1."
+            "Target must contain only binary labels."
         )
 
-    # The current design has exactly one prefix per case.
     if df["case_id"].duplicated().any():
         raise ValueError(
             "Duplicate case IDs found. "
-            "Multi-prefix datasets require grouped splitting."
+            "Current pipeline expects one prefix per case."
         )
 
     df["prediction_time"] = pd.to_datetime(
         df["prediction_time"],
-        errors="coerce",
         utc=True,
+        errors="coerce",
     )
 
     if df["prediction_time"].isna().any():
         raise ValueError(
-            "Invalid prediction timestamps found."
+            "Invalid prediction timestamps."
         )
 
     df[TARGET_COLUMN] = df[TARGET_COLUMN].astype(int)
 
     print(f"Loaded cases: {len(df):,}")
-    print(f"Positive cases: {df[TARGET_COLUMN].sum():,}")
     print(f"Positive rate: {df[TARGET_COLUMN].mean():.2%}")
 
     return df
 
 
 # ==========================================================
-# 3. FEATURE SELECTION
+# FEATURE SELECTION
 # ==========================================================
 
-def prepare_features(
-    df: pd.DataFrame,
-) -> tuple[pd.DataFrame, pd.Series]:
-    """Separate model features and labels."""
+def prepare_features(df):
+    """Select model features without metadata or labels."""
 
     feature_columns = [
-        column
-        for column in df.columns
-        if column.startswith(("featA_", "featB_"))
+        col for col in df.columns
+        if col.startswith(("featA_", "featB_"))
     ]
 
     if not feature_columns:
-        raise ValueError("No model features found.")
+        raise ValueError(
+            "No model features found."
+        )
 
     X = df[feature_columns].copy()
-    y = df[TARGET_COLUMN].copy()
-
-    # Prevent numerical issues during preprocessing.
     X = X.replace([np.inf, -np.inf], np.nan)
+
+    y = df[TARGET_COLUMN].astype(int).copy()
 
     print(f"Feature count: {X.shape[1]}")
 
@@ -161,48 +150,134 @@ def prepare_features(
 
 
 # ==========================================================
-# 4. CHRONOLOGICAL SPLIT
+# TEMPORAL SPLITTING
 # ==========================================================
 
-def chronological_split(df: pd.DataFrame):
+def chronological_split(
+    df,
+    *,
+    require_label_maturity=False,
+):
     """
-    Split by prediction time, preserving timestamp groups.
+    Split cases by prediction time.
 
-    A timestamp cannot appear in multiple partitions.
+    In strict mode:
+    - Training labels must be available before validation.
+    - Validation labels must be available before testing.
+    - Test outcomes are used only for final evaluation.
+
+    Non-strict mode exists for legacy synthetic unit tests.
     """
+
+    df = df.copy()
+
+    df["prediction_time"] = pd.to_datetime(
+        df["prediction_time"],
+        utc=True,
+        errors="coerce",
+    )
+
+    if df["prediction_time"].isna().any():
+        raise ValueError(
+            "Invalid prediction timestamps."
+        )
+
+    if len(df) < 30:
+        raise ValueError(
+            "At least 30 cases are required."
+        )
+
+    if require_label_maturity:
+        if LABEL_TIME_COLUMN not in df.columns:
+            raise ValueError(
+                "Temporal validation requires "
+                "'label_available_time'. "
+                "Feature engineering must provide "
+                "reliable outcome availability timestamps."
+            )
+
+        df[LABEL_TIME_COLUMN] = pd.to_datetime(
+            df[LABEL_TIME_COLUMN],
+            utc=True,
+            errors="coerce",
+        )
+
+        if df[LABEL_TIME_COLUMN].isna().any():
+            raise ValueError(
+                "Missing or invalid label availability times."
+            )
+
+        if (
+            df[LABEL_TIME_COLUMN] < df["prediction_time"]
+        ).any():
+            raise ValueError(
+                "Label availability precedes prediction time."
+            )
 
     df = df.sort_values(
         "prediction_time",
         kind="mergesort",
     ).reset_index(drop=True)
 
-    if len(df) < 30:
-        raise ValueError(
-            "At least 30 cases are required for this split."
-        )
+    n = len(df)
 
-    train_index = int(len(df) * TRAIN_RATIO)
-    validation_index = int(
-        len(df) * (TRAIN_RATIO + VALIDATION_RATIO)
+    train_end_idx = int(n * TRAIN_RATIO)
+    val_end_idx = int(
+        n * (TRAIN_RATIO + VALIDATION_RATIO)
     )
 
-    train_cutoff = df.loc[train_index, "prediction_time"]
-    validation_cutoff = df.loc[
-        validation_index, "prediction_time"
-    ]
+    val_start = df.iloc[
+        train_end_idx
+    ]["prediction_time"]
+
+    test_start = df.iloc[
+        val_end_idx
+    ]["prediction_time"]
+
+    if val_start >= test_start:
+        raise ValueError(
+            "Temporal split boundaries overlap. "
+            "Check timestamp distribution."
+        )
 
     train_df = df[
-        df["prediction_time"] < train_cutoff
+        df["prediction_time"] < val_start
     ].copy()
 
     val_df = df[
-        (df["prediction_time"] >= train_cutoff)
-        & (df["prediction_time"] < validation_cutoff)
+        (df["prediction_time"] >= val_start)
+        & (df["prediction_time"] < test_start)
     ].copy()
 
     test_df = df[
-        df["prediction_time"] >= validation_cutoff
+        df["prediction_time"] >= test_start
     ].copy()
+
+    if require_label_maturity:
+        old_train_count = len(train_df)
+        old_val_count = len(val_df)
+
+        # A training outcome must be known before
+        # the first validation prediction.
+        train_df = train_df[
+            train_df[LABEL_TIME_COLUMN] < val_start
+        ].copy()
+
+        # A validation outcome must be known before
+        # the first test prediction, because validation
+        # is used to select the final model.
+        val_df = val_df[
+            val_df[LABEL_TIME_COLUMN] < test_start
+        ].copy()
+
+        print(
+            "Excluded immature training labels:",
+            old_train_count - len(train_df),
+        )
+        print(
+            "Excluded immature validation labels:",
+            old_val_count - len(val_df),
+        )
 
     splits = {
         "train": train_df,
@@ -213,12 +288,12 @@ def chronological_split(df: pd.DataFrame):
     for name, subset in splits.items():
         if subset.empty:
             raise ValueError(
-                f"{name} split is empty. Check timestamps."
+                f"{name} partition is empty."
             )
 
         if set(subset[TARGET_COLUMN].unique()) != {0, 1}:
             raise ValueError(
-                f"{name} split must contain both classes."
+                f"{name} partition must contain both classes."
             )
 
         print(
@@ -227,55 +302,59 @@ def chronological_split(df: pd.DataFrame):
             f"{subset[TARGET_COLUMN].mean():.2%}"
         )
 
-    # Ensure that cases do not overlap.
-    train_groups = set(train_df["group_id"])
-    val_groups = set(val_df["group_id"])
-    test_groups = set(test_df["group_id"])
+    # Verify group isolation.
+    groups = [
+        set(part["group_id"])
+        for part in [train_df, val_df, test_df]
+    ]
 
     if (
-        train_groups & val_groups
-        or train_groups & test_groups
-        or val_groups & test_groups
+        groups[0] & groups[1]
+        or groups[0] & groups[2]
+        or groups[1] & groups[2]
     ):
         raise ValueError(
-            "Group leakage detected between data splits."
+            "Group leakage detected."
         )
 
     return train_df, val_df, test_df
 
 
 # ==========================================================
-# 5. PREPROCESSING
+# PREPROCESSING
 # ==========================================================
 
-def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
-    """
-    Build preprocessing steps.
-
-    All learned transformations are fitted on train only.
-    """
+def build_preprocessor(X):
+    """Fit preprocessing only on training data."""
 
     numeric_columns = X.select_dtypes(
         include=["number"]
     ).columns.tolist()
 
     categorical_columns = [
-        column
-        for column in X.columns
-        if column not in numeric_columns
+        col for col in X.columns
+        if col not in numeric_columns
     ]
 
     transformers = []
 
     if numeric_columns:
         numeric_pipeline = Pipeline([
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
+            (
+                "imputer",
+                SimpleImputer(strategy="median"),
+            ),
+            (
+                "scaler",
+                StandardScaler(),
+            ),
         ])
 
-        transformers.append(
-            ("numeric", numeric_pipeline, numeric_columns)
-        )
+        transformers.append((
+            "numeric",
+            numeric_pipeline,
+            numeric_columns,
+        ))
 
     if categorical_columns:
         categorical_pipeline = Pipeline([
@@ -289,13 +368,11 @@ def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
             ),
         ])
 
-        transformers.append(
-            (
-                "categorical",
-                categorical_pipeline,
-                categorical_columns,
-            )
-        )
+        transformers.append((
+            "categorical",
+            categorical_pipeline,
+            categorical_columns,
+        ))
 
     return ColumnTransformer(
         transformers=transformers,
@@ -304,12 +381,10 @@ def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
 
 
 # ==========================================================
-# 6. MODEL DEFINITIONS
+# MODEL DEFINITIONS
 # ==========================================================
 
-def build_models(X_train: pd.DataFrame) -> dict:
-    """Create independent preprocessing and model pipelines."""
-
+def build_models(X_train):
     return {
         "logistic_regression": Pipeline([
             (
@@ -347,29 +422,28 @@ def build_models(X_train: pd.DataFrame) -> dict:
 
 
 # ==========================================================
-# 7. MODEL EVALUATION
+# EVALUATION
 # ==========================================================
 
 def precision_at_top_fraction(
     y_true,
     probabilities,
-    fraction: float = 0.10,
-) -> float:
-    """Precision among the highest-risk fraction of cases."""
-
+    fraction=0.10,
+):
     y_array = np.asarray(y_true)
     probabilities = np.asarray(probabilities)
 
-    k = max(1, math.ceil(len(y_array) * fraction))
+    k = max(
+        1,
+        math.ceil(len(y_array) * fraction),
+    )
 
-    ranked_indices = np.argsort(-probabilities)[:k]
+    indices = np.argsort(-probabilities)[:k]
 
-    return float(y_array[ranked_indices].mean())
+    return float(y_array[indices].mean())
 
 
-def evaluate_model(model, X, y) -> dict:
-    """Calculate classification and ranking metrics."""
-
+def evaluate_model(model, X, y):
     probabilities = model.predict_proba(X)[:, 1]
     predictions = (probabilities >= 0.5).astype(int)
 
@@ -382,22 +456,29 @@ def evaluate_model(model, X, y) -> dict:
         ),
         "precision": float(
             precision_score(
-                y, predictions, zero_division=0
+                y,
+                predictions,
+                zero_division=0,
             )
         ),
         "recall": float(
             recall_score(
-                y, predictions, zero_division=0
+                y,
+                predictions,
+                zero_division=0,
             )
         ),
         "f1": float(
             f1_score(
-                y, predictions, zero_division=0
+                y,
+                predictions,
+                zero_division=0,
             )
         ),
         "precision_at_top_10_percent": (
             precision_at_top_fraction(
-                y, probabilities, fraction=0.10
+                y,
+                probabilities,
             )
         ),
         "positive_rate": float(np.mean(y)),
@@ -405,21 +486,48 @@ def evaluate_model(model, X, y) -> dict:
 
 
 # ==========================================================
-# 8. TRAINING AND MODEL SELECTION
+# TRAINING PIPELINE
 # ==========================================================
 
-def run_training():
-    """Train models, select on validation, test once."""
+def run_training(
+    *,
+    require_label_maturity=True,
+):
+    """
+    Run baseline training.
+
+    Real-data training requires temporal label maturity.
+    Non-strict mode is reserved for synthetic smoke tests.
+    """
 
     print("\n=== PROCESS X-RAY BASELINE ===")
 
+    if not require_label_maturity:
+        print(
+            "WARNING: Synthetic-test mode. "
+            "Label maturity enforcement is disabled."
+        )
+
     df = load_dataset()
 
-    train_df, val_df, test_df = chronological_split(df)
+    train_df, val_df, test_df = chronological_split(
+        df,
+        require_label_maturity=require_label_maturity,
+    )
 
     X_train, y_train = prepare_features(train_df)
     X_val, y_val = prepare_features(val_df)
     X_test, y_test = prepare_features(test_df)
+
+    if (
+        X_train.columns.tolist()
+        != X_val.columns.tolist()
+        or X_train.columns.tolist()
+        != X_test.columns.tolist()
+    ):
+        raise ValueError(
+            "Feature schema mismatch across partitions."
+        )
 
     models = build_models(X_train)
 
@@ -435,18 +543,16 @@ def run_training():
         model.fit(X_train, y_train)
 
         metrics = evaluate_model(
-            model, X_val, y_val
+            model,
+            X_val,
+            y_val,
         )
 
         validation_results[name] = metrics
 
         print(
-            f"Validation PR-AUC: "
-            f"{metrics['pr_auc']:.4f}"
-        )
-        print(
-            f"Validation Precision@Top10%: "
-            f"{metrics['precision_at_top_10_percent']:.4f}"
+            "Validation PR-AUC:",
+            f"{metrics['pr_auc']:.4f}",
         )
 
         if metrics["pr_auc"] > best_score:
@@ -454,35 +560,38 @@ def run_training():
             best_name = name
             best_model = model
 
-    # Evaluate the selected model on untouched test data.
     print(f"\nSelected model: {best_name}")
 
+    # The selected model is evaluated once on the test set.
     test_metrics = evaluate_model(
-        best_model, X_test, y_test
+        best_model,
+        X_test,
+        y_test,
     )
 
     print("\n=== FINAL TEST RESULTS ===")
 
-    for metric, value in test_metrics.items():
-        print(f"{metric}: {value:.4f}")
+    for key, value in test_metrics.items():
+        print(f"{key}: {value:.4f}")
 
-    # Save model locally. This path is Git-ignored.
     MODEL_PATH.parent.mkdir(
-        parents=True, exist_ok=True
+        parents=True,
+        exist_ok=True,
     )
 
     joblib.dump(best_model, MODEL_PATH)
 
-    # Save experiment metadata and metrics.
     METRICS_PATH.parent.mkdir(
-        parents=True, exist_ok=True
+        parents=True,
+        exist_ok=True,
     )
 
     results = {
-        "experiment": "baseline_v1",
+        "experiment": "baseline_v2_temporal",
         "target": TARGET_COLUMN,
         "selected_model": best_name,
         "selection_metric": "validation_pr_auc",
+        "label_maturity_enforced": require_label_maturity,
         "train_cases": len(train_df),
         "validation_cases": len(val_df),
         "test_cases": len(test_df),
@@ -492,22 +601,20 @@ def run_training():
     }
 
     with open(
-        METRICS_PATH, "w", encoding="utf-8"
+        METRICS_PATH,
+        "w",
+        encoding="utf-8",
     ) as file:
         json.dump(
             results,
             file,
-            ensure_ascii=False,
             indent=2,
+            ensure_ascii=False,
         )
 
     print(f"\nModel saved: {MODEL_PATH}")
     print(f"Metrics saved: {METRICS_PATH}")
 
-
-# ==========================================================
-# 9. ENTRY POINT
-# ==========================================================
 
 if __name__ == "__main__":
     run_training()
