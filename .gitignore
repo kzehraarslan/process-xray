@@ -185,3 +185,8 @@ cython_debug/
 /data/processed/
 # macOS system files
 .DS_Store
+
+# Trained models and artifacts
+*.pkl
+*.joblib
+artifacts/
