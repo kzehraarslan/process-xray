@@ -1,0 +1,23 @@
+﻿check,description,events_affected,cases_affected,action,note
+toplam_olay,Okunan toplam olay,1595923,251734,bilgi,
+zaman_aralik_disi,Zaman damgası < 2015-01-01 veya >= 2021-01-01,86,76,karar_bekliyor,Silinmedi/duzeltilmedi; ornekler quality_examples.csv
+ayni_zaman_ardisik,Aynı vakada bir önceki olayla aynı zaman damgası,233463,19365,dosya_sirasi_kullanilacak,event_order = XES dosya sirasi; sira belirsizligi isaretlenecek
+ayni_zaman_farkli_faaliyet,Aynı zaman damgası + farklı faaliyet (sıra belirsiz),52550,18294,isaretlenecek,Belirsiz siralama bayragi
+tam_kopya_olay,Vaka içinde tüm alanları aynı olay kopyası (fazladan kopya sayısı),132748,4955,silinmedi,Is anlami (kismi mal kabulu vb.) dogrulanmadan silinmeyecek
+tek_olayli_vaka,Yalnızca 1 olayı olan vaka,2835,2835,bilgi,
+100_ustu_olayli_vaka,100'den fazla olayı olan vaka,,822,bilgi,
+en_uzun_vaka,case_id=4507027474_00010,990,1,bilgi,
+en_uzun_vaka,case_id=4507000440_00010,923,1,bilgi,
+en_uzun_vaka,case_id=4507004396_00020,868,1,bilgi,
+en_uzun_vaka,case_id=4507000647_00010,833,1,bilgi,
+en_uzun_vaka,case_id=4507001973_00010,745,1,bilgi,
+en_uzun_vaka,case_id=4507026474_00001,561,1,bilgi,
+en_uzun_vaka,case_id=4507000436_00010,513,1,bilgi,
+en_uzun_vaka,case_id=4507013227_00001,509,1,bilgi,
+en_uzun_vaka,case_id=4507000449_00060,500,1,bilgi,
+en_uzun_vaka,case_id=2000000100_00001,464,1,bilgi,
+ilk_faaliyet,Create Purchase Order Item,199867,199867,bilgi,vakanin ilk olayi
+ilk_faaliyet,Create Purchase Requisition Item,46526,46526,bilgi,vakanin ilk olayi
+ilk_faaliyet,Vendor creates invoice,3457,3457,bilgi,vakanin ilk olayi
+ilk_faaliyet,SRM: Created,1360,1360,bilgi,vakanin ilk olayi
+ilk_faaliyet,Change Approval for Purchase Order,378,378,bilgi,vakanin ilk olayi
