@@ -34,3 +34,4 @@ Satır = bir olay. Satır sırası: case_id, event_order. Ham değerler değişt
 - Sıralama: dosya sırası (aynı zaman damgalı olayların süreç sırası zamandan bilinemez).
 - Kaynakta bulunmayan alan eklenmez.
 - Kolon adları İrem ile 20 Kasım'da kilitlenir; değişiklik v0.2 ile duyurulur.
+- events_sample.csv: src/data/make_sample.py ile üretilir, seed=42, tam vaka geçmişleri (430 vaka, 2.787 olay).
