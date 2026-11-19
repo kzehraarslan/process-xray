@@ -14,7 +14,7 @@ Satır = bir olay. Satır sırası: case_id, event_order. Ham değerler değişt
 | cum_net_worth_eur | float64 | hayır | "Cumulative net worth (EUR)" |
 | purchase_document_id | string | hayır | Trace "Purchasing Document" |
 | item | string | hayır | Trace "Item" |
-| flow_type | string | hayır | Trace "Item Category" (ör. 3-way match, 2-way match, Consignment) |
+| flow_type | string | hayır | Trace "Item Category": 3-way match, invoice before GR / 3-way match, invoice after GR / Consignment / 2-way match |
 | document_type | string | hayır | Trace "Document Type" |
 | company | string | hayır | Trace "Company" |
 | vendor | string | hayır | Trace "Vendor" |
