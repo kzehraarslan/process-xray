@@ -6,14 +6,17 @@ Models:
     - Logistic Regression
     - Random Forest
 
+Reference baseline:
+    - DummyClassifier (prior)
+
 Evaluation:
     - Chronological train/validation/test split
-    - Label availability checks
+    - Temporal label maturity checks
     - Case-level isolation
     - PR-AUC, ROC-AUC, F1, Precision@10%
 
-Model selection uses validation data only.
-The test set remains untouched until final evaluation.
+Model selection uses validation PR-AUC.
+Test data is evaluated only after model selection.
 """
 
 import json
@@ -25,6 +28,7 @@ import numpy as np
 import pandas as pd
 
 from sklearn.compose import ColumnTransformer
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
@@ -159,14 +163,12 @@ def chronological_split(
     require_label_maturity=False,
 ):
     """
-    Split cases by prediction time.
+    Chronologically split cases by prediction time.
 
-    In strict mode:
-    - Training labels must be available before validation.
-    - Validation labels must be available before testing.
-    - Test outcomes are used only for final evaluation.
+    Strict mode requires training labels to be available
+    before validation and validation labels before testing.
 
-    Non-strict mode exists for legacy synthetic unit tests.
+    Non-strict mode is retained for legacy unit tests.
     """
 
     df = df.copy()
@@ -191,9 +193,7 @@ def chronological_split(
         if LABEL_TIME_COLUMN not in df.columns:
             raise ValueError(
                 "Temporal validation requires "
-                "'label_available_time'. "
-                "Feature engineering must provide "
-                "reliable outcome availability timestamps."
+                "'label_available_time'."
             )
 
         df[LABEL_TIME_COLUMN] = pd.to_datetime(
@@ -257,15 +257,10 @@ def chronological_split(
         old_train_count = len(train_df)
         old_val_count = len(val_df)
 
-        # A training outcome must be known before
-        # the first validation prediction.
         train_df = train_df[
             train_df[LABEL_TIME_COLUMN] < val_start
         ].copy()
 
-        # A validation outcome must be known before
-        # the first test prediction, because validation
-        # is used to select the final model.
         val_df = val_df[
             val_df[LABEL_TIME_COLUMN] < test_start
         ].copy()
@@ -274,6 +269,7 @@ def chronological_split(
             "Excluded immature training labels:",
             old_train_count - len(train_df),
         )
+
         print(
             "Excluded immature validation labels:",
             old_val_count - len(val_df),
@@ -302,7 +298,6 @@ def chronological_split(
             f"{subset[TARGET_COLUMN].mean():.2%}"
         )
 
-    # Verify group isolation.
     groups = [
         set(part["group_id"])
         for part in [train_df, val_df, test_df]
@@ -325,7 +320,7 @@ def chronological_split(
 # ==========================================================
 
 def build_preprocessor(X):
-    """Fit preprocessing only on training data."""
+    """Fit transformations using training data only."""
 
     numeric_columns = X.select_dtypes(
         include=["number"]
@@ -385,6 +380,8 @@ def build_preprocessor(X):
 # ==========================================================
 
 def build_models(X_train):
+    """Create candidate ML models."""
+
     return {
         "logistic_regression": Pipeline([
             (
@@ -421,6 +418,26 @@ def build_models(X_train):
     }
 
 
+def build_dummy_baseline(X_train):
+    """
+    Reference model that predicts class prevalence.
+
+    It does not learn useful patterns from input features.
+    It is not eligible for final model selection.
+    """
+
+    return Pipeline([
+        (
+            "preprocessor",
+            build_preprocessor(X_train),
+        ),
+        (
+            "classifier",
+            DummyClassifier(strategy="prior"),
+        ),
+    ])
+
+
 # ==========================================================
 # EVALUATION
 # ==========================================================
@@ -438,7 +455,10 @@ def precision_at_top_fraction(
         math.ceil(len(y_array) * fraction),
     )
 
-    indices = np.argsort(-probabilities)[:k]
+    indices = np.argsort(
+        -probabilities,
+        kind="stable",
+    )[:k]
 
     return float(y_array[indices].mean())
 
@@ -493,19 +513,14 @@ def run_training(
     *,
     require_label_maturity=True,
 ):
-    """
-    Run baseline training.
-
-    Real-data training requires temporal label maturity.
-    Non-strict mode is reserved for synthetic smoke tests.
-    """
+    """Train, compare, select, and evaluate models."""
 
     print("\n=== PROCESS X-RAY BASELINE ===")
 
     if not require_label_maturity:
         print(
-            "WARNING: Synthetic-test mode. "
-            "Label maturity enforcement is disabled."
+            "WARNING: Non-strict temporal mode. "
+            "Use only for synthetic tests."
         )
 
     df = load_dataset()
@@ -520,18 +535,43 @@ def run_training(
     X_test, y_test = prepare_features(test_df)
 
     if (
-        X_train.columns.tolist()
-        != X_val.columns.tolist()
-        or X_train.columns.tolist()
-        != X_test.columns.tolist()
+        X_train.columns.tolist() != X_val.columns.tolist()
+        or X_train.columns.tolist() != X_test.columns.tolist()
     ):
         raise ValueError(
             "Feature schema mismatch across partitions."
         )
 
-    models = build_models(X_train)
+    # ------------------------------------------------------
+    # 1. REFERENCE BASELINE
+    # ------------------------------------------------------
 
-    validation_results = {}
+    print("\nTraining reference: dummy_prior")
+
+    dummy_model = build_dummy_baseline(X_train)
+
+    dummy_model.fit(X_train, y_train)
+
+    dummy_val_metrics = evaluate_model(
+        dummy_model,
+        X_val,
+        y_val,
+    )
+
+    validation_results = {
+        "dummy_prior": dummy_val_metrics,
+    }
+
+    print(
+        "Dummy Validation PR-AUC:",
+        f"{dummy_val_metrics['pr_auc']:.4f}",
+    )
+
+    # ------------------------------------------------------
+    # 2. CANDIDATE MODELS
+    # ------------------------------------------------------
+
+    models = build_models(X_train)
 
     best_name = None
     best_model = None
@@ -562,9 +602,18 @@ def run_training(
 
     print(f"\nSelected model: {best_name}")
 
-    # The selected model is evaluated once on the test set.
+    # ------------------------------------------------------
+    # 3. FINAL TEST EVALUATION
+    # ------------------------------------------------------
+
     test_metrics = evaluate_model(
         best_model,
+        X_test,
+        y_test,
+    )
+
+    dummy_test_metrics = evaluate_model(
+        dummy_model,
         X_test,
         y_test,
     )
@@ -573,6 +622,20 @@ def run_training(
 
     for key, value in test_metrics.items():
         print(f"{key}: {value:.4f}")
+
+    print(
+        "\nDummy Test PR-AUC:",
+        f"{dummy_test_metrics['pr_auc']:.4f}",
+    )
+
+    print(
+        "Selected Model Test PR-AUC:",
+        f"{test_metrics['pr_auc']:.4f}",
+    )
+
+    # ------------------------------------------------------
+    # 4. SAVE MODEL AND METRICS
+    # ------------------------------------------------------
 
     MODEL_PATH.parent.mkdir(
         parents=True,
@@ -587,9 +650,10 @@ def run_training(
     )
 
     results = {
-        "experiment": "baseline_v2_temporal",
+        "experiment": "baseline_v3_dummy_reference",
         "target": TARGET_COLUMN,
         "selected_model": best_name,
+        "reference_model": "dummy_prior",
         "selection_metric": "validation_pr_auc",
         "label_maturity_enforced": require_label_maturity,
         "train_cases": len(train_df),
@@ -598,10 +662,10 @@ def run_training(
         "feature_columns": X_train.columns.tolist(),
         "validation_results": validation_results,
         "test_results": test_metrics,
+        "test_dummy_reference": dummy_test_metrics,
     }
 
-    with open(
-        METRICS_PATH,
+    with METRICS_PATH.open(
         "w",
         encoding="utf-8",
     ) as file:
