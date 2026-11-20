@@ -1,8 +1,0 @@
-activity,toplam_olay,vaka_sayisi,vaka_orani_%,rework_adayi_mi
-Cancel Goods Receipt,22,22,4.4,True
-Change Price,38,38,7.6,True
-Change Quantity,23,23,4.6,True
-Clear Invoice,452,452,90.4,False
-Create Purchase Order Item,500,500,100.0,False
-Record Goods Receipt,367,367,73.4,False
-Record Invoice Receipt,133,133,26.6,False
