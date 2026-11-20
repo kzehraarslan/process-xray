@@ -1,0 +1,33 @@
+activity,toplam_olay,vaka_sayisi,vaka_orani_%,rework_adayi_mi
+Cancel Goods Receipt,10,9,2.09,True
+Cancel Invoice Receipt,13,9,2.09,True
+Cancel Subsequent Invoice,1,1,0.23,False
+Change Approval for Purchase Order,298,102,23.72,False
+Change Delivery Indicator,11,9,2.09,True
+Change Price,20,16,3.72,True
+Change Quantity,38,26,6.05,True
+Clear Invoice,206,181,42.09,False
+Create Purchase Order Item,430,430,100.0,False
+Create Purchase Requisition Item,48,48,11.16,False
+Delete Purchase Order Item,13,13,3.02,True
+Receive Order Confirmation,25,25,5.81,False
+Record Goods Receipt,487,317,73.72,False
+Record Invoice Receipt,292,254,59.07,False
+Record Service Entry Sheet,487,49,11.4,False
+Record Subsequent Invoice,1,1,0.23,False
+Release Purchase Order,4,1,0.23,False
+Remove Payment Block,43,39,9.07,False
+SRM: Awaiting Approval,9,7,1.63,False
+SRM: Change was Transmitted,7,7,1.63,False
+SRM: Complete,9,7,1.63,False
+SRM: Created,9,7,1.63,False
+SRM: Deleted,2,2,0.47,False
+SRM: Document Completed,9,7,1.63,False
+SRM: Held,1,1,0.23,False
+SRM: In Transfer to Execution Syst.,11,7,1.63,False
+SRM: Incomplete,1,1,0.23,False
+SRM: Ordered,9,7,1.63,False
+SRM: Transfer Failed (E.Sys.),1,1,0.23,False
+Set Payment Block,3,3,0.7,False
+Vendor creates debit memo,8,8,1.86,False
+Vendor creates invoice,270,241,56.05,False
