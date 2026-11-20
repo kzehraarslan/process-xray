@@ -1,0 +1,87 @@
+﻿case_id,activity,timestamp,issue
+2000000097_00001,Vendor creates debit memo,2001-02-23T22:59:00.000Z,aralik_disi_zaman
+4507000647_00010,Vendor creates debit memo,2001-01-23T22:59:00.000Z,aralik_disi_zaman
+4507004931_00010,Vendor creates invoice,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00010,Vendor creates debit memo,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00020,Vendor creates invoice,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00020,Vendor creates debit memo,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00030,Vendor creates invoice,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00030,Vendor creates debit memo,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00040,Vendor creates invoice,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00040,Vendor creates debit memo,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00050,Vendor creates invoice,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507004931_00050,Vendor creates debit memo,1948-01-26T22:59:00.000Z,aralik_disi_zaman
+4507009522_00010,Vendor creates debit memo,2001-02-19T22:59:00.000Z,aralik_disi_zaman
+4507012794_00010,Vendor creates invoice,2001-04-12T21:59:00.000Z,aralik_disi_zaman
+4507012794_00010,Vendor creates debit memo,2001-04-12T21:59:00.000Z,aralik_disi_zaman
+2000013555_00001,Vendor creates invoice,2001-04-27T21:59:00.000Z,aralik_disi_zaman
+4507013723_00010,Vendor creates debit memo,2001-04-05T21:59:00.000Z,aralik_disi_zaman
+4507013723_00010,Vendor creates invoice,2001-04-05T21:59:00.000Z,aralik_disi_zaman
+4507014062_00010,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00020,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00030,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00040,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00050,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00060,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00070,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00080,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507014062_00090,Vendor creates invoice,1993-05-18T21:59:00.000Z,aralik_disi_zaman
+4507017103_00010,Vendor creates debit memo,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507017103_00010,Vendor creates invoice,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507017103_00020,Vendor creates debit memo,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507017103_00020,Vendor creates invoice,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507017103_00030,Vendor creates debit memo,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507017103_00030,Vendor creates invoice,2001-04-24T21:59:00.000Z,aralik_disi_zaman
+4507018023_00010,Vendor creates invoice,2001-04-12T21:59:00.000Z,aralik_disi_zaman
+4507027474_00010,Vendor creates debit memo,2001-04-10T21:59:00.000Z,aralik_disi_zaman
+4507030967_00010,Vendor creates debit memo,2001-06-30T21:59:00.000Z,aralik_disi_zaman
+4507031332_00010,Vendor creates invoice,2001-06-14T21:59:00.000Z,aralik_disi_zaman
+4507032025_00030,Vendor creates invoice,2001-06-08T21:59:00.000Z,aralik_disi_zaman
+4507035114_00010,Vendor creates debit memo,2001-07-16T21:59:00.000Z,aralik_disi_zaman
+4507035116_00010,Vendor creates debit memo,2001-07-11T21:59:00.000Z,aralik_disi_zaman
+4507036538_00020,Vendor creates debit memo,2001-06-15T21:59:00.000Z,aralik_disi_zaman
+4507037128_00010,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00020,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00030,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00040,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00050,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00060,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00070,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00080,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00090,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00100,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00110,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00120,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00130,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00150,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00160,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00170,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00180,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00190,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00200,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00210,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00220,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00230,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00240,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00250,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00260,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00270,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00280,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00290,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00300,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00310,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00320,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00330,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00340,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00350,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00370,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00380,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00390,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00400,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00410,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00420,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00430,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00440,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00450,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00460,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
+4507037128_00470,Vendor creates invoice,2008-06-19T21:59:00.000Z,aralik_disi_zaman
