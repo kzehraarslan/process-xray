@@ -1,0 +1,15 @@
+{
+  "baslangic_toplam_vaka": 251734,
+  "dislanan_time_suspect_vaka": 76,
+  "dislanan_time_suspect_olay": 86,
+  "horizon_days": 60,
+  "cutoff_date": "2019-01-17 00:00:00+00:00",
+  "dislanan_kisa_vaka_prefix_alti": 2835,
+  "dislanan_onceden_hedef_olmus": 15138,
+  "dislanan_sagdan_sansurlu_pencere_disi": 24486,
+  "dislanan_hedef_zaman_belirsizligi": 114,
+  "kalan_gecerli_vaka": 209085,
+  "pozitif_vaka_sayisi": 11848,
+  "negatif_vaka_sayisi": 197237,
+  "pozitif_oran_%": 5.667
+}
