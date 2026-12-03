@@ -52,16 +52,22 @@ Ayrıntılı inceleme: PR #6 ve `reports/pr_raw_monthly.txt`, `reports/pr_shift_
 - `Create Purchase Requisition Item` olayı Ocak–Ağustos 2018'de ayda 136–229 iken Eylül'de 11.422'ye çıkar
   (Ekim 13.833, Kasım 12.345, Aralık 7.458). Tüm PR olaylarının (46.592) yaklaşık %97'si Eylül–Aralık'tadır.
 - Kırılma veri hattından kaynaklanmaz: ham XES'ten bağımsız sayım, parquet ile birebir aynı çıkmıştır.
-- PR ve PO aynı gün kaydedilir (medyan gecikme 0 gün). Eylül'de PO'su olan 10.672 vakanın 10.645'inin PR'ı da
-  Eylül'de oluşmuştur; yani eski PR'ların sonradan bağlanması söz konusu değildir. Vaka bileşimi ve kaynak sistem sabittir.
+- PR ile PO birbirine çok yakın kaydedilir: PR->PO gecikmesinin medyanı ve 3. çeyreği her ay 0 gündür (Eylül'de en fazla 133 gün).
+  Eylül'de PO'su olan 10.672 vakanın 10.645'inin PR'ı da Eylül'de oluşmuştur; yani eski PR'ların sonradan bağlanması söz konusu değildir.
+  Kaynak sistem tek değerdir. PR öncesi payı, PR'ın hiç görülmediği `2-way match` dışındaki akış türlerinde artar;
+  artışın büyüklüğü akış türüne göre değişir (Kasım–Aralık: `3-way match, invoice after GR` yaklaşık %21, diğer iki tür yaklaşık %56–64).
 - **Neden belgelenmemiştir.** Veri setinin resmi açıklamasında (ICPM BPI 2019) Eylül 2018 ya da PR kaydıyla ilgili bir not yoktur.
   Bu nedenle bulgu, nedeni bilinmeyen bir veri özelliği olarak raporlanır.
+
+**PO tabanlı oran (`reports/pr_shift_output.txt`):** ilk PO olayı o ayda olan vakalar içinde, öncesinde PR olanların payı:
+Haziran %0,77, Temmuz %0,92, Ağustos %1,02, Eylül %59,56 (10.672 / 17.917), Ekim %63,34, Kasım %60,80, Aralık %53,27.
 
 **v2 özellik tablosuna etkisi:** Prefix'teki `Create Purchase Requisition Item -> Create Purchase Order Item` geçişinin payı
 Ağustos 2018'de yaklaşık %1, Eylül'de yaklaşık %53, Ekim'de yaklaşık %63'tür. Aynı dönemde aylık pozitif oran yaklaşık
 %4–5'ten %8,5–9'a yükselir.
 Tanım: payda, v2 özellik tablosundaki geçerli prefix'ler (bkz. dışlama tablosu); ay, `prediction_time`'ın (2. olayın) UTC ayıdır.
-Bu oranlar ham olay sayımlarıyla (yukarıdaki PR/PO olay sayıları) farklı paydalara dayanır ve doğrudan karşılaştırılmamalıdır.
+Bu oran (payda: ilk iki olayı olan vakalar) ile yukarıdaki PO tabanlı oran (payda: ilk PO'su o ayda olan vakalar)
+farklı paydalara dayanır ve doğrudan karşılaştırılmamalıdır.
 
 **Modelleme için sonuç:** PR'a bağlı özellikler (ilk faaliyet, son iki geçiş, faaliyet sayaçları) Eylül öncesi ve sonrası
 farklı bir popülasyonu temsil eder. Mevcut sonuçlar ilk baseline bulgusu olarak korunur; PR özelliklerini çıkarmak ya da
