@@ -44,9 +44,26 @@ Cutoff'tan sonra 60 günlük penceresi tamamlanamayan vakalar dışlanır, böyl
 - Ayrımı `prediction_time`'a göre yapın.
 - Eğitim kümesine yalnızca `label_available_time <= doğrulama başlangıcı` olan vakaları alın.
 
-## Bilinen sınırlılık: Eylül 2018 dağılım kırılması
-Prefix'teki `Create Purchase Requisition Item -> Create Purchase Order Item` payı Ağustos 2018'de yaklaşık %1,
-Eylül'de yaklaşık %53, Ekim'de yaklaşık %63'tür. Aynı dönemde aylık pozitif oran yaklaşık %4–5'ten %8,5–9'a yükselir.
-Kaynak sistemdeki bir değişiklik, veri toplama farkı ya da gerçek bir süreç değişimi olabilir; **neden doğrulanmamıştır.**
-Test döneminin bu kırılmadan sonrasını kapsaması model metriklerinin yorumunu etkiler (rastgele tahminin PR-AUC'u
-test pozitif oranına eşittir; test pozitif oranı birlikte raporlanmalıdır).
+## Bilinen sınırlılık: Eylül 2018 PR kaydı kırılması
+
+Ayrıntılı inceleme: PR #6 ve `reports/pr_raw_monthly.txt`, `reports/pr_shift_output.txt`, `reports/pr_timing_output.txt`.
+
+**Bulgular (ham veri, aylar UTC zaman damgasına göre):**
+- `Create Purchase Requisition Item` olayı Ocak–Ağustos 2018'de ayda 136–229 iken Eylül'de 11.422'ye çıkar
+  (Ekim 13.833, Kasım 12.345, Aralık 7.458). Tüm PR olaylarının (46.592) yaklaşık %97'si Eylül–Aralık'tadır.
+- Kırılma veri hattından kaynaklanmaz: ham XES'ten bağımsız sayım, parquet ile birebir aynı çıkmıştır.
+- PR ve PO aynı gün kaydedilir (medyan gecikme 0 gün). Eylül'de PO'su olan 10.672 vakanın 10.645'inin PR'ı da
+  Eylül'de oluşmuştur; yani eski PR'ların sonradan bağlanması söz konusu değildir. Vaka bileşimi ve kaynak sistem sabittir.
+- **Neden belgelenmemiştir.** Veri setinin resmi açıklamasında (ICPM BPI 2019) Eylül 2018 ya da PR kaydıyla ilgili bir not yoktur.
+  Bu nedenle bulgu, nedeni bilinmeyen bir veri özelliği olarak raporlanır.
+
+**v2 özellik tablosuna etkisi:** Prefix'teki `Create Purchase Requisition Item -> Create Purchase Order Item` geçişinin payı
+Ağustos 2018'de yaklaşık %1, Eylül'de yaklaşık %53, Ekim'de yaklaşık %63'tür. Aynı dönemde aylık pozitif oran yaklaşık
+%4–5'ten %8,5–9'a yükselir.
+Tanım: payda, v2 özellik tablosundaki geçerli prefix'ler (bkz. dışlama tablosu); ay, `prediction_time`'ın (2. olayın) UTC ayıdır.
+Bu oranlar ham olay sayımlarıyla (yukarıdaki PR/PO olay sayıları) farklı paydalara dayanır ve doğrudan karşılaştırılmamalıdır.
+
+**Modelleme için sonuç:** PR'a bağlı özellikler (ilk faaliyet, son iki geçiş, faaliyet sayaçları) Eylül öncesi ve sonrası
+farklı bir popülasyonu temsil eder. Mevcut sonuçlar ilk baseline bulgusu olarak korunur; PR özelliklerini çıkarmak ya da
+eğitimi Eylül sonrasıyla sınırlamak ML tarafının kararıdır. Test dönemi bu kırılmadan sonrasını kapsıyorsa metrikler
+test pozitif oranıyla birlikte raporlanmalıdır (rastgele tahminin PR-AUC'u test pozitif oranına eşittir).
