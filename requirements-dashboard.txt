@@ -1,0 +1,7 @@
+# Optional widget/chart dependencies for the handoff documentation.
+# PyPI metadata checked 2026-12-08; UI is not exercised by the inference tests.
+-r requirements-inference.txt
+streamlit==1.68.0
+plotly==7.2.0
+packaging==26.3
+pillow==13.0.0

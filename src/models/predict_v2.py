@@ -18,6 +18,7 @@ DEFAULT_MODEL_PATH = (
 )
 
 PREDICTION_HORIZON_DAYS = 60
+MODEL_VERSION = "v2_random_forest"
 
 
 CATEGORICAL_FEATURES = frozenset({
@@ -122,7 +123,11 @@ def validate_features(
         value = features[name]
 
         if name in CATEGORICAL_FEATURES:
-            if not isinstance(value, str) or not value.strip():
+            # The fitted encoder learned an exact empty spend-area category.
+            if not isinstance(value, str) or (
+                not value.strip()
+                and not (name == "featA_spend_area" and value == "")
+            ):
                 raise ValueError(
                     f"{name} must be a non-empty string."
                 )
@@ -214,6 +219,6 @@ def predict_risk(
     return {
         "risk_score": score,
         "prediction_horizon_days": PREDICTION_HORIZON_DAYS,
-        "model_version": "v2_random_forest",
+        "model_version": MODEL_VERSION,
         "score_calibrated": False,
     }

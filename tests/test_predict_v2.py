@@ -102,6 +102,48 @@ def test_predict_risk_ignores_extra_features(
     )
 
 
+def test_predict_risk_preserves_empty_spend_area(
+    mock_model,
+    valid_features,
+):
+    valid_features["featA_spend_area"] = ""
+
+    result = predict_v2.predict_risk(valid_features)
+
+    assert result["risk_score"] == pytest.approx(0.4)
+    assert mock_model.received_frame.iloc[0]["featA_spend_area"] == ""
+    assert valid_features["featA_spend_area"] == ""
+
+
+@pytest.mark.parametrize("value", [" ", "\t\n", None, 0, False, float("nan")])
+def test_predict_risk_rejects_invalid_spend_area(
+    mock_model,
+    valid_features,
+    value,
+):
+    valid_features["featA_spend_area"] = value
+
+    with pytest.raises(ValueError, match="featA_spend_area must be"):
+        predict_v2.predict_risk(valid_features)
+
+
+@pytest.mark.parametrize(
+    "feature",
+    sorted(predict_v2.CATEGORICAL_FEATURES - {"featA_spend_area"}),
+)
+@pytest.mark.parametrize("value", ["", " \t"])
+def test_predict_risk_rejects_blank_unrelated_categories(
+    mock_model,
+    valid_features,
+    feature,
+    value,
+):
+    valid_features[feature] = value
+
+    with pytest.raises(ValueError, match=f"{feature} must be a non-empty string"):
+        predict_v2.predict_risk(valid_features)
+
+
 def test_predict_risk_rejects_missing_features(
     mock_model,
     valid_features,

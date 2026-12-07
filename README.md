@@ -19,3 +19,9 @@ Machine learning-based business process risk prediction and decision support sys
     python src\data\prepare_events.py
 
 Bu komut `data/processed/events_clean.parquet` dosyasını üretir (Git'e eklenmez, yaklaşık 2 dakika sürer).
+
+## V2 Streamlit integration
+
+See the English [ML integration handoff](docs/streamlit_ml_handoff.md) for the
+tested Python inference runtime, release artifact setup, prepared demo cases,
+batch scoring example, and Streamlit/Plotly connection pattern.
