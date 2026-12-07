@@ -1,11 +1,11 @@
 {
-  "baslangic_toplam_vaka": 430,
-  "dislanan_time_suspect_vaka": 10,
-  "dislanan_kisa_vaka_prefix_alti": 0,
-  "dislanan_onceden_hedef_olmus": 22,
-  "dislanan_sagdan_sansurlu": 97,
-  "kalan_gecerli_vaka": 301,
-  "pozitif_vaka_sayisi": 32,
-  "negatif_vaka_sayisi": 269,
-  "pozitif_oran_%": 10.631
+  "baslangic_toplam_vaka": 251734,
+  "dislanan_time_suspect_vaka": 76,
+  "dislanan_kisa_vaka_prefix_alti": 2835,
+  "dislanan_onceden_hedef_olmus": 15138,
+  "dislanan_sagdan_sansurlu": 19709,
+  "kalan_gecerli_vaka": 213976,
+  "pozitif_vaka_sayisi": 17672,
+  "negatif_vaka_sayisi": 196304,
+  "pozitif_oran_%": 8.259
 }

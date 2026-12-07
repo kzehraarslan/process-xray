@@ -1,7 +1,7 @@
 # Hazırlama Raporu (events_clean.parquet v0.1)
 
 - Çıktı: `data/processed/events_clean.parquet` (Git'e eklenmez)
-- Süre: 98 sn
+- Süre: 25 sn
 - İçerik özeti (determinizm): `6717947157098424362`
 
 ## Ham -> temiz fark
