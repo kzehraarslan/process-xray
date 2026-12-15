@@ -35,3 +35,5 @@ Satır = bir olay. Satır sırası: case_id, event_order. Ham değerler değişt
 - Kaynakta bulunmayan alan eklenmez.
 - Kolon adları İrem ile 20 Kasım'da kilitlenir; değişiklik v0.2 ile duyurulur.
 - events_sample.csv: src/data/make_sample.py ile üretilir, seed=42, tam vaka geçmişleri (430 vaka, 2.787 olay).
+
+- Bilinen kırılma: Create Purchase Requisition Item olayı Ocak-Ağustos 2018'de ayda 136-229 iken Eylül 2018'de 11.422'ye çıkıyor (ham XES'ten doğrulandı, reports/pr_raw_monthly.txt). PR olayları PO ile aynı gün kaydediliyor (reports/pr_timing_output.txt). Aylar UTC zaman damgasına göre atanmıştır. Sebep resmi açıklama sayfasında belgelenmemiş. Veri v0.1 değiştirilmedi.
