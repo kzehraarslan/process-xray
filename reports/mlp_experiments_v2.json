@@ -1,0 +1,174 @@
+{
+  "experiment": "v2_temporal_mlp_validation_only",
+  "dataset_sha256": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+  "python": "3.12.16",
+  "sklearn": "1.9.1",
+  "train_cases": 53408,
+  "validation_cases": 42532,
+  "feature_columns": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice"
+  ],
+  "split": {
+    "validation_start": "2018-06-01 00:00:00+00:00",
+    "test_start": "2018-10-01 00:00:00+00:00",
+    "observation_cutoff": "2019-01-17 00:00:00+00:00"
+  },
+  "imbalance_method": "balanced sample weights computed from training labels only",
+  "early_stopping": false,
+  "blas_threads": 1,
+  "classification_threshold_for_metrics": 0.5,
+  "threshold_note": "Baseline evaluation convention; not an approved dashboard risk threshold.",
+  "held_out_test_evaluated": false,
+  "reference_validation": {
+    "logistic_regression": {
+      "pr_auc": 0.12434032949368129,
+      "roc_auc": 0.6887701354618779,
+      "precision": 0.0859703676605085,
+      "recall": 0.5263157894736842,
+      "f1": 0.14779874213836477,
+      "precision_at_top_10_percent": 0.1457451810061119,
+      "positive_rate": 0.041991911972162135
+    },
+    "random_forest": {
+      "pr_auc": 0.16567877819676452,
+      "roc_auc": 0.7079470602820664,
+      "precision": 0.13101555352241537,
+      "recall": 0.4008958566629339,
+      "f1": 0.19749000137912012,
+      "precision_at_top_10_percent": 0.14974141984015044,
+      "positive_rate": 0.041991911972162135
+    }
+  },
+  "results": {
+    "MLP-A": {
+      "architecture": [
+        64
+      ],
+      "seed": 42,
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 200,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "training_seconds_including_preprocessing": 12.823871791999409,
+      "iterations": 166,
+      "converged": true,
+      "convergence_warnings": [],
+      "other_warnings": [],
+      "final_training_loss": 0.503071681557362,
+      "validation_metrics": {
+        "pr_auc": 0.16821805547656987,
+        "roc_auc": 0.6914466737891515,
+        "precision": 0.08813219829744617,
+        "recall": 0.49272116461366183,
+        "f1": 0.14952000679636396,
+        "precision_at_top_10_percent": 0.14033850493653033,
+        "positive_rate": 0.041991911972162135
+      },
+      "training_weight_by_class": {
+        "0": 0.5280287900658455,
+        "1": 9.419400352733685
+      }
+    },
+    "MLP-B": {
+      "architecture": [
+        64,
+        32
+      ],
+      "seed": 42,
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 200,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "training_seconds_including_preprocessing": 19.590028875001735,
+      "iterations": 200,
+      "converged": false,
+      "convergence_warnings": [
+        "Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet."
+      ],
+      "other_warnings": [],
+      "final_training_loss": 0.44594868367195956,
+      "validation_metrics": {
+        "pr_auc": 0.1593310623947377,
+        "roc_auc": 0.6438555390456233,
+        "precision": 0.08827252848429049,
+        "recall": 0.429451287793953,
+        "f1": 0.14644391408114557,
+        "precision_at_top_10_percent": 0.13540197461212977,
+        "positive_rate": 0.041991911972162135
+      },
+      "training_weight_by_class": {
+        "0": 0.5280287900658455,
+        "1": 9.419400352733685
+      }
+    }
+  }
+}

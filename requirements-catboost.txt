@@ -1,0 +1,3 @@
+# Reproduce the isolated validation-only CatBoost experiment on Python 3.12.
+-r requirements-inference.txt
+catboost==1.2.10

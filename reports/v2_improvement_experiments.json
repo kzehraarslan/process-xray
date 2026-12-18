@@ -1,0 +1,1600 @@
+{
+  "python": "3.12.16",
+  "sklearn": "1.9.1",
+  "catboost": "1.2.10",
+  "seed": 42,
+  "threads": 1,
+  "threshold": 0.5,
+  "threshold_note": "Existing evaluation convention, not a risk-band recommendation; ranking metrics do not depend on it.",
+  "train_cases": 53408,
+  "validation_cases": 42532,
+  "feature_columns": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice"
+  ],
+  "case_id_hashes": {
+    "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+    "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+  },
+  "catboost_configuration": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "rf_configuration": {
+    "trees": 150,
+    "max_depth": 18,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample"
+  },
+  "diagnostics": {
+    "distribution_shift": {
+      "featA_flow_type": {
+        "total_variation": 0.014528325467077215
+      },
+      "featA_spend_area": {
+        "total_variation": 0.036569203636868323
+      },
+      "featA_first_activity": {
+        "total_variation": 0.00916341557538431
+      },
+      "featA_last_activity": {
+        "total_variation": 0.051474876886832235
+      },
+      "featA_elapsed_seconds": {
+        "psi": 0.05217509894989116,
+        "training_bin_edges": [
+          "-inf",
+          "3240.0",
+          "45492.00000000026",
+          "137580.0",
+          "227700.0",
+          "426240.0",
+          "664212.0000000002",
+          "1019220.0",
+          "1297740.0",
+          "1775280.0",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          59340.0,
+          426240.0,
+          1189260.0,
+          92912100.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          133980.0,
+          615390.0,
+          1331400.0,
+          46512300.0
+        ]
+      },
+      "featA_pred_hour": {
+        "total_variation": 0.4944795662823669
+      },
+      "featA_pred_dayofweek": {
+        "total_variation": 0.02355692379112766
+      },
+      "featB_unique_activity_count": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          1.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "validation_quantiles": [
+          1.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      "featB_repeat_count": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_has_repeat": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_mean_step_seconds": {
+        "psi": 0.05217509894989116,
+        "training_bin_edges": [
+          "-inf",
+          "3240.0",
+          "45492.00000000026",
+          "137580.0",
+          "227700.0",
+          "426240.0",
+          "664212.0000000002",
+          "1019220.0",
+          "1297740.0",
+          "1775280.0",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          59340.0,
+          426240.0,
+          1189260.0,
+          92912100.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          133980.0,
+          615390.0,
+          1331400.0,
+          46512300.0
+        ]
+      },
+      "featB_max_step_seconds": {
+        "psi": 0.05217509894989116,
+        "training_bin_edges": [
+          "-inf",
+          "3240.0",
+          "45492.00000000026",
+          "137580.0",
+          "227700.0",
+          "426240.0",
+          "664212.0000000002",
+          "1019220.0",
+          "1297740.0",
+          "1775280.0",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          59340.0,
+          426240.0,
+          1189260.0,
+          92912100.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          133980.0,
+          615390.0,
+          1331400.0,
+          46512300.0
+        ]
+      },
+      "featB_last2_transition": {
+        "total_variation": 0.0524501444004914
+      },
+      "featB_cnt_change_approval_for_purchase_order": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2.0
+        ]
+      },
+      "featB_cnt_create_purchase_order_item": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "featB_cnt_create_purchase_requisition_item": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_delete_purchase_order_item": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_receive_order_confirmation": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_record_goods_receipt": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "featB_cnt_record_service_entry_sheet": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_srm:_complete": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_srm:_created": {
+        "psi": 0.0,
+        "training_bin_edges": [
+          "-inf",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "featB_cnt_vendor_creates_invoice": {
+        "psi": 0.00011662218991033275,
+        "training_bin_edges": [
+          "-inf",
+          "1.0",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0
+        ]
+      }
+    },
+    "prevalence": {
+      "train": 0.05308193529059317,
+      "validation": 0.041991911972162135
+    },
+    "redundant_elapsed_features": {
+      "featB_mean_step_seconds": 1.0,
+      "featB_max_step_seconds": 1.0
+    },
+    "ablation_C_rationale": "Hour TV shift 0.494 observed before experiment selection, much larger than transition/flow TV. Remove hour and weekday together to test scheduling shortcuts.",
+    "cautions": [
+      "Training errors are in-sample, not generalization estimates.",
+      "Small cohorts have unstable prevalence/error estimates; interpret cohorts >=200 cases.",
+      "Transitions encode business semantics and are not automatically leakage; activity counts can remain proxies after removal.",
+      "The fixed two-event prefix makes duration and repetition summaries structurally redundant.",
+      "Existing activity-count vocabulary was selected on the full eligible cohort, not training alone; no outcome labels were used, but future feature versions should freeze vocabulary on training.",
+      "Repeated validation-driven experimentation biases winner estimates; no statistical significance or fresh test performance is claimed."
+    ],
+    "train_errors": {
+      "featB_last2_transition": [
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Change Approval for Purchase Order",
+          "cases": 18,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Create Purchase Order Item",
+          "cases": 8,
+          "positives": 5,
+          "FP": 3,
+          "FN": 0,
+          "TP": 5,
+          "prevalence": 0.625,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Release Purchase Order",
+          "cases": 1,
+          "positives": 1,
+          "FP": 0,
+          "FN": 0,
+          "TP": 1,
+          "prevalence": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Vendor creates invoice",
+          "cases": 15,
+          "positives": 1,
+          "FP": 0,
+          "FN": 0,
+          "TP": 1,
+          "prevalence": 0.0666666667,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Block Purchase Order Item",
+          "cases": 46,
+          "positives": 6,
+          "FP": 5,
+          "FN": 1,
+          "TP": 5,
+          "prevalence": 0.1304347826,
+          "false_positive_rate": 0.125,
+          "false_negative_rate": 0.1666666667
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Approval for Purchase Order",
+          "cases": 664,
+          "positives": 224,
+          "FP": 269,
+          "FN": 0,
+          "TP": 224,
+          "prevalence": 0.3373493976,
+          "false_positive_rate": 0.6113636364,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Currency",
+          "cases": 4,
+          "positives": 2,
+          "FP": 1,
+          "FN": 0,
+          "TP": 2,
+          "prevalence": 0.5,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Delivery Indicator",
+          "cases": 68,
+          "positives": 5,
+          "FP": 0,
+          "FN": 1,
+          "TP": 4,
+          "prevalence": 0.0735294118,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.2
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Storage Location",
+          "cases": 30,
+          "positives": 4,
+          "FP": 11,
+          "FN": 0,
+          "TP": 4,
+          "prevalence": 0.1333333333,
+          "false_positive_rate": 0.4230769231,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Delete Purchase Order Item",
+          "cases": 2092,
+          "positives": 12,
+          "FP": 0,
+          "FN": 12,
+          "TP": 0,
+          "prevalence": 0.0057361377,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Receive Order Confirmation",
+          "cases": 7415,
+          "positives": 221,
+          "FP": 364,
+          "FN": 77,
+          "TP": 144,
+          "prevalence": 0.0298044504,
+          "false_positive_rate": 0.0505977203,
+          "false_negative_rate": 0.3484162896
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Goods Receipt",
+          "cases": 15632,
+          "positives": 591,
+          "FP": 430,
+          "FN": 230,
+          "TP": 361,
+          "prevalence": 0.0378070624,
+          "false_positive_rate": 0.0285885247,
+          "false_negative_rate": 0.3891708968
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Invoice Receipt",
+          "cases": 182,
+          "positives": 9,
+          "FP": 18,
+          "FN": 3,
+          "TP": 6,
+          "prevalence": 0.0494505495,
+          "false_positive_rate": 0.1040462428,
+          "false_negative_rate": 0.3333333333
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Service Entry Sheet",
+          "cases": 485,
+          "positives": 10,
+          "FP": 2,
+          "FN": 9,
+          "TP": 1,
+          "prevalence": 0.0206185567,
+          "false_positive_rate": 0.0042105263,
+          "false_negative_rate": 0.9
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Release Purchase Order",
+          "cases": 273,
+          "positives": 93,
+          "FP": 79,
+          "FN": 0,
+          "TP": 93,
+          "prevalence": 0.3406593407,
+          "false_positive_rate": 0.4388888889,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> SRM: Created",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Vendor creates debit memo",
+          "cases": 283,
+          "positives": 186,
+          "FP": 93,
+          "FN": 0,
+          "TP": 186,
+          "prevalence": 0.6572438163,
+          "false_positive_rate": 0.9587628866,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Vendor creates invoice",
+          "cases": 24196,
+          "positives": 1257,
+          "FP": 2465,
+          "FN": 492,
+          "TP": 765,
+          "prevalence": 0.0519507357,
+          "false_positive_rate": 0.1074589128,
+          "false_negative_rate": 0.3914081146
+        },
+        {
+          "featB_last2_transition": "Create Purchase Requisition Item -> Create Purchase Order Item",
+          "cases": 542,
+          "positives": 120,
+          "FP": 381,
+          "FN": 0,
+          "TP": 120,
+          "prevalence": 0.221402214,
+          "false_positive_rate": 0.9028436019,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Release Purchase Order -> Change Approval for Purchase Order",
+          "cases": 10,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "SRM: Created -> SRM: Complete",
+          "cases": 454,
+          "positives": 15,
+          "FP": 0,
+          "FN": 12,
+          "TP": 3,
+          "prevalence": 0.0330396476,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.8
+        },
+        {
+          "featB_last2_transition": "SRM: Created -> SRM: Incomplete",
+          "cases": 4,
+          "positives": 1,
+          "FP": 0,
+          "FN": 0,
+          "TP": 1,
+          "prevalence": 0.25,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates debit memo -> Create Purchase Order Item",
+          "cases": 30,
+          "positives": 30,
+          "FP": 0,
+          "FN": 0,
+          "TP": 30,
+          "prevalence": 1.0,
+          "false_positive_rate": null,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates debit memo -> Vendor creates invoice",
+          "cases": 15,
+          "positives": 3,
+          "FP": 12,
+          "FN": 0,
+          "TP": 3,
+          "prevalence": 0.2,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Change Approval for Purchase Order",
+          "cases": 8,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Create Purchase Order Item",
+          "cases": 882,
+          "positives": 27,
+          "FP": 24,
+          "FN": 12,
+          "TP": 15,
+          "prevalence": 0.0306122449,
+          "false_positive_rate": 0.0280701754,
+          "false_negative_rate": 0.4444444444
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Create Purchase Requisition Item",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> SRM: Created",
+          "cases": 12,
+          "positives": 2,
+          "FP": 7,
+          "FN": 0,
+          "TP": 2,
+          "prevalence": 0.1666666667,
+          "false_positive_rate": 0.7,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Vendor creates debit memo",
+          "cases": 11,
+          "positives": 4,
+          "FP": 7,
+          "FN": 0,
+          "TP": 4,
+          "prevalence": 0.3636363636,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Vendor creates invoice",
+          "cases": 26,
+          "positives": 6,
+          "FP": 7,
+          "FN": 0,
+          "TP": 6,
+          "prevalence": 0.2307692308,
+          "false_positive_rate": 0.35,
+          "false_negative_rate": 0.0
+        }
+      ],
+      "featA_flow_type": [
+        {
+          "featA_flow_type": "2-way match",
+          "cases": 132,
+          "positives": 5,
+          "FP": 6,
+          "FN": 0,
+          "TP": 5,
+          "prevalence": 0.0378787879,
+          "false_positive_rate": 0.0472440945,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featA_flow_type": "3-way match, invoice after GR",
+          "cases": 3436,
+          "positives": 241,
+          "FP": 440,
+          "FN": 46,
+          "TP": 195,
+          "prevalence": 0.0701396973,
+          "false_positive_rate": 0.13771518,
+          "false_negative_rate": 0.1908713693
+        },
+        {
+          "featA_flow_type": "3-way match, invoice before GR",
+          "cases": 47115,
+          "positives": 2480,
+          "FP": 3637,
+          "FN": 771,
+          "TP": 1709,
+          "prevalence": 0.0526371644,
+          "false_positive_rate": 0.081483141,
+          "false_negative_rate": 0.3108870968
+        },
+        {
+          "featA_flow_type": "Consignment",
+          "cases": 2725,
+          "positives": 109,
+          "FP": 95,
+          "FN": 32,
+          "TP": 77,
+          "prevalence": 0.04,
+          "false_positive_rate": 0.0363149847,
+          "false_negative_rate": 0.2935779817
+        }
+      ],
+      "month": [
+        {
+          "month": "2015-12",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-03",
+          "cases": 2,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-04",
+          "cases": 1,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-05",
+          "cases": 2,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-07",
+          "cases": 1,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-08",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-09",
+          "cases": 2,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-10",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-11",
+          "cases": 2,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.5,
+          "false_negative_rate": null
+        },
+        {
+          "month": "2017-12",
+          "cases": 6,
+          "positives": 3,
+          "FP": 1,
+          "FN": 0,
+          "TP": 3,
+          "prevalence": 0.5,
+          "false_positive_rate": 0.3333333333,
+          "false_negative_rate": 0.0
+        },
+        {
+          "month": "2018-01",
+          "cases": 13415,
+          "positives": 619,
+          "FP": 775,
+          "FN": 228,
+          "TP": 391,
+          "prevalence": 0.0461423779,
+          "false_positive_rate": 0.0605658018,
+          "false_negative_rate": 0.3683360258
+        },
+        {
+          "month": "2018-02",
+          "cases": 18807,
+          "positives": 1149,
+          "FP": 1558,
+          "FN": 271,
+          "TP": 878,
+          "prevalence": 0.0610942734,
+          "false_positive_rate": 0.0882319628,
+          "false_negative_rate": 0.2358572672
+        },
+        {
+          "month": "2018-03",
+          "cases": 21164,
+          "positives": 1064,
+          "FP": 1838,
+          "FN": 350,
+          "TP": 714,
+          "prevalence": 0.0502740503,
+          "false_positive_rate": 0.0914427861,
+          "false_negative_rate": 0.3289473684
+        },
+        {
+          "month": "2018-04",
+          "cases": 3,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        }
+      ]
+    },
+    "validation_errors": {
+      "featB_last2_transition": [
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Change Approval for Purchase Order",
+          "cases": 53,
+          "positives": 1,
+          "FP": 0,
+          "FN": 1,
+          "TP": 0,
+          "prevalence": 0.0188679245,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Create Purchase Order Item",
+          "cases": 2,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Change Approval for Purchase Order -> Vendor creates invoice",
+          "cases": 13,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Block Purchase Order Item",
+          "cases": 33,
+          "positives": 1,
+          "FP": 1,
+          "FN": 1,
+          "TP": 0,
+          "prevalence": 0.0303030303,
+          "false_positive_rate": 0.03125,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Approval for Purchase Order",
+          "cases": 75,
+          "positives": 9,
+          "FP": 62,
+          "FN": 0,
+          "TP": 9,
+          "prevalence": 0.12,
+          "false_positive_rate": 0.9393939394,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Delivery Indicator",
+          "cases": 106,
+          "positives": 0,
+          "FP": 13,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.1226415094,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change Storage Location",
+          "cases": 51,
+          "positives": 12,
+          "FP": 8,
+          "FN": 6,
+          "TP": 6,
+          "prevalence": 0.2352941176,
+          "false_positive_rate": 0.2051282051,
+          "false_negative_rate": 0.5
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Change payment term",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Delete Purchase Order Item",
+          "cases": 1189,
+          "positives": 8,
+          "FP": 0,
+          "FN": 8,
+          "TP": 0,
+          "prevalence": 0.0067283431,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Receive Order Confirmation",
+          "cases": 5394,
+          "positives": 204,
+          "FP": 338,
+          "FN": 161,
+          "TP": 43,
+          "prevalence": 0.0378197998,
+          "false_positive_rate": 0.0651252408,
+          "false_negative_rate": 0.7892156863
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Goods Receipt",
+          "cases": 14531,
+          "positives": 389,
+          "FP": 948,
+          "FN": 313,
+          "TP": 76,
+          "prevalence": 0.026770353,
+          "false_positive_rate": 0.0670343657,
+          "false_negative_rate": 0.8046272494
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Invoice Receipt",
+          "cases": 64,
+          "positives": 3,
+          "FP": 24,
+          "FN": 3,
+          "TP": 0,
+          "prevalence": 0.046875,
+          "false_positive_rate": 0.393442623,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Record Service Entry Sheet",
+          "cases": 371,
+          "positives": 5,
+          "FP": 0,
+          "FN": 5,
+          "TP": 0,
+          "prevalence": 0.0134770889,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Release Purchase Order",
+          "cases": 9,
+          "positives": 2,
+          "FP": 7,
+          "FN": 0,
+          "TP": 2,
+          "prevalence": 0.2222222222,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Vendor creates debit memo",
+          "cases": 252,
+          "positives": 113,
+          "FP": 139,
+          "FN": 1,
+          "TP": 112,
+          "prevalence": 0.4484126984,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0088495575
+        },
+        {
+          "featB_last2_transition": "Create Purchase Order Item -> Vendor creates invoice",
+          "cases": 19189,
+          "positives": 932,
+          "FP": 2897,
+          "FN": 546,
+          "TP": 386,
+          "prevalence": 0.0485694929,
+          "false_positive_rate": 0.1586788629,
+          "false_negative_rate": 0.5858369099
+        },
+        {
+          "featB_last2_transition": "Create Purchase Requisition Item -> Create Purchase Order Item",
+          "cases": 367,
+          "positives": 66,
+          "FP": 284,
+          "FN": 0,
+          "TP": 66,
+          "prevalence": 0.1798365123,
+          "false_positive_rate": 0.9435215947,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Release Purchase Order -> Change Approval for Purchase Order",
+          "cases": 2,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Release Purchase Order -> Create Purchase Order Item",
+          "cases": 1,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "SRM: Created -> SRM: Complete",
+          "cases": 209,
+          "positives": 6,
+          "FP": 0,
+          "FN": 6,
+          "TP": 0,
+          "prevalence": 0.028708134,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "SRM: Created -> SRM: Incomplete",
+          "cases": 2,
+          "positives": 0,
+          "FP": 0,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Vendor creates debit memo -> Create Purchase Order Item",
+          "cases": 8,
+          "positives": 6,
+          "FP": 2,
+          "FN": 1,
+          "TP": 5,
+          "prevalence": 0.75,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.1666666667
+        },
+        {
+          "featB_last2_transition": "Vendor creates debit memo -> Vendor creates invoice",
+          "cases": 1,
+          "positives": 0,
+          "FP": 1,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Create Purchase Order Item",
+          "cases": 583,
+          "positives": 21,
+          "FP": 10,
+          "FN": 16,
+          "TP": 5,
+          "prevalence": 0.0360205832,
+          "false_positive_rate": 0.0177935943,
+          "false_negative_rate": 0.7619047619
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Create Purchase Requisition Item",
+          "cases": 2,
+          "positives": 0,
+          "FP": 2,
+          "FN": 0,
+          "TP": 0,
+          "prevalence": 0.0,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": null
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> SRM: Created",
+          "cases": 5,
+          "positives": 1,
+          "FP": 3,
+          "FN": 1,
+          "TP": 0,
+          "prevalence": 0.2,
+          "false_positive_rate": 0.75,
+          "false_negative_rate": 1.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Vendor creates debit memo",
+          "cases": 8,
+          "positives": 4,
+          "FP": 4,
+          "FN": 0,
+          "TP": 4,
+          "prevalence": 0.5,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0
+        },
+        {
+          "featB_last2_transition": "Vendor creates invoice -> Vendor creates invoice",
+          "cases": 11,
+          "positives": 3,
+          "FP": 6,
+          "FN": 1,
+          "TP": 2,
+          "prevalence": 0.2727272727,
+          "false_positive_rate": 0.75,
+          "false_negative_rate": 0.3333333333
+        }
+      ],
+      "featA_flow_type": [
+        {
+          "featA_flow_type": "2-way match",
+          "cases": 93,
+          "positives": 2,
+          "FP": 0,
+          "FN": 1,
+          "TP": 1,
+          "prevalence": 0.0215053763,
+          "false_positive_rate": 0.0,
+          "false_negative_rate": 0.5
+        },
+        {
+          "featA_flow_type": "3-way match, invoice after GR",
+          "cases": 2591,
+          "positives": 104,
+          "FP": 477,
+          "FN": 45,
+          "TP": 59,
+          "prevalence": 0.0401389425,
+          "false_positive_rate": 0.1917973462,
+          "false_negative_rate": 0.4326923077
+        },
+        {
+          "featA_flow_type": "3-way match, invoice before GR",
+          "cases": 37060,
+          "positives": 1582,
+          "FP": 4155,
+          "FN": 958,
+          "TP": 624,
+          "prevalence": 0.0426875337,
+          "false_positive_rate": 0.1171148317,
+          "false_negative_rate": 0.605562579
+        },
+        {
+          "featA_flow_type": "Consignment",
+          "cases": 2788,
+          "positives": 98,
+          "FP": 117,
+          "FN": 66,
+          "TP": 32,
+          "prevalence": 0.0351506456,
+          "false_positive_rate": 0.0434944238,
+          "false_negative_rate": 0.6734693878
+        }
+      ],
+      "month": [
+        {
+          "month": "2018-06",
+          "cases": 21615,
+          "positives": 864,
+          "FP": 2443,
+          "FN": 526,
+          "TP": 338,
+          "prevalence": 0.0399722415,
+          "false_positive_rate": 0.1177292661,
+          "false_negative_rate": 0.6087962963
+        },
+        {
+          "month": "2018-07",
+          "cases": 20203,
+          "positives": 898,
+          "FP": 2243,
+          "FN": 526,
+          "TP": 372,
+          "prevalence": 0.0444488442,
+          "false_positive_rate": 0.1161875162,
+          "false_negative_rate": 0.5857461024
+        },
+        {
+          "month": "2018-08",
+          "cases": 714,
+          "positives": 24,
+          "FP": 63,
+          "FN": 18,
+          "TP": 6,
+          "prevalence": 0.0336134454,
+          "false_positive_rate": 0.0913043478,
+          "false_negative_rate": 0.75
+        }
+      ]
+    },
+    "feature_importance_caution": "Impurity importance is biased toward continuous/high-cardinality and correlated features. It is descriptive only.",
+    "rf_top_encoded_importances": [
+      [
+        "numeric__featB_max_step_seconds",
+        0.12519226068405728
+      ],
+      [
+        "numeric__featB_mean_step_seconds",
+        0.12496670952578279
+      ],
+      [
+        "numeric__featA_elapsed_seconds",
+        0.12453421492114979
+      ],
+      [
+        "numeric__featA_pred_hour",
+        0.06757945313564373
+      ],
+      [
+        "categorical__featA_spend_area_Trading & End Products",
+        0.047013427127267
+      ],
+      [
+        "numeric__featA_pred_dayofweek",
+        0.04121428976304377
+      ],
+      [
+        "categorical__featA_last_activity_Vendor creates debit memo",
+        0.037856564089282445
+      ],
+      [
+        "categorical__featB_last2_transition_Create Purchase Order Item -> Vendor creates debit memo",
+        0.0376451212013343
+      ],
+      [
+        "categorical__featA_spend_area_Packaging",
+        0.030269305627895298
+      ],
+      [
+        "categorical__featB_last2_transition_Create Purchase Order Item -> Change Approval for Purchase Order",
+        0.024893571888345678
+      ],
+      [
+        "numeric__featB_cnt_change_approval_for_purchase_order",
+        0.020582501729155735
+      ],
+      [
+        "categorical__featA_last_activity_Change Approval for Purchase Order",
+        0.019990971423924815
+      ],
+      [
+        "categorical__featA_spend_area_Latex & Monomers",
+        0.016655828294652203
+      ],
+      [
+        "categorical__featB_last2_transition_Create Purchase Order Item -> Delete Purchase Order Item",
+        0.014252700755515497
+      ],
+      [
+        "categorical__featA_spend_area_Additives",
+        0.014024374094325403
+      ]
+    ]
+  },
+  "post_shift_feasibility": {
+    "observation_cutoff": "2019-01-17 00:00:00+00:00",
+    "latest_mature_prediction": "2018-11-18 00:00:00+00:00",
+    "existing_test_start": "2018-10-01 00:00:00+00:00",
+    "calendar_feasible": true,
+    "fresh_independent_post_september_holdout": false,
+    "explanation": "Oct 1 through Nov 18 00:00 UTC can mature by Jan 17. All eligible post-September cases are in the existing held-out partition. Its prior repeated inspection prevents treating it as a fresh confirmatory test; this study does not read its labels. Later predictions lack a full 60-day window. New later data and a later cutoff are needed for fresh evaluation; no cutoff changes are made here."
+  },
+  "held_out_labels_read": false,
+  "results": {
+    "Logistic Regression": {
+      "pr_auc": 0.12434032949368129,
+      "roc_auc": 0.6887701354618779,
+      "precision": 0.0859703676605085,
+      "recall": 0.5263157894736842,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.17113305124588624,
+      "precision_top10": 0.1457451810061119,
+      "recall_top10": 0.3471444568868981,
+      "training_seconds": 0.4072180839975772,
+      "features_removed": [],
+      "feature_count": 23
+    },
+    "Random Forest": {
+      "pr_auc": 0.16567877819676452,
+      "roc_auc": 0.7079470602820664,
+      "precision": 0.13101555352241537,
+      "recall": 0.4008958566629339,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.21767748001880582,
+      "precision_top10": 0.14974141984015044,
+      "recall_top10": 0.35666293393057114,
+      "training_seconds": 6.5892452920015785,
+      "features_removed": [],
+      "feature_count": 23
+    },
+    "MLP-A": {
+      "pr_auc": 0.16821805547656987,
+      "roc_auc": 0.6914466737891515,
+      "precision": 0.08813219829744617,
+      "recall": 0.49272116461366183,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.2167371885284438,
+      "precision_top10": 0.14033850493653033,
+      "recall_top10": 0.33426651735722285,
+      "training_seconds": 12.76271537499997,
+      "features_removed": [],
+      "feature_count": 23,
+      "epochs": 166
+    },
+    "MLP-B": {
+      "pr_auc": 0.1593310623947377,
+      "roc_auc": 0.6438555390456233,
+      "precision": 0.08827252848429049,
+      "recall": 0.429451287793953,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.20451339915373765,
+      "precision_top10": 0.13540197461212977,
+      "recall_top10": 0.322508398656215,
+      "training_seconds": 19.742392833999475,
+      "features_removed": [],
+      "feature_count": 23,
+      "epochs": 200
+    },
+    "CatBoost-balanced": {
+      "pr_auc": 0.1580883162352523,
+      "roc_auc": 0.705785518336111,
+      "precision": 0.09639316599873445,
+      "recall": 0.5117581187010078,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.22049835448989186,
+      "precision_top10": 0.14950634696755993,
+      "recall_top10": 0.3561030235162374,
+      "training_seconds": 14.798270250001224,
+      "features_removed": [],
+      "feature_count": 23
+    },
+    "CatBoost-unweighted": {
+      "pr_auc": 0.14364749939148816,
+      "roc_auc": 0.7022284327306925,
+      "precision": 0.27,
+      "recall": 0.015117581187010079,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.2143864598025388,
+      "precision_top10": 0.15420780441937001,
+      "recall_top10": 0.3673012318029115,
+      "training_seconds": 14.380165458998817,
+      "features_removed": [],
+      "feature_count": 23
+    },
+    "RF-no-transition": {
+      "pr_auc": 0.16270589878950842,
+      "roc_auc": 0.7009055402851049,
+      "precision": 0.13771839671120248,
+      "recall": 0.3751399776035834,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.2016925246826516,
+      "precision_top10": 0.15021156558533144,
+      "recall_top10": 0.35778275475923854,
+      "training_seconds": 3.5891620420006802,
+      "features_removed": [
+        "featB_last2_transition"
+      ],
+      "feature_count": 22
+    },
+    "RF-no-activity-identities": {
+      "pr_auc": 0.12326746556704257,
+      "roc_auc": 0.6910333094066654,
+      "precision": 0.1348177147051627,
+      "recall": 0.30851063829787234,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.1772449459332393,
+      "precision_top10": 0.13305124588622472,
+      "recall_top10": 0.3169092945128779,
+      "training_seconds": 3.313851875002001,
+      "features_removed": [
+        "featB_last2_transition",
+        "featA_first_activity",
+        "featA_last_activity"
+      ],
+      "feature_count": 20
+    },
+    "RF-no-calendar": {
+      "pr_auc": 0.1436794453885007,
+      "roc_auc": 0.6953549916674403,
+      "precision": 0.11976047904191617,
+      "recall": 0.4143337066069429,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.19417019275975553,
+      "precision_top10": 0.14527503526093088,
+      "recall_top10": 0.3460246360582307,
+      "training_seconds": 6.150100916998781,
+      "features_removed": [
+        "featA_pred_hour",
+        "featA_pred_dayofweek"
+      ],
+      "feature_count": 21
+    }
+  },
+  "comparison_caution": "Fresh fits of original configurations on identical cases. No deployed artifact was fitted or replaced. Original PR-AUC values checked separately against saved reports. No multiple-testing-adjusted improvement claim."
+}
