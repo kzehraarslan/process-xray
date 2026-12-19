@@ -1,0 +1,6 @@
+# Python 3.12; CPU-only benchmark, no pretrained or CUDA dependencies on macOS.
+# macOS XGBoost needs libomp; PyTorch's bundled torch/lib/libomp.dylib can be
+# exposed via DYLD_LIBRARY_PATH at process launch (see benchmark report).
+-r requirements-catboost.txt
+xgboost==3.4.1
+torch==2.15.0

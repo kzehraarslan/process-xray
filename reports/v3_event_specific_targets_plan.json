@@ -1,0 +1,156 @@
+{
+  "label_definitions": {
+    "Change Price": "event_label_change_price",
+    "Change Quantity": "event_label_change_quantity",
+    "Cancel Goods Receipt": "event_label_cancel_goods_receipt",
+    "Cancel Invoice Receipt": "event_label_cancel_invoice_receipt"
+  },
+  "configuration": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "feature_columns": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice",
+    "ctxV3_resource_1",
+    "ctxV3_amount_1",
+    "ctxV3_resource_2",
+    "ctxV3_amount_2"
+  ],
+  "folds": [
+    {
+      "evaluation_start": "2018-03-16T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-22T00:00:00+00:00",
+      "fit_cases": 3162,
+      "fit_positives": 137,
+      "evaluation_cases": 4144,
+      "evaluation_positives": 214,
+      "fit_case_id_sha256": "4c72538d35ca93fbc07d2a66898b157223452d66e2258797e9f7c4e5551b616f",
+      "evaluation_case_id_sha256": "613c35fc237afc6028d22d95459d798110b1833846fc1f4e1bcc7da8684d6217",
+      "fit_last_prediction": "2018-01-13T01:09:00+00:00",
+      "fit_last_label_available": "2018-03-14T01:09:00+00:00",
+      "evaluation_last_label_available": "2018-05-20T22:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-22T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-28T00:00:00+00:00",
+      "fit_cases": 6403,
+      "fit_positives": 267,
+      "evaluation_cases": 3860,
+      "evaluation_positives": 170,
+      "fit_case_id_sha256": "376b0fcf179bb059de0d91b576b3db32c3f3c1b95ede56c2703ffdabd7bd7b2b",
+      "evaluation_case_id_sha256": "32598da1c95faf6e3200fbab10386e4666b560506c8f4b71e4aae2c4e94adcb4",
+      "fit_last_prediction": "2018-01-20T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-21T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-26T21:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-28T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-04-02T00:00:00+00:00",
+      "fit_cases": 10367,
+      "fit_positives": 467,
+      "evaluation_cases": 2652,
+      "evaluation_positives": 136,
+      "fit_case_id_sha256": "fb650b48e0152c346ee7d4d443bea63a02b7909365efe59f3470e10f90a14c42",
+      "evaluation_case_id_sha256": "d959e7ea3ee0720f93ea4319272ab05b7cdf9c58951122af5842e0354d92fdd6",
+      "fit_last_prediction": "2018-01-26T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-27T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-31T15:27:00+00:00"
+    }
+  ],
+  "semantics": {
+    "Change Price": {
+      "interpretation": "Recorded price revision in the purchasing process; reason and correctness of the previous price are not labeled.",
+      "necessarily_harmful": false,
+      "rework_defensibility": "Revision-related proxy; may be legitimate commercial or post-invoice adjustment. Not confirmed erroneous/wasteful rework."
+    },
+    "Change Quantity": {
+      "interpretation": "Recorded quantity revision; neither the cause nor whether demand changed legitimately is labeled.",
+      "necessarily_harmful": false,
+      "rework_defensibility": "Revision-related proxy, possibly normal requirement/invoice adaptation. Not inherently operational failure."
+    },
+    "Cancel Goods Receipt": {
+      "interpretation": "Recorded cancellation/reversal of a goods-receipt posting; not proof that a corrective repost or physical return occurs.",
+      "necessarily_harmful": false,
+      "rework_defensibility": "Stronger reversal/correction-related proxy, but cancellation can be an approved normal correction; harm and reason are unknown."
+    },
+    "Cancel Invoice Receipt": {
+      "interpretation": "Recorded invoice-receipt cancellation/reversal; no reason code or linked corrective-cycle gold standard in the modeled event fields.",
+      "necessarily_harmful": false,
+      "rework_defensibility": "Stronger invoice reversal/correction-related proxy. Does not establish fraud, financial loss or avoidable failure."
+    }
+  },
+  "semantic_sources": {
+    "official_bpi": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+    "challenge_analysis": "https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-7.pdf",
+    "sap_correction_example": "https://learning.sap.com/courses/managing-logistics-in-sap-business-one/solving-issues-in-purchasing",
+    "sap_change_order_example": "https://help.sap.com/docs/buying-invoicing/sap-ariba-procurement-solutions-buyer-help-roadmap/6b3a578ec1da1014b785f00147c72555.html"
+  },
+  "support_policy": {
+    "inner_fit_min_cases": 200,
+    "inner_fit_min_positives": 20,
+    "inner_fit_min_negatives": 20,
+    "full_fit_min_cases": 1000,
+    "full_fit_min_positives": 100,
+    "full_fit_min_negatives": 100
+  },
+  "decisions": "No model/feature/architecture search. Fit each target once on full original training if full training support passes; skip unsupported inner fits. All 27 features and all original cases are retained; other-target positives remain negatives for the target being modeled.",
+  "validation_audit_disclosure": "Main-validation labels are inspected for descriptive label audit, as requested. They do not select configurations, targets, thresholds or stopping. Model feasibility gates use training labels only. All validation model results remain exploratory.",
+  "eligibility": "Unchanged union-eligible cases: no ANY original target in prefix. Do not re-admit cases eligible only for a different individual target. Fixed 60-day maturity/cutoff and all frozen partitions retained.",
+  "documentation_discrepancy": "reports/target_definition.md contains a legacy completion-based censor rule and no V2 60-day window; src/features/build_prefixes_v2.py is authoritative for this experiment. Existing documentation is not overwritten.",
+  "input_sha256": {
+    "data/processed/prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "data/processed/events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "reports/v3_business_context_results.json": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "data/processed/v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+    "data/processed/v3_catboost_optimization/inner_predictions.parquet": "aab6b6441854336bfa1b30149250390c288b4f28ccad8759a7ee1074c93c380e",
+    "data/processed/best_baseline_model_v2.joblib": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+    "reports/v2_target_event_composition.json": "d46638ae766c8156ffbf868029e2361a9e9d647433e40857cc8b18a64fc95cf8",
+    "src/features/build_prefixes_v2.py": "07cf5495343d362f8ab89cac76a11827cd0d324dcae449f349eeb26aa4a52921",
+    "src/features/build_context_v3.py": "addbc715f810de0d265a024e6c42ec36e35c8e8c86abfb9669f7767249ef256a",
+    "src/models/train_catboost_v2.py": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463",
+    "src/models/train_baseline_v2.py": "58a45a0e3d9af243c8db14e84c56ca6420dbbc604fea477fe054de422057d63c"
+  },
+  "code_sha256": {
+    "labels": "3a78881ed3e34a314334e29bfbc6d1d9722319a44329baffc2fa2cb136bb9870",
+    "training": "f318628905ba150d067f3bfef30061ab609610ba6e21c36858729b61d11f3066"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "catboost": "1.2.10",
+    "pandas": "3.1.1"
+  }
+}

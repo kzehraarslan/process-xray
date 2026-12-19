@@ -1,0 +1,296 @@
+{
+  "experiment": "V3 two-group ablation",
+  "python": "3.12.16",
+  "catboost": "1.2.10",
+  "configuration": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "train_cases": 53408,
+  "validation_cases": 42532,
+  "partition_hashes": {
+    "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+    "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+  },
+  "saved_comparison_sha256": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+  "saved_comparisons": {
+    "V2": {
+      "feature_count": 23,
+      "feature_columns": [
+        "featA_flow_type",
+        "featA_spend_area",
+        "featA_first_activity",
+        "featA_last_activity",
+        "featA_elapsed_seconds",
+        "featA_pred_hour",
+        "featA_pred_dayofweek",
+        "featB_unique_activity_count",
+        "featB_repeat_count",
+        "featB_has_repeat",
+        "featB_mean_step_seconds",
+        "featB_max_step_seconds",
+        "featB_last2_transition",
+        "featB_cnt_change_approval_for_purchase_order",
+        "featB_cnt_create_purchase_order_item",
+        "featB_cnt_create_purchase_requisition_item",
+        "featB_cnt_delete_purchase_order_item",
+        "featB_cnt_receive_order_confirmation",
+        "featB_cnt_record_goods_receipt",
+        "featB_cnt_record_service_entry_sheet",
+        "featB_cnt_srm:_complete",
+        "featB_cnt_srm:_created",
+        "featB_cnt_vendor_creates_invoice"
+      ],
+      "training_seconds": 15.257285209001566,
+      "validation_metrics": {
+        "pr_auc": 0.1580883162352523,
+        "roc_auc": 0.705785518336111,
+        "precision": 0.09639316599873445,
+        "recall": 0.5117581187010078,
+        "positive_prevalence": 0.041991911972162135,
+        "precision_top5": 0.22049835448989186,
+        "precision_top10": 0.14950634696755993,
+        "recall_top10": 0.3561030235162374
+      },
+      "cohorts": {
+        "Vendor creates invoice": {
+          "cases": 19189,
+          "pr_auc": 0.13199741878294993,
+          "roc_auc": 0.6803593001308686,
+          "precision": 0.09229390681003584,
+          "recall": 0.5525751072961373,
+          "positive_prevalence": 0.04856949293866278,
+          "precision_top5": 0.22604166666666667,
+          "precision_top10": 0.16102136529442418,
+          "recall_top10": 0.3315450643776824
+        },
+        "Record Goods Receipt": {
+          "cases": 14531,
+          "pr_auc": 0.06689584174494724,
+          "roc_auc": 0.6131085402958389,
+          "precision": 0.050538525269262634,
+          "recall": 0.31362467866323906,
+          "positive_prevalence": 0.02677035303833184,
+          "precision_top5": 0.07290233837689133,
+          "precision_top10": 0.05845942228335626,
+          "recall_top10": 0.2185089974293059
+        }
+      }
+    },
+    "V3-event-context": {
+      "feature_count": 27,
+      "feature_columns": [
+        "featA_flow_type",
+        "featA_spend_area",
+        "featA_first_activity",
+        "featA_last_activity",
+        "featA_elapsed_seconds",
+        "featA_pred_hour",
+        "featA_pred_dayofweek",
+        "featB_unique_activity_count",
+        "featB_repeat_count",
+        "featB_has_repeat",
+        "featB_mean_step_seconds",
+        "featB_max_step_seconds",
+        "featB_last2_transition",
+        "featB_cnt_change_approval_for_purchase_order",
+        "featB_cnt_create_purchase_order_item",
+        "featB_cnt_create_purchase_requisition_item",
+        "featB_cnt_delete_purchase_order_item",
+        "featB_cnt_receive_order_confirmation",
+        "featB_cnt_record_goods_receipt",
+        "featB_cnt_record_service_entry_sheet",
+        "featB_cnt_srm:_complete",
+        "featB_cnt_srm:_created",
+        "featB_cnt_vendor_creates_invoice",
+        "ctxV3_resource_1",
+        "ctxV3_amount_1",
+        "ctxV3_resource_2",
+        "ctxV3_amount_2"
+      ],
+      "training_seconds": 19.389565916004358,
+      "validation_metrics": {
+        "pr_auc": 0.24953325425058392,
+        "roc_auc": 0.7604048919345143,
+        "precision": 0.1246032841175659,
+        "recall": 0.5055991041433371,
+        "positive_prevalence": 0.041991911972162135,
+        "precision_top5": 0.2566995768688293,
+        "precision_top10": 0.17465914433474378,
+        "recall_top10": 0.416013437849944
+      },
+      "cohorts": {
+        "Vendor creates invoice": {
+          "cases": 19189,
+          "pr_auc": 0.25154895379437925,
+          "roc_auc": 0.7285336907637989,
+          "precision": 0.10679824561403509,
+          "recall": 0.5225321888412017,
+          "positive_prevalence": 0.04856949293866278,
+          "precision_top5": 0.28125,
+          "precision_top10": 0.18916102136529442,
+          "recall_top10": 0.3894849785407725
+        },
+        "Record Goods Receipt": {
+          "cases": 14531,
+          "pr_auc": 0.1112919103056256,
+          "roc_auc": 0.7154740442060497,
+          "precision": 0.09975267930750206,
+          "recall": 0.3110539845758355,
+          "positive_prevalence": 0.02677035303833184,
+          "precision_top5": 0.11141678129298486,
+          "precision_top10": 0.09422283356258597,
+          "recall_top10": 0.35218508997429304
+        }
+      }
+    }
+  },
+  "new_fits": 2,
+  "results": {
+    "V3-resource-only": {
+      "feature_columns": [
+        "featA_flow_type",
+        "featA_spend_area",
+        "featA_first_activity",
+        "featA_last_activity",
+        "featA_elapsed_seconds",
+        "featA_pred_hour",
+        "featA_pred_dayofweek",
+        "featB_unique_activity_count",
+        "featB_repeat_count",
+        "featB_has_repeat",
+        "featB_mean_step_seconds",
+        "featB_max_step_seconds",
+        "featB_last2_transition",
+        "featB_cnt_change_approval_for_purchase_order",
+        "featB_cnt_create_purchase_order_item",
+        "featB_cnt_create_purchase_requisition_item",
+        "featB_cnt_delete_purchase_order_item",
+        "featB_cnt_receive_order_confirmation",
+        "featB_cnt_record_goods_receipt",
+        "featB_cnt_record_service_entry_sheet",
+        "featB_cnt_srm:_complete",
+        "featB_cnt_srm:_created",
+        "featB_cnt_vendor_creates_invoice",
+        "ctxV3_resource_1",
+        "ctxV3_resource_2"
+      ],
+      "feature_count": 25,
+      "training_seconds": 19.136325874998874,
+      "validation_metrics": {
+        "pr_auc": 0.23644718763607447,
+        "roc_auc": 0.7220612109906129,
+        "precision": 0.11055534179812748,
+        "recall": 0.4826427771556551,
+        "positive_prevalence": 0.041991911972162135,
+        "precision_top5": 0.25716972261401033,
+        "precision_top10": 0.15843911612599906,
+        "recall_top10": 0.37737961926091823
+      },
+      "cohorts": {
+        "Vendor creates invoice": {
+          "cases": 19189,
+          "pr_auc": 0.2450496247024423,
+          "roc_auc": 0.6962548729031207,
+          "precision": 0.09291610673833749,
+          "recall": 0.51931330472103,
+          "positive_prevalence": 0.04856949293866278,
+          "precision_top5": 0.2791666666666667,
+          "precision_top10": 0.1730067743616467,
+          "recall_top10": 0.3562231759656652
+        },
+        "Record Goods Receipt": {
+          "cases": 14531,
+          "pr_auc": 0.10666284783248772,
+          "roc_auc": 0.6287692879311892,
+          "precision": 0.08488805970149253,
+          "recall": 0.23393316195372751,
+          "positive_prevalence": 0.02677035303833184,
+          "precision_top5": 0.1031636863823934,
+          "precision_top10": 0.07359009628610728,
+          "recall_top10": 0.2750642673521851
+        }
+      }
+    },
+    "V3-amount-only": {
+      "feature_columns": [
+        "featA_flow_type",
+        "featA_spend_area",
+        "featA_first_activity",
+        "featA_last_activity",
+        "featA_elapsed_seconds",
+        "featA_pred_hour",
+        "featA_pred_dayofweek",
+        "featB_unique_activity_count",
+        "featB_repeat_count",
+        "featB_has_repeat",
+        "featB_mean_step_seconds",
+        "featB_max_step_seconds",
+        "featB_last2_transition",
+        "featB_cnt_change_approval_for_purchase_order",
+        "featB_cnt_create_purchase_order_item",
+        "featB_cnt_create_purchase_requisition_item",
+        "featB_cnt_delete_purchase_order_item",
+        "featB_cnt_receive_order_confirmation",
+        "featB_cnt_record_goods_receipt",
+        "featB_cnt_record_service_entry_sheet",
+        "featB_cnt_srm:_complete",
+        "featB_cnt_srm:_created",
+        "featB_cnt_vendor_creates_invoice",
+        "ctxV3_amount_1",
+        "ctxV3_amount_2"
+      ],
+      "feature_count": 25,
+      "training_seconds": 14.937879375000193,
+      "validation_metrics": {
+        "pr_auc": 0.16552226364517753,
+        "roc_auc": 0.7313618031000673,
+        "precision": 0.10187531677648251,
+        "recall": 0.5627099664053752,
+        "positive_prevalence": 0.041991911972162135,
+        "precision_top5": 0.22284908321579688,
+        "precision_top10": 0.15444287729196052,
+        "recall_top10": 0.36786114221724525
+      },
+      "cohorts": {
+        "Vendor creates invoice": {
+          "cases": 19189,
+          "pr_auc": 0.14149304821780967,
+          "roc_auc": 0.6951762696229631,
+          "precision": 0.0898676992578251,
+          "recall": 0.5976394849785408,
+          "positive_prevalence": 0.04856949293866278,
+          "precision_top5": 0.22916666666666666,
+          "precision_top10": 0.15476810838978636,
+          "recall_top10": 0.3186695278969957
+        },
+        "Record Goods Receipt": {
+          "cases": 14531,
+          "pr_auc": 0.08211751556289407,
+          "roc_auc": 0.6955827033842201,
+          "precision": 0.07541133455210237,
+          "recall": 0.4241645244215938,
+          "positive_prevalence": 0.02677035303833184,
+          "precision_top5": 0.10178817056396149,
+          "precision_top10": 0.0873452544704264,
+          "recall_top10": 0.3264781491002571
+        }
+      }
+    }
+  },
+  "held_out_test_labels_read": false,
+  "safeguards": "Unchanged V2/V3 builders. Raw event-1/event-2 values preserved. Native numeric borders and category statistics trained on training only. No eval_set, early stopping, tuning, model serialization, or baseline refits.",
+  "limits": "Exploratory group attribution, pending independent V3 leakage verification. Repeated validation use, a single seed and inherited trace features prevent fresh confirmatory or causal claims."
+}

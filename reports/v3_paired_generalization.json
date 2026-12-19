@@ -1,0 +1,770 @@
+{
+  "scope": "Exploratory paired validation audit; no tuning or selection.",
+  "catboost": "1.2.10",
+  "configuration": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "new_fits": 2,
+  "fit_seconds": {
+    "V2": 14.808221624996804,
+    "V3-event-context": 19.362568417003786
+  },
+  "reconstruction": "Saved V2/full-V3 CatBoost binaries and individual scores were absent. Frozen fits reconstructed; all prior overall metrics reproduced to 1e-12 before subgroup analysis.",
+  "frozen_manifest": {
+    "comparison_sha256": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "partition_hashes": {
+      "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+      "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+    },
+    "catboost": "1.2.10",
+    "configuration": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3.0,
+      "loss_function": "Logloss",
+      "auto_class_weights": "Balanced",
+      "random_seed": 42,
+      "task_type": "CPU",
+      "thread_count": 1,
+      "boosting_type": "Plain",
+      "has_time": true,
+      "use_best_model": false,
+      "allow_writing_files": false,
+      "verbose": false
+    }
+  },
+  "paired_predictions_path": "data/processed/v3_paired_validation_predictions.parquet",
+  "paired_predictions_sha256": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+  "alignment_verified": true,
+  "held_out_test_labels_read": false,
+  "definitions": {
+    "resource_seen": "Nonmissing identity observed in TRAINING for the same event position.",
+    "resource_unseen": "Nonmissing identity absent from TRAINING for that position. Missing rows are a separate group.",
+    "missing": "null, blank/whitespace, or exact NONE; diagnostic grouping only, raw feature values unchanged.",
+    "pr_auc": "sklearn average precision; not trapezoidal PR area.",
+    "precision_top10": "Positives among ceil(0.1*N) highest-scored cases WITHIN each subgroup / ceil(0.1*N); original case order breaks score ties.",
+    "lift": "Within-subgroup Precision@Top10 divided by subgroup positive prevalence.",
+    "subgroup_thresholds": "All groups shown; unstable if N<1000, positives<50 or negatives<50. Bootstrap requires N>=200, >=20 positives/negatives and >=30 documents.",
+    "intervals": "400 paired purchasing-document cluster bootstrap resamples, percentile 95%, seed 42; fixed fits, conditional within-group, not adjusted for multiplicity, training variability or reused validation."
+  },
+  "monthly_coverage": {
+    "available_months": [
+      "2018-06",
+      "2018-07",
+      "2018-08"
+    ],
+    "missing_requested_months": [
+      "2018-09",
+      "2018-10"
+    ],
+    "reason": "Unchanged validation ends with label_available_time < Oct 1 and fixed 60-day maturity, so its last prediction is Aug 1. September is a maturity gap; October is held-out. No September/October labels loaded or split changed."
+  },
+  "groups": [
+    {
+      "group": "overall",
+      "cases": 42532,
+      "positives": 1786,
+      "prevalence": 0.041991911972162135,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.1580883162352523,
+        "precision_top10": 0.14950634696755993,
+        "precision_top10_lift": 3.560360553876965,
+        "top10_cases": 4254
+      },
+      "v3": {
+        "pr_auc": 0.24953325425058392,
+        "precision_top10": 0.17465914433474378,
+        "precision_top10_lift": 4.159352030708467,
+        "top10_cases": 4254
+      },
+      "delta_pr_auc": 0.09144493801533163,
+      "bootstrap": {
+        "available": true,
+        "documents": 13500,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.051355696987348445,
+          0.1342153031222161
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource1_seen",
+      "cases": 38154,
+      "positives": 1656,
+      "prevalence": 0.04340305079415002,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.1710047752236451,
+        "precision_top10": 0.15644654088050314,
+        "precision_top10_lift": 3.6045056284750707,
+        "top10_cases": 3816
+      },
+      "v3": {
+        "pr_auc": 0.2567954367646096,
+        "precision_top10": 0.18160377358490565,
+        "precision_top10_lift": 4.18412462400875,
+        "top10_cases": 3816
+      },
+      "delta_pr_auc": 0.08579066154096449,
+      "bootstrap": {
+        "available": true,
+        "documents": 12389,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.046133797237780966,
+          0.12564616596332004
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource1_unseen",
+      "cases": 3760,
+      "positives": 95,
+      "prevalence": 0.02526595744680851,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.055991169489073185,
+        "precision_top10": 0.06382978723404255,
+        "precision_top10_lift": 2.526315789473684,
+        "top10_cases": 376
+      },
+      "v3": {
+        "pr_auc": 0.07406907349323526,
+        "precision_top10": 0.06648936170212766,
+        "precision_top10_lift": 2.6315789473684212,
+        "top10_cases": 376
+      },
+      "delta_pr_auc": 0.018077904004162072,
+      "bootstrap": {
+        "available": true,
+        "documents": 975,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.00031285675352135775,
+          0.051042104464421895
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource1_missing",
+      "cases": 618,
+      "positives": 35,
+      "prevalence": 0.05663430420711974,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.4018311032683911,
+        "precision_top10": 0.3387096774193548,
+        "precision_top10_lift": 5.980645161290322,
+        "top10_cases": 62
+      },
+      "v3": {
+        "pr_auc": 0.4376704818026741,
+        "precision_top10": 0.3387096774193548,
+        "precision_top10_lift": 5.980645161290322,
+        "top10_cases": 62
+      },
+      "delta_pr_auc": 0.035839378534282984,
+      "bootstrap": {
+        "available": true,
+        "documents": 207,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.047775514278820944,
+          0.13708200754482736
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource2_seen",
+      "cases": 22360,
+      "positives": 721,
+      "prevalence": 0.03224508050089445,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.10710336305352389,
+        "precision_top10": 0.09928443649373882,
+        "precision_top10_lift": 3.0790568654646324,
+        "top10_cases": 2236
+      },
+      "v3": {
+        "pr_auc": 0.15709504014045228,
+        "precision_top10": 0.1274597495527728,
+        "precision_top10_lift": 3.9528432732316228,
+        "top10_cases": 2236
+      },
+      "delta_pr_auc": 0.04999167708692839,
+      "bootstrap": {
+        "available": true,
+        "documents": 8179,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.028696892712025916,
+          0.06825448828361859
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource2_unseen",
+      "cases": 327,
+      "positives": 8,
+      "prevalence": 0.024464831804281346,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.10899296340697773,
+        "precision_top10": 0.030303030303030304,
+        "precision_top10_lift": 1.2386363636363638,
+        "top10_cases": 33
+      },
+      "v3": {
+        "pr_auc": 0.1586930013019705,
+        "precision_top10": 0.06060606060606061,
+        "precision_top10_lift": 2.4772727272727275,
+        "top10_cases": 33
+      },
+      "delta_pr_auc": 0.04970003789499278,
+      "bootstrap": {
+        "available": false,
+        "reason": "Requires >=200 cases, >=20 positives and negatives, >=30 documents.",
+        "documents": 196
+      }
+    },
+    {
+      "group": "resource2_missing",
+      "cases": 19845,
+      "positives": 1057,
+      "prevalence": 0.05326278659611993,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.19515483201454137,
+        "precision_top10": 0.20906801007556675,
+        "precision_top10_lift": 3.9252172752598127,
+        "top10_cases": 1985
+      },
+      "v3": {
+        "pr_auc": 0.3088003576443904,
+        "precision_top10": 0.23425692695214106,
+        "precision_top10_lift": 4.398135019267019,
+        "top10_cases": 1985
+      },
+      "delta_pr_auc": 0.11364552562984903,
+      "bootstrap": {
+        "available": true,
+        "documents": 5957,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.0544169571705692,
+          0.17328828234228816
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "resource2_present",
+      "cases": 22687,
+      "positives": 729,
+      "prevalence": 0.03213293956891612,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.10668167314922443,
+        "precision_top10": 0.0991626267078008,
+        "precision_top10_lift": 3.086011676433301,
+        "top10_cases": 2269
+      },
+      "v3": {
+        "pr_auc": 0.1556368302800589,
+        "precision_top10": 0.125165271044513,
+        "precision_top10_lift": 3.8952325160313666,
+        "top10_cases": 2269
+      },
+      "delta_pr_auc": 0.04895515713083447,
+      "bootstrap": {
+        "available": true,
+        "documents": 8325,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.028814082086920243,
+          0.06669570451611787
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Vendor creates invoice",
+      "cases": 19189,
+      "positives": 932,
+      "prevalence": 0.04856949293866278,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.13199741878294993,
+        "precision_top10": 0.16102136529442418,
+        "precision_top10_lift": 3.3152778740715725,
+        "top10_cases": 1919
+      },
+      "v3": {
+        "pr_auc": 0.25154895379437925,
+        "precision_top10": 0.18916102136529442,
+        "precision_top10_lift": 3.8946468229384488,
+        "top10_cases": 1919
+      },
+      "delta_pr_auc": 0.11955153501142932,
+      "bootstrap": {
+        "available": true,
+        "documents": 5510,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.07018714722127056,
+          0.16829834662588666
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Record Goods Receipt",
+      "cases": 14531,
+      "positives": 389,
+      "prevalence": 0.02677035303833184,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.06689584174494724,
+        "precision_top10": 0.05845942228335626,
+        "precision_top10_lift": 2.1837374426721077,
+        "top10_cases": 1454
+      },
+      "v3": {
+        "pr_auc": 0.1112919103056256,
+        "precision_top10": 0.09422283356258597,
+        "precision_top10_lift": 3.519670937012691,
+        "top10_cases": 1454
+      },
+      "delta_pr_auc": 0.04439606856067836,
+      "bootstrap": {
+        "available": true,
+        "documents": 4814,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.02420326863295598,
+          0.06806771479455655
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Receive Order Confirmation",
+      "cases": 5394,
+      "positives": 204,
+      "prevalence": 0.03781979977753059,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.0775000024967056,
+        "precision_top10": 0.09814814814814815,
+        "precision_top10_lift": 2.5951525054466233,
+        "top10_cases": 540
+      },
+      "v3": {
+        "pr_auc": 0.10769285149873284,
+        "precision_top10": 0.12777777777777777,
+        "precision_top10_lift": 3.3785947712418296,
+        "top10_cases": 540
+      },
+      "delta_pr_auc": 0.030192849002027233,
+      "bootstrap": {
+        "available": true,
+        "documents": 2401,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.01084482384232769,
+          0.052971316306254485
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Delete Purchase Order Item",
+      "cases": 1189,
+      "positives": 8,
+      "prevalence": 0.00672834314550042,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.05144576074332722,
+        "precision_top10": 0.008403361344537815,
+        "precision_top10_lift": 1.2489495798319328,
+        "top10_cases": 119
+      },
+      "v3": {
+        "pr_auc": 0.011574580241520423,
+        "precision_top10": 0.008403361344537815,
+        "precision_top10_lift": 1.2489495798319328,
+        "top10_cases": 119
+      },
+      "delta_pr_auc": -0.0398711805018068,
+      "bootstrap": {
+        "available": false,
+        "reason": "Requires >=200 cases, >=20 positives and negatives, >=30 documents.",
+        "documents": 566
+      }
+    },
+    {
+      "group": "transition: Vendor creates invoice -> Create Purchase Order Item",
+      "cases": 583,
+      "positives": 21,
+      "prevalence": 0.036020583190394515,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.19521215247485893,
+        "precision_top10": 0.1694915254237288,
+        "precision_top10_lift": 4.705407586763518,
+        "top10_cases": 59
+      },
+      "v3": {
+        "pr_auc": 0.20099987145000217,
+        "precision_top10": 0.22033898305084745,
+        "precision_top10_lift": 6.117029862792574,
+        "top10_cases": 59
+      },
+      "delta_pr_auc": 0.005787718975143241,
+      "bootstrap": {
+        "available": true,
+        "documents": 181,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.09952163558535027,
+          0.09176144514184936
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Record Service Entry Sheet",
+      "cases": 371,
+      "positives": 5,
+      "prevalence": 0.013477088948787063,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.15493224019167415,
+        "precision_top10": 0.07894736842105263,
+        "precision_top10_lift": 5.857894736842105,
+        "top10_cases": 38
+      },
+      "v3": {
+        "pr_auc": 0.2608602201011839,
+        "precision_top10": 0.07894736842105263,
+        "precision_top10_lift": 5.857894736842105,
+        "top10_cases": 38
+      },
+      "delta_pr_auc": 0.10592797990950978,
+      "bootstrap": {
+        "available": false,
+        "reason": "Requires >=200 cases, >=20 positives and negatives, >=30 documents.",
+        "documents": 371
+      }
+    },
+    {
+      "group": "transition: Create Purchase Requisition Item -> Create Purchase Order Item",
+      "cases": 367,
+      "positives": 66,
+      "prevalence": 0.17983651226158037,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.3509430535731832,
+        "precision_top10": 0.3783783783783784,
+        "precision_top10_lift": 2.104013104013104,
+        "top10_cases": 37
+      },
+      "v3": {
+        "pr_auc": 0.4169402914731076,
+        "precision_top10": 0.43243243243243246,
+        "precision_top10_lift": 2.404586404586405,
+        "top10_cases": 37
+      },
+      "delta_pr_auc": 0.06599723789992445,
+      "bootstrap": {
+        "available": true,
+        "documents": 289,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.013138282217054636,
+          0.14704913463512384
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Vendor creates debit memo",
+      "cases": 252,
+      "positives": 113,
+      "prevalence": 0.44841269841269843,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.5139607517671063,
+        "precision_top10": 0.5,
+        "precision_top10_lift": 1.1150442477876106,
+        "top10_cases": 26
+      },
+      "v3": {
+        "pr_auc": 0.6384472942780257,
+        "precision_top10": 0.46153846153846156,
+        "precision_top10_lift": 1.0292716133424098,
+        "top10_cases": 26
+      },
+      "delta_pr_auc": 0.1244865425109194,
+      "bootstrap": {
+        "available": true,
+        "documents": 102,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.11628985289526976,
+          0.425533087377052
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "transition: SRM: Created -> SRM: Complete",
+      "cases": 209,
+      "positives": 6,
+      "prevalence": 0.028708133971291867,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.10122903395621713,
+        "precision_top10": 0.047619047619047616,
+        "precision_top10_lift": 1.6587301587301586,
+        "top10_cases": 21
+      },
+      "v3": {
+        "pr_auc": 0.10070817848521453,
+        "precision_top10": 0.09523809523809523,
+        "precision_top10_lift": 3.317460317460317,
+        "top10_cases": 21
+      },
+      "delta_pr_auc": -0.0005208554710025987,
+      "bootstrap": {
+        "available": false,
+        "reason": "Requires >=200 cases, >=20 positives and negatives, >=30 documents.",
+        "documents": 135
+      }
+    },
+    {
+      "group": "transition: Create Purchase Order Item -> Change Delivery Indicator",
+      "cases": 106,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": false,
+      "reason": "No cases or only one label class; AP comparisons/uncertainty not interpreted."
+    },
+    {
+      "group": "transitions: pooled <100 cases",
+      "cases": 341,
+      "positives": 42,
+      "prevalence": 0.12316715542521994,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.30009992498340615,
+        "precision_top10": 0.17142857142857143,
+        "precision_top10_lift": 1.3918367346938776,
+        "top10_cases": 35
+      },
+      "v3": {
+        "pr_auc": 0.3782029271962748,
+        "precision_top10": 0.34285714285714286,
+        "precision_top10_lift": 2.783673469387755,
+        "top10_cases": 35
+      },
+      "delta_pr_auc": 0.07810300221286864,
+      "bootstrap": {
+        "available": true,
+        "documents": 167,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.0702354863143129,
+          0.16397324776885394
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "month: 2018-06",
+      "cases": 21615,
+      "positives": 864,
+      "prevalence": 0.03997224149895905,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.11878655394958298,
+        "precision_top10": 0.13876040703052728,
+        "precision_top10_lift": 3.471419210607462,
+        "top10_cases": 2162
+      },
+      "v3": {
+        "pr_auc": 0.2254480486438658,
+        "precision_top10": 0.1604995374653099,
+        "precision_top10_lift": 4.015274886935965,
+        "top10_cases": 2162
+      },
+      "delta_pr_auc": 0.10666149469428282,
+      "bootstrap": {
+        "available": true,
+        "documents": 7013,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.0648165374592803,
+          0.14638514132326655
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "month: 2018-07",
+      "cases": 20203,
+      "positives": 898,
+      "prevalence": 0.044448844231054795,
+      "unstable": false,
+      "caution": null,
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.22288588369390167,
+        "precision_top10": 0.16328550222662047,
+        "precision_top10_lift": 3.673560135283311,
+        "top10_cases": 2021
+      },
+      "v3": {
+        "pr_auc": 0.3156445193577339,
+        "precision_top10": 0.19247897080653142,
+        "precision_top10_lift": 4.3303481594703275,
+        "top10_cases": 2021
+      },
+      "delta_pr_auc": 0.09275863566383225,
+      "bootstrap": {
+        "available": true,
+        "documents": 6666,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          0.04440678400480527,
+          0.13271777774511884
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    },
+    {
+      "group": "month: 2018-08",
+      "cases": 714,
+      "positives": 24,
+      "prevalence": 0.03361344537815126,
+      "unstable": true,
+      "caution": "Small/rare-positive cohort; descriptive only.",
+      "metrics_available": true,
+      "v2": {
+        "pr_auc": 0.08333460548307893,
+        "precision_top10": 0.09722222222222222,
+        "precision_top10_lift": 2.892361111111111,
+        "top10_cases": 72
+      },
+      "v3": {
+        "pr_auc": 0.07271942963569208,
+        "precision_top10": 0.05555555555555555,
+        "precision_top10_lift": 1.6527777777777777,
+        "top10_cases": 72
+      },
+      "delta_pr_auc": -0.010615175847386846,
+      "bootstrap": {
+        "available": true,
+        "documents": 287,
+        "repetitions": 400,
+        "valid_repetitions": 400,
+        "delta_pr_auc_percentile_95": [
+          -0.16926713888215653,
+          0.057337887802301125
+        ],
+        "method": "Paired purchasing-document cluster bootstrap within subgroup, seed 42. Conditional on frozen fitted models; no refitting or multiplicity adjustment."
+      }
+    }
+  ],
+  "limits": [
+    "Validation reused repeatedly: intervals are exploratory, not independent confirmation.",
+    "Seen/unseen and transition/month subgroups overlap and differ in case mix; delta AP is not additive and subgroup comparisons are not causal.",
+    "Bootstraps cluster purchasing documents, not resources/time blocks; persistent staff or temporal dependence can still narrow intervals.",
+    "Unknown/missing resource encoding and V3 as-of provenance still need independent verification before promotion."
+  ],
+  "technical_recommendation": {
+    "decision": "Retain full V3 as a provisional candidate, not promotion-ready.",
+    "evidence": "Positive paired gains in the large seen-resource, missing/present, invoice/goods-receipt/order-confirmation and June/July groups; smaller resource-1 unseen benefit; resource-2 unseen and early-August evidence unstable.",
+    "next_evidence": "Capture and independently verify as-of/resource provenance, test robust resource representations in a separately authorized study, and obtain fresh mature post-shift validation. No September/October performance can be inferred from the unchanged split."
+  },
+  "transition_cohort_rule": "Report transitions with >=100 validation cases; >=500 are major. Smaller transitions pooled. Positive-support flags/interval rules apply independently.",
+  "tests": "Five focused tests passed, covering tie-aware weighted AP against sklearn, paired deterministic cluster resampling, unseen/missing definitions, alignment and subgroup top-decile lift."
+}

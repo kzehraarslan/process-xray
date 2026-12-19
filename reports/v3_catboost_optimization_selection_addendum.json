@@ -1,0 +1,30 @@
+{
+  "reason": "Original >=2 stable unseen-fold gate is infeasible: unseen positives per fold are 35, 13, 1; only one reaches the prespecified 20-positive support. Preserve original rejection and permit one exploratory outer evaluation using original training-only scores.",
+  "selection_rule": "Higher mean AP, >=2/3 fold AP wins and no resource1-unseen AP decrease in any inner fold; rank by mean AP, P@10, lower AP SD, name. Low-support unseen folds are exploratory, not evidence of robust generalization.",
+  "selected_name": "regularized_unweighted",
+  "selected_configuration": {
+    "iterations": 400,
+    "depth": 6,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 10.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "None",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "selected_mask_fraction": 0.0,
+  "selected_mean_inner_ap": 0.1563370917054339,
+  "baseline_mean_inner_ap": 0.14364382834513997,
+  "original_selection_sha256": "4ce0a95ed0bd8a9b3d00ad8f7d2a281badf1bb9c5c99cbab25b7a6108fe6c609",
+  "original_results_sha256": "c170fd108b15a4077fc36f9174edca2d358ff87881d5959b2c17a33807f51b2a",
+  "outer_validation_labels_or_features_loaded_before_addendum": false,
+  "new_hyperparameter_configurations_or_inner_fits": 0,
+  "protocol_deviation": true,
+  "implementation_sha256": "463aac1f691fc5bd6d24ef5c9330530bad63ef4ed82d23aaba80c52327f97c0a"
+}

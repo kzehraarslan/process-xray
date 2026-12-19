@@ -1,0 +1,2235 @@
+{
+  "partitions": {
+    "train": {
+      "cases": 53408,
+      "union_positive_cases": 2835,
+      "targets": {
+        "Change Price": {
+          "positive_cases": 975,
+          "prevalence": 0.01825569203115638
+        },
+        "Change Quantity": {
+          "positive_cases": 1273,
+          "prevalence": 0.023835380467345717
+        },
+        "Cancel Goods Receipt": {
+          "positive_cases": 312,
+          "prevalence": 0.005841821449970042
+        },
+        "Cancel Invoice Receipt": {
+          "positive_cases": 623,
+          "prevalence": 0.011664919113241462
+        }
+      },
+      "or_mismatches": 0,
+      "positive_target_count_distribution": {
+        "0": 50573,
+        "1": 2497,
+        "2": 328,
+        "3": 10,
+        "4": 0
+      },
+      "multiple_distinct_target_cases": 338,
+      "pairwise_positive_case_intersections": {
+        "Change Price": {
+          "Change Price": 975,
+          "Change Quantity": 193,
+          "Cancel Goods Receipt": 10,
+          "Cancel Invoice Receipt": 22
+        },
+        "Change Quantity": {
+          "Change Price": 193,
+          "Change Quantity": 1273,
+          "Cancel Goods Receipt": 34,
+          "Cancel Invoice Receipt": 31
+        },
+        "Cancel Goods Receipt": {
+          "Change Price": 10,
+          "Change Quantity": 34,
+          "Cancel Goods Receipt": 312,
+          "Cancel Invoice Receipt": 68
+        },
+        "Cancel Invoice Receipt": {
+          "Change Price": 22,
+          "Change Quantity": 31,
+          "Cancel Goods Receipt": 68,
+          "Cancel Invoice Receipt": 623
+        }
+      },
+      "exact_target_combinations": {
+        "none": 50573,
+        "Change Quantity": 1025,
+        "Change Price": 757,
+        "Cancel Invoice Receipt": 509,
+        "Cancel Goods Receipt": 206,
+        "Change Price | Change Quantity": 186,
+        "Cancel Goods Receipt | Cancel Invoice Receipt": 65,
+        "Change Quantity | Cancel Goods Receipt": 28,
+        "Change Quantity | Cancel Invoice Receipt": 24,
+        "Change Price | Cancel Invoice Receipt": 18,
+        "Change Price | Cancel Goods Receipt": 7,
+        "Change Price | Change Quantity | Cancel Invoice Receipt": 4,
+        "Change Quantity | Cancel Goods Receipt | Cancel Invoice Receipt": 3,
+        "Change Price | Change Quantity | Cancel Goods Receipt": 3
+      },
+      "distributions": {
+        "prediction_month": [
+          {
+            "value": "2015-12",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-03",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-04",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-05",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-07",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-08",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-09",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-10",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-11",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "2017-12",
+            "cases": 6,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.16666666666666666
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.3333333333333333
+              }
+            }
+          },
+          {
+            "value": "2018-01",
+            "cases": 13415,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 144,
+                "prevalence": 0.010734252702199031
+              },
+              "Change Quantity": {
+                "positive_cases": 238,
+                "prevalence": 0.01774133432724562
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 85,
+                "prevalence": 0.00633619083115915
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 186,
+                "prevalence": 0.013865076407007081
+              }
+            }
+          },
+          {
+            "value": "2018-02",
+            "cases": 18807,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 518,
+                "prevalence": 0.027542936140798637
+              },
+              "Change Quantity": {
+                "positive_cases": 535,
+                "prevalence": 0.028446854894454192
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 120,
+                "prevalence": 0.006380602966980379
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 216,
+                "prevalence": 0.011485085340564683
+              }
+            }
+          },
+          {
+            "value": "2018-03",
+            "cases": 21164,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 313,
+                "prevalence": 0.014789264789264789
+              },
+              "Change Quantity": {
+                "positive_cases": 500,
+                "prevalence": 0.023625023625023625
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 106,
+                "prevalence": 0.005008505008505008
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 219,
+                "prevalence": 0.010347760347760348
+              }
+            }
+          },
+          {
+            "value": "2018-04",
+            "cases": 3,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          }
+        ],
+        "flow_type": [
+          {
+            "value": "2-way match",
+            "cases": 132,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.007575757575757576
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 4,
+                "prevalence": 0.030303030303030304
+              }
+            }
+          },
+          {
+            "value": "3-way match, invoice after GR",
+            "cases": 3436,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 41,
+                "prevalence": 0.011932479627473807
+              },
+              "Change Quantity": {
+                "positive_cases": 97,
+                "prevalence": 0.028230500582072177
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 86,
+                "prevalence": 0.025029103608847497
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 28,
+                "prevalence": 0.008149010477299184
+              }
+            }
+          },
+          {
+            "value": "3-way match, invoice before GR",
+            "cases": 47115,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 933,
+                "prevalence": 0.019802610633556192
+              },
+              "Change Quantity": {
+                "positive_cases": 1105,
+                "prevalence": 0.02345325267961371
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 184,
+                "prevalence": 0.003905338002759206
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 591,
+                "prevalence": 0.012543775867558102
+              }
+            }
+          },
+          {
+            "value": "Consignment",
+            "cases": 2725,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 71,
+                "prevalence": 0.026055045871559632
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 42,
+                "prevalence": 0.015412844036697248
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          }
+        ],
+        "activity_transition": [
+          {
+            "value": "Change Approval for Purchase Order -> Change Approval for Purchase Order",
+            "cases": 18,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Change Approval for Purchase Order -> Create Purchase Order Item",
+            "cases": 8,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.125
+              },
+              "Change Quantity": {
+                "positive_cases": 3,
+                "prevalence": 0.375
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.125
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Change Approval for Purchase Order -> Release Purchase Order",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 1,
+                "prevalence": 1.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Change Approval for Purchase Order -> Vendor creates invoice",
+            "cases": 15,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.06666666666666667
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Block Purchase Order Item",
+            "cases": 46,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.021739130434782608
+              },
+              "Change Quantity": {
+                "positive_cases": 5,
+                "prevalence": 0.10869565217391304
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.021739130434782608
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Approval for Purchase Order",
+            "cases": 664,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 132,
+                "prevalence": 0.19879518072289157
+              },
+              "Change Quantity": {
+                "positive_cases": 171,
+                "prevalence": 0.2575301204819277
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.004518072289156626
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Currency",
+            "cases": 4,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.5
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Delivery Indicator",
+            "cases": 68,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.014705882352941176
+              },
+              "Change Quantity": {
+                "positive_cases": 1,
+                "prevalence": 0.014705882352941176
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.04411764705882353
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Storage Location",
+            "cases": 30,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.03333333333333333
+              },
+              "Change Quantity": {
+                "positive_cases": 2,
+                "prevalence": 0.06666666666666667
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.03333333333333333
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Delete Purchase Order Item",
+            "cases": 2092,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.0004780114722753346
+              },
+              "Change Quantity": {
+                "positive_cases": 11,
+                "prevalence": 0.005258126195028681
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.0004780114722753346
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.0014340344168260039
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Receive Order Confirmation",
+            "cases": 7415,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 39,
+                "prevalence": 0.0052596089008766014
+              },
+              "Change Quantity": {
+                "positive_cases": 155,
+                "prevalence": 0.020903573836817263
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 11,
+                "prevalence": 0.0014834794335805799
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 28,
+                "prevalence": 0.003776129467296022
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Goods Receipt",
+            "cases": 15632,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 233,
+                "prevalence": 0.01490532241555783
+              },
+              "Change Quantity": {
+                "positive_cases": 166,
+                "prevalence": 0.010619242579324463
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 140,
+                "prevalence": 0.00895598771750256
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 83,
+                "prevalence": 0.005309621289662231
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Invoice Receipt",
+            "cases": 182,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.01098901098901099
+              },
+              "Change Quantity": {
+                "positive_cases": 3,
+                "prevalence": 0.016483516483516484
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.005494505494505495
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 4,
+                "prevalence": 0.02197802197802198
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Service Entry Sheet",
+            "cases": 485,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 9,
+                "prevalence": 0.018556701030927835
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.002061855670103093
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Release Purchase Order",
+            "cases": 273,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 69,
+                "prevalence": 0.25274725274725274
+              },
+              "Change Quantity": {
+                "positive_cases": 64,
+                "prevalence": 0.23443223443223443
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> SRM: Created",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Vendor creates debit memo",
+            "cases": 283,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 10,
+                "prevalence": 0.0353356890459364
+              },
+              "Change Quantity": {
+                "positive_cases": 8,
+                "prevalence": 0.028268551236749116
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 31,
+                "prevalence": 0.10954063604240283
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 179,
+                "prevalence": 0.6325088339222615
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Vendor creates invoice",
+            "cases": 24196,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 428,
+                "prevalence": 0.017688874194081668
+              },
+              "Change Quantity": {
+                "positive_cases": 587,
+                "prevalence": 0.024260208298892378
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 63,
+                "prevalence": 0.0026037361547363203
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 268,
+                "prevalence": 0.011076210943957679
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Requisition Item -> Create Purchase Order Item",
+            "cases": 542,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 38,
+                "prevalence": 0.07011070110701106
+              },
+              "Change Quantity": {
+                "positive_cases": 83,
+                "prevalence": 0.15313653136531366
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.005535055350553505
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 7,
+                "prevalence": 0.012915129151291513
+              }
+            }
+          },
+          {
+            "value": "Release Purchase Order -> Change Approval for Purchase Order",
+            "cases": 10,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "SRM: Created -> SRM: Complete",
+            "cases": 454,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 9,
+                "prevalence": 0.019823788546255508
+              },
+              "Change Quantity": {
+                "positive_cases": 2,
+                "prevalence": 0.004405286343612335
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.006607929515418502
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 4,
+                "prevalence": 0.00881057268722467
+              }
+            }
+          },
+          {
+            "value": "SRM: Created -> SRM: Incomplete",
+            "cases": 4,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.25
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates debit memo -> Create Purchase Order Item",
+            "cases": 30,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 30,
+                "prevalence": 1.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 30,
+                "prevalence": 1.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates debit memo -> Vendor creates invoice",
+            "cases": 15,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.2
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Change Approval for Purchase Order",
+            "cases": 8,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Create Purchase Order Item",
+            "cases": 882,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 3,
+                "prevalence": 0.003401360544217687
+              },
+              "Change Quantity": {
+                "positive_cases": 10,
+                "prevalence": 0.011337868480725623
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 11,
+                "prevalence": 0.012471655328798186
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 4,
+                "prevalence": 0.0045351473922902496
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Create Purchase Requisition Item",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> SRM: Created",
+            "cases": 12,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.16666666666666666
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.08333333333333333
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Vendor creates debit memo",
+            "cases": 11,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.09090909090909091
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.2727272727272727
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Vendor creates invoice",
+            "cases": 26,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 1,
+                "prevalence": 0.038461538461538464
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.11538461538461539
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.07692307692307693
+              }
+            }
+          }
+        ]
+      },
+      "qualifying_event_month_distribution": [
+        {
+          "month": "2018-01",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 61,
+          "distinct_cases_in_month": 46
+        },
+        {
+          "month": "2018-01",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 46,
+          "distinct_cases_in_month": 46
+        },
+        {
+          "month": "2018-01",
+          "activity": "Change Price",
+          "event_records": 34,
+          "distinct_cases_in_month": 34
+        },
+        {
+          "month": "2018-01",
+          "activity": "Change Quantity",
+          "event_records": 172,
+          "distinct_cases_in_month": 167
+        },
+        {
+          "month": "2018-02",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 157,
+          "distinct_cases_in_month": 131
+        },
+        {
+          "month": "2018-02",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 91,
+          "distinct_cases_in_month": 89
+        },
+        {
+          "month": "2018-02",
+          "activity": "Change Price",
+          "event_records": 426,
+          "distinct_cases_in_month": 357
+        },
+        {
+          "month": "2018-02",
+          "activity": "Change Quantity",
+          "event_records": 376,
+          "distinct_cases_in_month": 336
+        },
+        {
+          "month": "2018-03",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 152,
+          "distinct_cases_in_month": 131
+        },
+        {
+          "month": "2018-03",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 359,
+          "distinct_cases_in_month": 347
+        },
+        {
+          "month": "2018-03",
+          "activity": "Change Price",
+          "event_records": 529,
+          "distinct_cases_in_month": 510
+        },
+        {
+          "month": "2018-03",
+          "activity": "Change Quantity",
+          "event_records": 669,
+          "distinct_cases_in_month": 604
+        },
+        {
+          "month": "2018-04",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 21,
+          "distinct_cases_in_month": 18
+        },
+        {
+          "month": "2018-04",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 122,
+          "distinct_cases_in_month": 117
+        },
+        {
+          "month": "2018-04",
+          "activity": "Change Price",
+          "event_records": 118,
+          "distinct_cases_in_month": 114
+        },
+        {
+          "month": "2018-04",
+          "activity": "Change Quantity",
+          "event_records": 183,
+          "distinct_cases_in_month": 159
+        },
+        {
+          "month": "2018-05",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 1,
+          "distinct_cases_in_month": 1
+        },
+        {
+          "month": "2018-05",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 27,
+          "distinct_cases_in_month": 27
+        },
+        {
+          "month": "2018-05",
+          "activity": "Change Price",
+          "event_records": 63,
+          "distinct_cases_in_month": 39
+        },
+        {
+          "month": "2018-05",
+          "activity": "Change Quantity",
+          "event_records": 40,
+          "distinct_cases_in_month": 37
+        }
+      ],
+      "event_month_note": "Event records retain repeats; a case may appear in multiple event months. These are not mutually exclusive positive-case label counts."
+    },
+    "validation": {
+      "cases": 42532,
+      "union_positive_cases": 1786,
+      "targets": {
+        "Change Price": {
+          "positive_cases": 440,
+          "prevalence": 0.010345151885639049
+        },
+        "Change Quantity": {
+          "positive_cases": 915,
+          "prevalence": 0.02151321358036302
+        },
+        "Cancel Goods Receipt": {
+          "positive_cases": 196,
+          "prevalence": 0.004608294930875576
+        },
+        "Cancel Invoice Receipt": {
+          "positive_cases": 349,
+          "prevalence": 0.008205586382018244
+        }
+      },
+      "or_mismatches": 0,
+      "positive_target_count_distribution": {
+        "0": 40746,
+        "1": 1675,
+        "2": 108,
+        "3": 3,
+        "4": 0
+      },
+      "multiple_distinct_target_cases": 111,
+      "pairwise_positive_case_intersections": {
+        "Change Price": {
+          "Change Price": 440,
+          "Change Quantity": 42,
+          "Cancel Goods Receipt": 18,
+          "Cancel Invoice Receipt": 3
+        },
+        "Change Quantity": {
+          "Change Price": 42,
+          "Change Quantity": 915,
+          "Cancel Goods Receipt": 27,
+          "Cancel Invoice Receipt": 18
+        },
+        "Cancel Goods Receipt": {
+          "Change Price": 18,
+          "Change Quantity": 27,
+          "Cancel Goods Receipt": 196,
+          "Cancel Invoice Receipt": 9
+        },
+        "Cancel Invoice Receipt": {
+          "Change Price": 3,
+          "Change Quantity": 18,
+          "Cancel Goods Receipt": 9,
+          "Cancel Invoice Receipt": 349
+        }
+      },
+      "exact_target_combinations": {
+        "none": 40746,
+        "Change Quantity": 831,
+        "Change Price": 379,
+        "Cancel Invoice Receipt": 320,
+        "Cancel Goods Receipt": 145,
+        "Change Price | Change Quantity": 40,
+        "Change Quantity | Cancel Goods Receipt": 24,
+        "Change Quantity | Cancel Invoice Receipt": 17,
+        "Change Price | Cancel Goods Receipt": 16,
+        "Cancel Goods Receipt | Cancel Invoice Receipt": 8,
+        "Change Price | Cancel Invoice Receipt": 3,
+        "Change Price | Change Quantity | Cancel Goods Receipt": 2,
+        "Change Quantity | Cancel Goods Receipt | Cancel Invoice Receipt": 1
+      },
+      "distributions": {
+        "prediction_month": [
+          {
+            "value": "2018-06",
+            "cases": 21615,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 196,
+                "prevalence": 0.009067777006708305
+              },
+              "Change Quantity": {
+                "positive_cases": 460,
+                "prevalence": 0.021281517464723572
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 111,
+                "prevalence": 0.005135322692574601
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 164,
+                "prevalence": 0.007587323617857969
+              }
+            }
+          },
+          {
+            "value": "2018-07",
+            "cases": 20203,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 239,
+                "prevalence": 0.011829926248576945
+              },
+              "Change Quantity": {
+                "positive_cases": 439,
+                "prevalence": 0.02172944612186309
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 83,
+                "prevalence": 0.00410830074741375
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 179,
+                "prevalence": 0.008860070286591101
+              }
+            }
+          },
+          {
+            "value": "2018-08",
+            "cases": 714,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 5,
+                "prevalence": 0.0070028011204481795
+              },
+              "Change Quantity": {
+                "positive_cases": 16,
+                "prevalence": 0.022408963585434174
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.0028011204481792717
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 6,
+                "prevalence": 0.008403361344537815
+              }
+            }
+          }
+        ],
+        "flow_type": [
+          {
+            "value": "2-way match",
+            "cases": 93,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.021505376344086023
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.010752688172043012
+              }
+            }
+          },
+          {
+            "value": "3-way match, invoice after GR",
+            "cases": 2591,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 14,
+                "prevalence": 0.005403319181783096
+              },
+              "Change Quantity": {
+                "positive_cases": 43,
+                "prevalence": 0.01659590891547665
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 39,
+                "prevalence": 0.015052103434967195
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 15,
+                "prevalence": 0.005789270551910459
+              }
+            }
+          },
+          {
+            "value": "3-way match, invoice before GR",
+            "cases": 37060,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 424,
+                "prevalence": 0.011440906637884512
+              },
+              "Change Quantity": {
+                "positive_cases": 796,
+                "prevalence": 0.02147868321640583
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 131,
+                "prevalence": 0.0035348084187803563
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 333,
+                "prevalence": 0.008985429033998921
+              }
+            }
+          },
+          {
+            "value": "Consignment",
+            "cases": 2788,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 76,
+                "prevalence": 0.027259684361549498
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 26,
+                "prevalence": 0.009325681492109038
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          }
+        ],
+        "activity_transition": [
+          {
+            "value": "Change Approval for Purchase Order -> Change Approval for Purchase Order",
+            "cases": 53,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.018867924528301886
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Change Approval for Purchase Order -> Create Purchase Order Item",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Change Approval for Purchase Order -> Vendor creates invoice",
+            "cases": 13,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Block Purchase Order Item",
+            "cases": 33,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 1,
+                "prevalence": 0.030303030303030304
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Approval for Purchase Order",
+            "cases": 75,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.02666666666666667
+              },
+              "Change Quantity": {
+                "positive_cases": 7,
+                "prevalence": 0.09333333333333334
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Delivery Indicator",
+            "cases": 106,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change Storage Location",
+            "cases": 51,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.0196078431372549
+              },
+              "Change Quantity": {
+                "positive_cases": 12,
+                "prevalence": 0.23529411764705882
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Change payment term",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Delete Purchase Order Item",
+            "cases": 1189,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.001682085786375105
+              },
+              "Change Quantity": {
+                "positive_cases": 7,
+                "prevalence": 0.005887300252312868
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Receive Order Confirmation",
+            "cases": 5394,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 72,
+                "prevalence": 0.013348164627363738
+              },
+              "Change Quantity": {
+                "positive_cases": 121,
+                "prevalence": 0.02243233222098628
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.0003707823507601038
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 17,
+                "prevalence": 0.0031516499814608825
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Goods Receipt",
+            "cases": 14531,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 84,
+                "prevalence": 0.005780744614961118
+              },
+              "Change Quantity": {
+                "positive_cases": 177,
+                "prevalence": 0.012180854724382356
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 106,
+                "prevalence": 0.007294749156974744
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 46,
+                "prevalence": 0.0031656458605739454
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Invoice Receipt",
+            "cases": 64,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.046875
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Record Service Entry Sheet",
+            "cases": 371,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 5,
+                "prevalence": 0.013477088948787063
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Release Purchase Order",
+            "cases": 9,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 2,
+                "prevalence": 0.2222222222222222
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Vendor creates debit memo",
+            "cases": 252,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 2,
+                "prevalence": 0.007936507936507936
+              },
+              "Change Quantity": {
+                "positive_cases": 13,
+                "prevalence": 0.051587301587301584
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.003968253968253968
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 99,
+                "prevalence": 0.39285714285714285
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Order Item -> Vendor creates invoice",
+            "cases": 19189,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 251,
+                "prevalence": 0.013080410651936006
+              },
+              "Change Quantity": {
+                "positive_cases": 511,
+                "prevalence": 0.026629840012507167
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 65,
+                "prevalence": 0.00338735734014279
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 168,
+                "prevalence": 0.008755015894522903
+              }
+            }
+          },
+          {
+            "value": "Create Purchase Requisition Item -> Create Purchase Order Item",
+            "cases": 367,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 12,
+                "prevalence": 0.0326975476839237
+              },
+              "Change Quantity": {
+                "positive_cases": 54,
+                "prevalence": 0.14713896457765668
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.008174386920980926
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 6,
+                "prevalence": 0.01634877384196185
+              }
+            }
+          },
+          {
+            "value": "Release Purchase Order -> Change Approval for Purchase Order",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Release Purchase Order -> Create Purchase Order Item",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "SRM: Created -> SRM: Complete",
+            "cases": 209,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 6,
+                "prevalence": 0.028708133971291867
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "SRM: Created -> SRM: Incomplete",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates debit memo -> Create Purchase Order Item",
+            "cases": 8,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 3,
+                "prevalence": 0.375
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.125
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.375
+              }
+            }
+          },
+          {
+            "value": "Vendor creates debit memo -> Vendor creates invoice",
+            "cases": 1,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Create Purchase Order Item",
+            "cases": 583,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 6,
+                "prevalence": 0.010291595197255575
+              },
+              "Change Quantity": {
+                "positive_cases": 4,
+                "prevalence": 0.00686106346483705
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 10,
+                "prevalence": 0.017152658662092625
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 3,
+                "prevalence": 0.005145797598627788
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Create Purchase Requisition Item",
+            "cases": 2,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> SRM: Created",
+            "cases": 5,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.2
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Vendor creates debit memo",
+            "cases": 8,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 1,
+                "prevalence": 0.125
+              },
+              "Change Quantity": {
+                "positive_cases": 2,
+                "prevalence": 0.25
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.125
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.25
+              }
+            }
+          },
+          {
+            "value": "Vendor creates invoice -> Vendor creates invoice",
+            "cases": 11,
+            "targets": {
+              "Change Price": {
+                "positive_cases": 0,
+                "prevalence": 0.0
+              },
+              "Change Quantity": {
+                "positive_cases": 1,
+                "prevalence": 0.09090909090909091
+              },
+              "Cancel Goods Receipt": {
+                "positive_cases": 2,
+                "prevalence": 0.18181818181818182
+              },
+              "Cancel Invoice Receipt": {
+                "positive_cases": 1,
+                "prevalence": 0.09090909090909091
+              }
+            }
+          }
+        ]
+      },
+      "qualifying_event_month_distribution": [
+        {
+          "month": "2018-06",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 104,
+          "distinct_cases_in_month": 70
+        },
+        {
+          "month": "2018-06",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 18,
+          "distinct_cases_in_month": 18
+        },
+        {
+          "month": "2018-06",
+          "activity": "Change Price",
+          "event_records": 113,
+          "distinct_cases_in_month": 108
+        },
+        {
+          "month": "2018-06",
+          "activity": "Change Quantity",
+          "event_records": 333,
+          "distinct_cases_in_month": 301
+        },
+        {
+          "month": "2018-07",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 139,
+          "distinct_cases_in_month": 102
+        },
+        {
+          "month": "2018-07",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 76,
+          "distinct_cases_in_month": 71
+        },
+        {
+          "month": "2018-07",
+          "activity": "Change Price",
+          "event_records": 176,
+          "distinct_cases_in_month": 163
+        },
+        {
+          "month": "2018-07",
+          "activity": "Change Quantity",
+          "event_records": 490,
+          "distinct_cases_in_month": 436
+        },
+        {
+          "month": "2018-08",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 36,
+          "distinct_cases_in_month": 26
+        },
+        {
+          "month": "2018-08",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 192,
+          "distinct_cases_in_month": 186
+        },
+        {
+          "month": "2018-08",
+          "activity": "Change Price",
+          "event_records": 137,
+          "distinct_cases_in_month": 137
+        },
+        {
+          "month": "2018-08",
+          "activity": "Change Quantity",
+          "event_records": 195,
+          "distinct_cases_in_month": 175
+        },
+        {
+          "month": "2018-09",
+          "activity": "Cancel Goods Receipt",
+          "event_records": 2,
+          "distinct_cases_in_month": 2
+        },
+        {
+          "month": "2018-09",
+          "activity": "Cancel Invoice Receipt",
+          "event_records": 82,
+          "distinct_cases_in_month": 76
+        },
+        {
+          "month": "2018-09",
+          "activity": "Change Price",
+          "event_records": 35,
+          "distinct_cases_in_month": 34
+        },
+        {
+          "month": "2018-09",
+          "activity": "Change Quantity",
+          "event_records": 19,
+          "distinct_cases_in_month": 19
+        }
+      ],
+      "event_month_note": "Event records retain repeats; a case may appear in multiple event months. These are not mutually exclusive positive-case label counts."
+    }
+  },
+  "split_case_id_hashes": {
+    "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+    "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+  },
+  "or_mismatches": 0,
+  "labels_sha256": "386ddb6ed8f004c229747379603a2d862ebaa477da7cf547352d6a36b71151d7",
+  "labels_columns": [
+    "partition",
+    "case_id",
+    "prediction_time",
+    "label_available_time",
+    "label_future_event",
+    "event_label_change_price",
+    "event_label_change_quantity",
+    "event_label_cancel_goods_receipt",
+    "event_label_cancel_invoice_receipt"
+  ],
+  "target_prevalence_denominator": "All frozen cases in the respective partition, not union-positive cases. Repeated target events yield one case-level positive; labels overlap.",
+  "temporal_definition": "Prediction-month prevalence for cohort stability; qualifying-event-month records/cases also saved and may overlap across months.",
+  "flow_definition": "Original frozen featA_flow_type and featB_last2_transition; no new retrospective attribute extraction.",
+  "validation_labels_inspected_for_audit_only": true,
+  "held_out_test_labels_accessed": false
+}

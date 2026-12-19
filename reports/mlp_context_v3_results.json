@@ -1,0 +1,224 @@
+{
+  "experiment": "MLP-A V3 event context",
+  "python": "3.12.16",
+  "sklearn": "1.9.1",
+  "train_cases": 53408,
+  "validation_cases": 42532,
+  "partition_hashes": {
+    "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+    "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+  },
+  "feature_columns": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice",
+    "ctxV3_resource_1",
+    "ctxV3_amount_1",
+    "ctxV3_resource_2",
+    "ctxV3_amount_2"
+  ],
+  "context_provenance": {
+    "resource": "resource",
+    "amount": "cum_net_worth_eur"
+  },
+  "audit_sha256": "01a8250fdfd6f7f5bb4ca9abd4e6bc395aef28e0c2c060703be45e568d21fa58",
+  "held_out_test_labels_read": false,
+  "threshold": 0.5,
+  "threads": 1,
+  "threshold_note": "Existing F1/precision/recall reporting convention; scores uncalibrated.",
+  "preprocessing": "Training-only median numeric imputation/StandardScaler and most-frequent categorical imputation/OneHotEncoder(handle_unknown=ignore). Empty strings/NONE preserved, no target encoding.",
+  "comparisons": {
+    "V2-MLP-A": {
+      "architecture": [
+        64
+      ],
+      "seed": 42,
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": 256,
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 200,
+        "momentum": 0.9,
+        "n_iter_no_change": 20,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      },
+      "training_seconds_including_preprocessing": 12.823871791999409,
+      "iterations": 166,
+      "converged": true,
+      "convergence_warnings": [],
+      "other_warnings": [],
+      "final_training_loss": 0.503071681557362,
+      "validation_metrics": {
+        "pr_auc": 0.16821805547656987,
+        "roc_auc": 0.6914466737891515,
+        "precision": 0.08813219829744617,
+        "recall": 0.49272116461366183,
+        "f1": 0.14952000679636396,
+        "precision_at_top_10_percent": 0.14033850493653033,
+        "positive_rate": 0.041991911972162135
+      },
+      "training_weight_by_class": {
+        "0": 0.5280287900658455,
+        "1": 9.419400352733685
+      }
+    },
+    "V3-CatBoost": {
+      "feature_count": 27,
+      "feature_columns": [
+        "featA_flow_type",
+        "featA_spend_area",
+        "featA_first_activity",
+        "featA_last_activity",
+        "featA_elapsed_seconds",
+        "featA_pred_hour",
+        "featA_pred_dayofweek",
+        "featB_unique_activity_count",
+        "featB_repeat_count",
+        "featB_has_repeat",
+        "featB_mean_step_seconds",
+        "featB_max_step_seconds",
+        "featB_last2_transition",
+        "featB_cnt_change_approval_for_purchase_order",
+        "featB_cnt_create_purchase_order_item",
+        "featB_cnt_create_purchase_requisition_item",
+        "featB_cnt_delete_purchase_order_item",
+        "featB_cnt_receive_order_confirmation",
+        "featB_cnt_record_goods_receipt",
+        "featB_cnt_record_service_entry_sheet",
+        "featB_cnt_srm:_complete",
+        "featB_cnt_srm:_created",
+        "featB_cnt_vendor_creates_invoice",
+        "ctxV3_resource_1",
+        "ctxV3_amount_1",
+        "ctxV3_resource_2",
+        "ctxV3_amount_2"
+      ],
+      "training_seconds": 19.389565916004358,
+      "validation_metrics": {
+        "pr_auc": 0.24953325425058392,
+        "roc_auc": 0.7604048919345143,
+        "precision": 0.1246032841175659,
+        "recall": 0.5055991041433371,
+        "positive_prevalence": 0.041991911972162135,
+        "precision_top5": 0.2566995768688293,
+        "precision_top10": 0.17465914433474378,
+        "recall_top10": 0.416013437849944
+      },
+      "cohorts": {
+        "Vendor creates invoice": {
+          "cases": 19189,
+          "pr_auc": 0.25154895379437925,
+          "roc_auc": 0.7285336907637989,
+          "precision": 0.10679824561403509,
+          "recall": 0.5225321888412017,
+          "positive_prevalence": 0.04856949293866278,
+          "precision_top5": 0.28125,
+          "precision_top10": 0.18916102136529442,
+          "recall_top10": 0.3894849785407725
+        },
+        "Record Goods Receipt": {
+          "cases": 14531,
+          "pr_auc": 0.1112919103056256,
+          "roc_auc": 0.7154740442060497,
+          "precision": 0.09975267930750206,
+          "recall": 0.3110539845758355,
+          "positive_prevalence": 0.02677035303833184,
+          "precision_top5": 0.11141678129298486,
+          "precision_top10": 0.09422283356258597,
+          "recall_top10": 0.35218508997429304
+        }
+      }
+    }
+  },
+  "result": {
+    "parameters": {
+      "activation": "relu",
+      "alpha": 0.0001,
+      "batch_size": 256,
+      "beta_1": 0.9,
+      "beta_2": 0.999,
+      "early_stopping": false,
+      "epsilon": 1e-08,
+      "hidden_layer_sizes": [
+        64
+      ],
+      "learning_rate": "constant",
+      "learning_rate_init": 0.001,
+      "max_fun": 15000,
+      "max_iter": 200,
+      "momentum": 0.9,
+      "n_iter_no_change": 20,
+      "nesterovs_momentum": true,
+      "power_t": 0.5,
+      "random_state": 42,
+      "shuffle": true,
+      "solver": "adam",
+      "tol": 0.0001,
+      "validation_fraction": 0.1,
+      "verbose": false,
+      "warm_start": false
+    },
+    "training_seconds_including_preprocessing": 21.08497079100198,
+    "iterations": 200,
+    "converged": false,
+    "convergence_warnings": [
+      "Stochastic Optimizer: Maximum iterations (200) reached and the optimization hasn't converged yet."
+    ],
+    "other_warnings": [],
+    "final_training_loss": 0.32409584946421066,
+    "validation_metrics": {
+      "pr_auc": 0.16468611655383222,
+      "roc_auc": 0.67630804065214,
+      "precision": 0.08788361897170187,
+      "recall": 0.49384098544232924,
+      "positive_prevalence": 0.041991911972162135,
+      "precision_top5": 0.21391631405735778,
+      "precision_top10": 0.14033850493653033,
+      "recall_top10": 0.33426651735722285,
+      "f1": 0.14921333107765183
+    },
+    "class_weights": {
+      "0": 0.5280287900658455,
+      "1": 9.419400352733685
+    }
+  },
+  "limits": "Single seeded comparison on repeatedly used validation. Joint context effect, not individual attribution. Inherited V2 trace fields remain unchanged and are not independently certified as-of. Raw event provenance does not independently certify ingestion latency. No fresh post-shift/test claim."
+}

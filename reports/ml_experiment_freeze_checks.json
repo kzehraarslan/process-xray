@@ -1,0 +1,806 @@
+{
+  "head": "d88be48bafdcdccc2d94a542f71df4f8f360adc6",
+  "branch": "feature/ml-models",
+  "preexisting_uncommitted_files": [
+    {
+      "status": "??",
+      "path": "reports/catboost_experiment_v2.json",
+      "bytes": 5545,
+      "sha256": "05190be5e38f532ff59ca863efd647f9efe60273f4b230a9f7c5e8d21db109fb"
+    },
+    {
+      "status": "??",
+      "path": "reports/mlp_context_v3_report.md",
+      "bytes": 4785,
+      "sha256": "c7103feaff05ecd604cb531be99abf2a7998d8f5098a7e984b134b9e3c2feecb"
+    },
+    {
+      "status": "??",
+      "path": "reports/mlp_context_v3_results.json",
+      "bytes": 7471,
+      "sha256": "ac268c715562b7763a01695df19d2aeb8205ac8415608b66a6d22180379d6ec0"
+    },
+    {
+      "status": "??",
+      "path": "reports/mlp_experiments_v2.json",
+      "bytes": 5294,
+      "sha256": "c0b08855a969063445be8be3cc219c2757ab5c0b6ce48d14e7baeaa0e8e9810c"
+    },
+    {
+      "status": "??",
+      "path": "reports/v2_improvement_experiments.json",
+      "bytes": 44852,
+      "sha256": "748845314381fb251a18647a93bb10a6b3207ca42168fc7dbe902e554ae8f6eb"
+    },
+    {
+      "status": "??",
+      "path": "reports/v2_improvement_report.md",
+      "bytes": 8435,
+      "sha256": "e1f2b06b4921a45a9ba2a4d88a097c8eb284a0299b36d64376b34c8c3d9b30f4"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_business_context_audit.json",
+      "bytes": 17305,
+      "sha256": "01a8250fdfd6f7f5bb4ca9abd4e6bc395aef28e0c2c060703be45e568d21fa58"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_business_context_report.md",
+      "bytes": 8829,
+      "sha256": "f18fb9b70bd395cd3a41daf8a4ff48a9a0dec28ef39e9462ce89632890036de5"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_business_context_results.json",
+      "bytes": 6011,
+      "sha256": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_context_ablation_report.md",
+      "bytes": 5325,
+      "sha256": "75f767907814601a5437564a9d378c43e3716213c93482fbb8620c24ea930270"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_context_ablation_results.json",
+      "bytes": 10725,
+      "sha256": "6e9b73f97ee58b8f7c014b4bfb81d9d1c7df5ef5844456fead7d42d8d5d7d2ea"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_paired_generalization.json",
+      "bytes": 27322,
+      "sha256": "17a51be915b88178ebaf8f9f416485f2985424d512f03a7dfbe52256962dcd16"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_paired_generalization.md",
+      "bytes": 10007,
+      "sha256": "be8bb2a0a8708127b87b3c8f152db64652cded9495dd0313dd95b2a5417e378f"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_resource_reliability.json",
+      "bytes": 231760,
+      "sha256": "a9e65878ebd5b11131731fd427085b55676e9c8e568dd6a247a869d5c163d27f"
+    },
+    {
+      "status": "??",
+      "path": "reports/v3_resource_reliability.md",
+      "bytes": 10552,
+      "sha256": "d0b1f5be3a3706c8281fe199a5fb9813f544450141d9615e32cab309190226fd"
+    },
+    {
+      "status": "??",
+      "path": "requirements-catboost.txt",
+      "bytes": 124,
+      "sha256": "b05dc6945eac00110c8a6d9c9253154eab14e418e72f392018475e3bc3907087"
+    },
+    {
+      "status": "??",
+      "path": "src/features/build_context_v3.py",
+      "bytes": 2195,
+      "sha256": "addbc715f810de0d265a024e6c42ec36e35c8e8c86abfb9669f7767249ef256a"
+    },
+    {
+      "status": "??",
+      "path": "src/models/ablate_context_v3.py",
+      "bytes": 4863,
+      "sha256": "e0947448eec71ead3e77ebec890839f8c23250b2db18cf55d79aca0a29968066"
+    },
+    {
+      "status": "??",
+      "path": "src/models/improve_v2.py",
+      "bytes": 10925,
+      "sha256": "28766e9adc069150b6a79c3106adc46eaf4b73d15a8b27f63883cddd3a639147"
+    },
+    {
+      "status": "??",
+      "path": "src/models/paired_generalization_v3.py",
+      "bytes": 12995,
+      "sha256": "f3644044145642e2ac33b8a50b51d855cd2f5185858e29dc35b8f0c4c1e55a95"
+    },
+    {
+      "status": "??",
+      "path": "src/models/train_catboost_v2.py",
+      "bytes": 6840,
+      "sha256": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463"
+    },
+    {
+      "status": "??",
+      "path": "src/models/train_context_v3.py",
+      "bytes": 10034,
+      "sha256": "670cd1888a057a13e19c0669c873afef20b9dccba71b9542e2b6ef90ca182c12"
+    },
+    {
+      "status": "??",
+      "path": "src/models/train_mlp_context_v3.py",
+      "bytes": 6910,
+      "sha256": "1c120f9d611b1b7403470e8a48081757d6b96731f9d41c0caa98186bf44fbb84"
+    },
+    {
+      "status": "??",
+      "path": "src/models/train_mlp_v2.py",
+      "bytes": 5310,
+      "sha256": "e96f559c5ad3478ed29470a89504e8c87f75c92b315beb55f45c63a6c5494a2c"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_catboost_v2.py",
+      "bytes": 3734,
+      "sha256": "34ebc04de533980fe0415e0bd9c9c9e53753ed6b4b2326c0f65bf21db446c9f4"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_context_ablation_v3.py",
+      "bytes": 2282,
+      "sha256": "1a20e0a2d92309ab2938ea367d807e8a26fffa3a1eb0538fcf5d9d29f13993ad"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_context_v3.py",
+      "bytes": 2600,
+      "sha256": "c23251722a8ec45d1bb09f118f1521e5a1dbf2f0630dab10634b4ea0b1aa3dbb"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_improve_v2.py",
+      "bytes": 2238,
+      "sha256": "f44d6bee33ad0cab69b0b6e7d9ee0f801e7098e2055e58c3942f68cfc6212afb"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_mlp_context_v3.py",
+      "bytes": 2975,
+      "sha256": "e1794d5bef4fa6603d069be35807bd24b9a2cf759410e482e25941aab82a1cc7"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_mlp_v2.py",
+      "bytes": 2040,
+      "sha256": "ce59e39b53a76bb10fcadeade91a174541dde586319572b39f28e1df3bc3c7eb"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_paired_generalization_v3.py",
+      "bytes": 2066,
+      "sha256": "1de29c60fb05f57d141ac33f37550f6e06b20dc2b776a12de17b57ed2840d4fc"
+    }
+  ],
+  "preexisting_count": 31,
+  "protected_hashes": {
+    "reports/catboost_experiment_v2.json": "05190be5e38f532ff59ca863efd647f9efe60273f4b230a9f7c5e8d21db109fb",
+    "reports/mlp_context_v3_report.md": "c7103feaff05ecd604cb531be99abf2a7998d8f5098a7e984b134b9e3c2feecb",
+    "reports/mlp_context_v3_results.json": "ac268c715562b7763a01695df19d2aeb8205ac8415608b66a6d22180379d6ec0",
+    "reports/mlp_experiments_v2.json": "c0b08855a969063445be8be3cc219c2757ab5c0b6ce48d14e7baeaa0e8e9810c",
+    "reports/v2_improvement_experiments.json": "748845314381fb251a18647a93bb10a6b3207ca42168fc7dbe902e554ae8f6eb",
+    "reports/v2_improvement_report.md": "e1f2b06b4921a45a9ba2a4d88a097c8eb284a0299b36d64376b34c8c3d9b30f4",
+    "reports/v3_business_context_audit.json": "01a8250fdfd6f7f5bb4ca9abd4e6bc395aef28e0c2c060703be45e568d21fa58",
+    "reports/v3_business_context_report.md": "f18fb9b70bd395cd3a41daf8a4ff48a9a0dec28ef39e9462ce89632890036de5",
+    "reports/v3_business_context_results.json": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "reports/v3_context_ablation_report.md": "75f767907814601a5437564a9d378c43e3716213c93482fbb8620c24ea930270",
+    "reports/v3_context_ablation_results.json": "6e9b73f97ee58b8f7c014b4bfb81d9d1c7df5ef5844456fead7d42d8d5d7d2ea",
+    "reports/v3_paired_generalization.json": "17a51be915b88178ebaf8f9f416485f2985424d512f03a7dfbe52256962dcd16",
+    "reports/v3_paired_generalization.md": "be8bb2a0a8708127b87b3c8f152db64652cded9495dd0313dd95b2a5417e378f",
+    "reports/v3_resource_reliability.json": "a9e65878ebd5b11131731fd427085b55676e9c8e568dd6a247a869d5c163d27f",
+    "reports/v3_resource_reliability.md": "d0b1f5be3a3706c8281fe199a5fb9813f544450141d9615e32cab309190226fd",
+    "requirements-catboost.txt": "b05dc6945eac00110c8a6d9c9253154eab14e418e72f392018475e3bc3907087",
+    "src/features/build_context_v3.py": "addbc715f810de0d265a024e6c42ec36e35c8e8c86abfb9669f7767249ef256a",
+    "src/models/ablate_context_v3.py": "e0947448eec71ead3e77ebec890839f8c23250b2db18cf55d79aca0a29968066",
+    "src/models/improve_v2.py": "28766e9adc069150b6a79c3106adc46eaf4b73d15a8b27f63883cddd3a639147",
+    "src/models/paired_generalization_v3.py": "f3644044145642e2ac33b8a50b51d855cd2f5185858e29dc35b8f0c4c1e55a95",
+    "src/models/train_catboost_v2.py": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463",
+    "src/models/train_context_v3.py": "670cd1888a057a13e19c0669c873afef20b9dccba71b9542e2b6ef90ca182c12",
+    "src/models/train_mlp_context_v3.py": "1c120f9d611b1b7403470e8a48081757d6b96731f9d41c0caa98186bf44fbb84",
+    "src/models/train_mlp_v2.py": "e96f559c5ad3478ed29470a89504e8c87f75c92b315beb55f45c63a6c5494a2c",
+    "tests/test_catboost_v2.py": "34ebc04de533980fe0415e0bd9c9c9e53753ed6b4b2326c0f65bf21db446c9f4",
+    "tests/test_context_ablation_v3.py": "1a20e0a2d92309ab2938ea367d807e8a26fffa3a1eb0538fcf5d9d29f13993ad",
+    "tests/test_context_v3.py": "c23251722a8ec45d1bb09f118f1521e5a1dbf2f0630dab10634b4ea0b1aa3dbb",
+    "tests/test_improve_v2.py": "f44d6bee33ad0cab69b0b6e7d9ee0f801e7098e2055e58c3942f68cfc6212afb",
+    "tests/test_mlp_context_v3.py": "e1794d5bef4fa6603d069be35807bd24b9a2cf759410e482e25941aab82a1cc7",
+    "tests/test_mlp_v2.py": "ce59e39b53a76bb10fcadeade91a174541dde586319572b39f28e1df3bc3c7eb",
+    "tests/test_paired_generalization_v3.py": "1de29c60fb05f57d141ac33f37550f6e06b20dc2b776a12de17b57ed2840d4fc",
+    "reports/ml_baseline_metrics_v2.json": "ff8a3d366b07a7df8d2b7aa28c86463d5011e5eb9ac53eb2605e4702515288d2",
+    "reports/eligibility_stats_v2.json": "82f67aebc6ffd6577626fa95e0ae4627b7f3513f009ff8bd555b7a4ccd33d9b0",
+    "reports/feature_dictionary_v2.csv": "a4bf1b919eb459b690650aeeacba6039318b926f0fec2d069f0312035b350086",
+    "docs/streamlit_ml_handoff.md": "c195c62925a2cd6f9bff8eedcdb456ef3a731f2b60780bc843511f5bb38be18a",
+    "docs/schema_events.md": "30dc2a99d2efaa049fd0a5caeda8bf3ae2ed57f7f030b424e770cf2b7e88707f",
+    "reports/target_definition.md": "2425d90de60af4bbde670eaeea6262c101f88c23eb01ee55afed0c676572d772",
+    "src/models/predict_v2.py": "115b1e44f3682ab62fae005417494443da70caaa9c9154bacc9b31260628c2ba",
+    "src/models/prepared_cases_v2.py": "237ea0cf86936454759d1f957025ec6f84f84470fabea324f502f6bc76640691",
+    "src/features/build_prefixes_v2.py": "07cf5495343d362f8ab89cac76a11827cd0d324dcae449f349eeb26aa4a52921",
+    "data/processed/best_baseline_model_v2.joblib": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+    "data/processed/v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36"
+  },
+  "numeric_checks_passed": [
+    {
+      "check": "Baseline schema exactly 23 distinct features",
+      "detail": ""
+    },
+    {
+      "check": "Eligibility and partition counts",
+      "detail": ""
+    },
+    {
+      "check": "MLP V2 dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "CatBoost V2 dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "V2 ablations dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "V3 CatBoost dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "V3 MLP dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "V3 group ablations dataset counts",
+      "detail": ""
+    },
+    {
+      "check": "CatBoost V2 partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "V2 improvements partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "V3 MLP partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "Group ablations partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "Paired audit partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "Resource audit partition ID hashes",
+      "detail": ""
+    },
+    {
+      "check": "Logistic Regression reproduced validation AP",
+      "detail": ""
+    },
+    {
+      "check": "Random Forest reproduced validation AP",
+      "detail": ""
+    },
+    {
+      "check": "MLP-A reproduced validation AP",
+      "detail": ""
+    },
+    {
+      "check": "MLP-B reproduced validation AP",
+      "detail": ""
+    },
+    {
+      "check": "V2 CatBoost repeated AP",
+      "detail": ""
+    },
+    {
+      "check": "V3 comparison frozen CatBoost configuration",
+      "detail": ""
+    },
+    {
+      "check": "V3 ablations frozen CatBoost configuration",
+      "detail": ""
+    },
+    {
+      "check": "Paired reconstruction frozen CatBoost configuration",
+      "detail": ""
+    },
+    {
+      "check": "Full V3 has exactly 27 features",
+      "detail": ""
+    },
+    {
+      "check": "V3 MLP feature order and configuration",
+      "detail": ""
+    },
+    {
+      "check": "V3-resource-only 25-feature definition",
+      "detail": ""
+    },
+    {
+      "check": "V3-amount-only 25-feature definition",
+      "detail": ""
+    },
+    {
+      "check": "Saved V3 comparisons unchanged",
+      "detail": ""
+    },
+    {
+      "check": "Full V3 comparison checksum",
+      "detail": ""
+    },
+    {
+      "check": "V3 provenance audit snapshot",
+      "detail": ""
+    },
+    {
+      "check": "Logistic Regression ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "Random Forest ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "MLP-A ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "MLP-B ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "CatBoost-balanced ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "CatBoost-unweighted ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "RF-no-transition ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "RF-no-activity-identities ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "RF-no-calendar ablation feature count",
+      "detail": ""
+    },
+    {
+      "check": "Paired prediction checksum",
+      "detail": ""
+    },
+    {
+      "check": "Paired validation row count and IDs",
+      "detail": ""
+    },
+    {
+      "check": "Paired prediction frozen manifest",
+      "detail": ""
+    },
+    {
+      "check": "overall counts",
+      "detail": ""
+    },
+    {
+      "check": "overall v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "overall v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_seen counts",
+      "detail": ""
+    },
+    {
+      "check": "resource1_seen v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_seen v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_unseen counts",
+      "detail": ""
+    },
+    {
+      "check": "resource1_unseen v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_unseen v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_missing counts",
+      "detail": ""
+    },
+    {
+      "check": "resource1_missing v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource1_missing v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_seen counts",
+      "detail": ""
+    },
+    {
+      "check": "resource2_seen v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_seen v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_unseen counts",
+      "detail": ""
+    },
+    {
+      "check": "resource2_unseen v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_unseen v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_missing counts",
+      "detail": ""
+    },
+    {
+      "check": "resource2_missing v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_missing v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_present counts",
+      "detail": ""
+    },
+    {
+      "check": "resource2_present v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "resource2_present v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates invoice counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates invoice v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates invoice v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Goods Receipt counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Goods Receipt v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Goods Receipt v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Receive Order Confirmation counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Receive Order Confirmation v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Receive Order Confirmation v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Delete Purchase Order Item counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Delete Purchase Order Item v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Delete Purchase Order Item v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Vendor creates invoice -> Create Purchase Order Item counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Vendor creates invoice -> Create Purchase Order Item v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Vendor creates invoice -> Create Purchase Order Item v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Service Entry Sheet counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Service Entry Sheet v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Record Service Entry Sheet v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Requisition Item -> Create Purchase Order Item counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Requisition Item -> Create Purchase Order Item v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Requisition Item -> Create Purchase Order Item v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates debit memo counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates debit memo v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Vendor creates debit memo v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: SRM: Created -> SRM: Complete counts",
+      "detail": ""
+    },
+    {
+      "check": "transition: SRM: Created -> SRM: Complete v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: SRM: Created -> SRM: Complete v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transition: Create Purchase Order Item -> Change Delivery Indicator counts",
+      "detail": ""
+    },
+    {
+      "check": "transitions: pooled <100 cases counts",
+      "detail": ""
+    },
+    {
+      "check": "transitions: pooled <100 cases v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "transitions: pooled <100 cases v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-06 counts",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-06 v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-06 v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-07 counts",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-07 v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-07 v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-08 counts",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-08 v2 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "month: 2018-08 v3 saved metrics",
+      "detail": ""
+    },
+    {
+      "check": "V2 paired overall AP",
+      "detail": ""
+    },
+    {
+      "check": "V3-event-context paired overall AP",
+      "detail": ""
+    },
+    {
+      "check": "Resource unseen count matches paired subgroup",
+      "detail": ""
+    },
+    {
+      "check": "Resource missing count matches paired subgroup",
+      "detail": ""
+    },
+    {
+      "check": "Prepared V2 metadata dimensions",
+      "detail": ""
+    },
+    {
+      "check": "Demo dimensions/schema/checksum",
+      "detail": ""
+    },
+    {
+      "check": "Deployable artifact checksum",
+      "detail": ""
+    },
+    {
+      "check": "Deployable Pipeline and raw feature order",
+      "detail": ""
+    },
+    {
+      "check": "Inference metadata",
+      "detail": ""
+    },
+    {
+      "check": "joblib inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "narwhals inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "numpy inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "pandas inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "pyarrow inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "python-dateutil inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "scikit-learn inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "scipy inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "threadpoolctl inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "tzdata inference dependency pin",
+      "detail": ""
+    },
+    {
+      "check": "Research CatBoost pin",
+      "detail": ""
+    }
+  ],
+  "numeric_discrepancies": [],
+  "documentation_and_protocol_issues": [
+    {
+      "kind": "protocol caveat",
+      "file": "src/models/train_mlp_v2.py",
+      "finding": "Original MLP run calls load_dataset on the full prepared table and chronological_split_v2 constructs/checks the test partition, including labels. No test prediction metrics were evaluated there, but blanket no-test-label-access language does not apply to that older path. Later filtered loaders avoid held-out rows."
+    },
+    {
+      "kind": "stale target documentation",
+      "file": "reports/target_definition.md",
+      "finding": "V1-era text omits the fixed 60-day horizon and excludes negative two-event cases. It is not authoritative for V2/V3; actual V2 builder/tests and saved metrics define the unchanged target."
+    },
+    {
+      "kind": "historical statement",
+      "file": "reports/v3_resource_reliability.json",
+      "finding": "No saved validation predictions was accurate then; the subsequent paired audit now provides an aligned score Parquet. Original report is preserved as historical evidence."
+    },
+    {
+      "kind": "runtime scope",
+      "file": "docs/streamlit_ml_handoff.md",
+      "finding": "Original inference verification used Python 3.12.0, research JSONs record Python 3.12.16; README data-preparation text mentions 3.11.9. These are distinct scopes, not evidence that every artifact was tested on every runtime."
+    },
+    {
+      "kind": "reproducibility gap",
+      "file": "reports/v3_resource_reliability.json",
+      "finding": "Temporary diagnostics-script checksum is retained, but the full diagnostic script is not in the repository. Aggregate resource diagnostics are not all regenerable from a committed entry point alone."
+    },
+    {
+      "kind": "research CLI limitation",
+      "file": "src/models/paired_generalization_v3.py",
+      "finding": "Fixed default output paths refuse overwrite. The script generates paired Parquet and JSON; the saved Markdown interpretation was composed separately. Existing scores can be read directly; do not rerun research training during integration."
+    }
+  ],
+  "environment_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1",
+    "catboost": "1.2.10",
+    "pytest": "9.2.0"
+  },
+  "tests": {
+    "command": "python -B -m pytest -p no:cacheprovider -q",
+    "interpreter": "/private/tmp/process-xray-mlp-env/bin/python",
+    "passed": 146,
+    "warnings": 4,
+    "seconds": 2.98,
+    "scope": "Existing full suite; tiny synthetic fixture fits only, no research training."
+  },
+  "asset_metadata": {
+    "V2_prepared_cases": 209085,
+    "prepared_columns": 30,
+    "baseline_features": 23,
+    "V3_features": 27,
+    "ablated_context_features": 25,
+    "train_cases": 53408,
+    "validation_cases": 42532,
+    "older_test_cases": 33086,
+    "split_gap_cases": 80059,
+    "demo_cases": 75,
+    "paired_predictions_cases": 42532,
+    "RF_sha256": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd"
+  },
+  "release_access": "GitHub connector release-tag endpoint returned 404 during this freeze; remote asset availability/permission remains unresolved.",
+  "safeguards": "No new research training/scoring or held-out label rows read; older test aggregate metrics read from the existing report only. No existing artifact/result/source edited; no Git mutations."
+}

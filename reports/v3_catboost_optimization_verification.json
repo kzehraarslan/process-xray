@@ -1,0 +1,25 @@
+{
+  "complete_pytest_suite": {
+    "passed": 164,
+    "warnings": 4,
+    "note": "Existing MLP batch-size and legacy V1 pandas deprecation warnings; first full invocation exposed an incomplete new test stub, corrected before final full pass."
+  },
+  "configuration_count_including_baseline_and_masks": 8,
+  "inner_fits": 24,
+  "final_fits": 1,
+  "candidate_outer_model_prediction_calls": 1,
+  "all_inner_aps_recomputed_from_saved_predictions": true,
+  "outer_aps_and_roc_recomputed_from_saved_predictions": true,
+  "candidate_validation_ids_labels_and_order_match_frozen_partition": true,
+  "all_original_split_hashes_match": true,
+  "pre_outer_addendum_frozen_before_final_fit": true,
+  "protocol_addendum_declared": true,
+  "model_configuration_and_27_feature_schema_verified": true,
+  "post_fit_index_check_recovered_without_retraining": true,
+  "42_existing_freeze_protected_files_unchanged": true,
+  "asli_handoff_checksums_unchanged": true,
+  "no_held_out_rows_in_experiment_outputs": true,
+  "no_existing_tracked_or_staged_diffs": true,
+  "candidate_sha256": "938431b04ee9fde276fd5b739199bb5f52e4961792dec0d1cc8c00790342e63c",
+  "final_results_sha256": "b32c860ddcba537397ab580a35b8b5e752bc15e15a9d961322ea4e39dab654b1"
+}

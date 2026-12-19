@@ -1,0 +1,39 @@
+{
+  "model_path": "data/processed/best_baseline_model_v2.joblib",
+  "model_sha256": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+  "dataset_path": "data/samples/prefix_features_v2_demo.parquet",
+  "dataset_sha256": "2584540d20f1b194b67d3842a1b75d529eb0b49c0752892cf76572438cf92deb",
+  "csv_path": "data/samples/predictions_v2_demo.csv",
+  "csv_sha256": "f5a27f493f721d243505644a17eaaa6dc79842d5f854572dc839716d81426e39",
+  "csv_bytes": 6038,
+  "rows": 75,
+  "columns": [
+    "case_id",
+    "prediction_time",
+    "risk_score",
+    "model_version"
+  ],
+  "model_version": "v2_random_forest",
+  "prediction_horizon_days": 60,
+  "score_calibrated": false,
+  "python": "3.12.16",
+  "pandas": "3.1.1",
+  "joblib": "1.6.0",
+  "checks": {
+    "input_checksums_unchanged": true,
+    "unique_case_ids": true,
+    "all_75_in_original_order": true,
+    "no_missing_values": true,
+    "scores_finite_in_0_1": true,
+    "exact_direct_pipeline_parity": true,
+    "csv_float_round_trip_exact": true,
+    "csv_contains_only_approved_fields": true,
+    "pandas_dataframe_arrow_compatible_for_streamlit": true
+  },
+  "maximum_absolute_score_difference": 0.0,
+  "parity_scope": "Bitwise equality using sequential joblib RF prediction and Python float CSV conversion; parallel floating-point summation order or other parsers can differ by ULPs.",
+  "dataframe_consumption": "CSV reload into pandas verified; st.dataframe can display that frame without model loading or training. Teammate UI not modified or executed.",
+  "label_access": "Only the label-free 75-case feature demo was read; no target labels, evaluation rows or raw future events loaded.",
+  "repeat_generation_byte_identical": true,
+  "reader": "pd.read_csv(path, dtype={case_id: string}, converters={risk_score: float}); pd.to_datetime(prediction_time, utc=True)"
+}

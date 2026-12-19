@@ -1,0 +1,842 @@
+[
+  {
+    "transition": "Change Approval for Purchase Order -> Change Approval for Purchase Order",
+    "train_cases": 18,
+    "train_positives": 0,
+    "train_prevalence": 0.0,
+    "global": {
+      "cases": 53,
+      "positives": 1,
+      "prevalence": 0.018867924528301886,
+      "unstable": true,
+      "average_precision": 0.019230769230769232,
+      "roc_auc": 0.019230769230769273,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 53,
+      "positives": 1,
+      "prevalence": 0.018867924528301886,
+      "unstable": true,
+      "average_precision": 0.019230769230769232,
+      "roc_auc": 0.019230769230769273,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Change Approval for Purchase Order -> Create Purchase Order Item",
+    "train_cases": 8,
+    "train_positives": 5,
+    "train_prevalence": 0.625,
+    "global": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Change Approval for Purchase Order -> Vendor creates invoice",
+    "train_cases": 15,
+    "train_positives": 1,
+    "train_prevalence": 0.06666666666666667,
+    "global": {
+      "cases": 13,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 13,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Block Purchase Order Item",
+    "train_cases": 46,
+    "train_positives": 6,
+    "train_prevalence": 0.13043478260869565,
+    "global": {
+      "cases": 33,
+      "positives": 1,
+      "prevalence": 0.030303030303030304,
+      "unstable": true,
+      "average_precision": 0.06666666666666667,
+      "roc_auc": 0.5625,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 33,
+      "positives": 1,
+      "prevalence": 0.030303030303030304,
+      "unstable": true,
+      "average_precision": 0.06666666666666667,
+      "roc_auc": 0.5625,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Change Approval for Purchase Order",
+    "train_cases": 664,
+    "train_positives": 224,
+    "train_prevalence": 0.3373493975903614,
+    "global": {
+      "cases": 75,
+      "positives": 9,
+      "prevalence": 0.12,
+      "unstable": true,
+      "average_precision": 0.6872868712702471,
+      "roc_auc": 0.7819865319865319,
+      "precision_top5": 1.0,
+      "precision_top10": 0.75,
+      "recall_top10": 0.6666666666666666,
+      "precision_top10_lift": 6.25
+    },
+    "selected": {
+      "cases": 75,
+      "positives": 9,
+      "prevalence": 0.12,
+      "unstable": true,
+      "average_precision": 0.6872868712702471,
+      "roc_auc": 0.7819865319865319,
+      "precision_top5": 1.0,
+      "precision_top10": 0.75,
+      "recall_top10": 0.6666666666666666,
+      "precision_top10_lift": 6.25
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Change Delivery Indicator",
+    "train_cases": 68,
+    "train_positives": 5,
+    "train_prevalence": 0.07352941176470588,
+    "global": {
+      "cases": 106,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 106,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Change Storage Location",
+    "train_cases": 30,
+    "train_positives": 4,
+    "train_prevalence": 0.13333333333333333,
+    "global": {
+      "cases": 51,
+      "positives": 12,
+      "prevalence": 0.23529411764705882,
+      "unstable": true,
+      "average_precision": 0.3733254708709535,
+      "roc_auc": 0.5320512820512822,
+      "precision_top5": 0.6666666666666666,
+      "precision_top10": 0.3333333333333333,
+      "recall_top10": 0.16666666666666666,
+      "precision_top10_lift": 1.4166666666666665
+    },
+    "selected": {
+      "cases": 51,
+      "positives": 12,
+      "prevalence": 0.23529411764705882,
+      "unstable": true,
+      "average_precision": 0.3733254708709535,
+      "roc_auc": 0.5320512820512822,
+      "precision_top5": 0.6666666666666666,
+      "precision_top10": 0.3333333333333333,
+      "recall_top10": 0.16666666666666666,
+      "precision_top10_lift": 1.4166666666666665
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Change payment term",
+    "train_cases": 0,
+    "train_positives": 0,
+    "train_prevalence": null,
+    "global": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Delete Purchase Order Item",
+    "train_cases": 2092,
+    "train_positives": 12,
+    "train_prevalence": 0.0057361376673040155,
+    "global": {
+      "cases": 1189,
+      "positives": 8,
+      "prevalence": 0.00672834314550042,
+      "unstable": true,
+      "average_precision": 0.011574580241520423,
+      "roc_auc": 0.5423370025402202,
+      "precision_top5": 0.016666666666666666,
+      "precision_top10": 0.008403361344537815,
+      "recall_top10": 0.125,
+      "precision_top10_lift": 1.2489495798319328
+    },
+    "selected": {
+      "cases": 1189,
+      "positives": 8,
+      "prevalence": 0.00672834314550042,
+      "unstable": true,
+      "average_precision": 0.011574580241520423,
+      "roc_auc": 0.5423370025402202,
+      "precision_top5": 0.016666666666666666,
+      "precision_top10": 0.008403361344537815,
+      "recall_top10": 0.125,
+      "precision_top10_lift": 1.2489495798319328
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Receive Order Confirmation",
+    "train_cases": 7415,
+    "train_positives": 221,
+    "train_prevalence": 0.029804450438300743,
+    "global": {
+      "cases": 5394,
+      "positives": 204,
+      "prevalence": 0.03781979977753059,
+      "unstable": false,
+      "average_precision": 0.10769285149873284,
+      "roc_auc": 0.7265206467943632,
+      "precision_top5": 0.14814814814814814,
+      "precision_top10": 0.12777777777777777,
+      "recall_top10": 0.3382352941176471,
+      "precision_top10_lift": 3.3785947712418296
+    },
+    "selected": {
+      "cases": 5394,
+      "positives": 204,
+      "prevalence": 0.03781979977753059,
+      "unstable": false,
+      "average_precision": 0.10769285149873284,
+      "roc_auc": 0.7265206467943632,
+      "precision_top5": 0.14814814814814814,
+      "precision_top10": 0.12777777777777777,
+      "recall_top10": 0.3382352941176471,
+      "precision_top10_lift": 3.3785947712418296
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Record Goods Receipt",
+    "train_cases": 15632,
+    "train_positives": 591,
+    "train_prevalence": 0.03780706243602866,
+    "global": {
+      "cases": 14531,
+      "positives": 389,
+      "prevalence": 0.02677035303833184,
+      "unstable": false,
+      "average_precision": 0.1112919103056256,
+      "roc_auc": 0.7154740442060497,
+      "precision_top5": 0.11141678129298486,
+      "precision_top10": 0.09422283356258597,
+      "recall_top10": 0.35218508997429304,
+      "precision_top10_lift": 3.519670937012691
+    },
+    "selected": {
+      "cases": 14531,
+      "positives": 389,
+      "prevalence": 0.02677035303833184,
+      "unstable": false,
+      "average_precision": 0.11482239865198322,
+      "roc_auc": 0.7172533709684983,
+      "precision_top5": 0.11141678129298486,
+      "precision_top10": 0.09422283356258597,
+      "recall_top10": 0.35218508997429304,
+      "precision_top10_lift": 3.519670937012691
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Record Invoice Receipt",
+    "train_cases": 182,
+    "train_positives": 9,
+    "train_prevalence": 0.04945054945054945,
+    "global": {
+      "cases": 64,
+      "positives": 3,
+      "prevalence": 0.046875,
+      "unstable": true,
+      "average_precision": 0.04623456790123456,
+      "roc_auc": 0.34972677595628415,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 64,
+      "positives": 3,
+      "prevalence": 0.046875,
+      "unstable": true,
+      "average_precision": 0.04623456790123456,
+      "roc_auc": 0.34972677595628415,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Record Service Entry Sheet",
+    "train_cases": 485,
+    "train_positives": 10,
+    "train_prevalence": 0.020618556701030927,
+    "global": {
+      "cases": 371,
+      "positives": 5,
+      "prevalence": 0.013477088948787063,
+      "unstable": true,
+      "average_precision": 0.2608602201011839,
+      "roc_auc": 0.7565573770491802,
+      "precision_top5": 0.10526315789473684,
+      "precision_top10": 0.07894736842105263,
+      "recall_top10": 0.6,
+      "precision_top10_lift": 5.857894736842105
+    },
+    "selected": {
+      "cases": 371,
+      "positives": 5,
+      "prevalence": 0.013477088948787063,
+      "unstable": true,
+      "average_precision": 0.2608602201011839,
+      "roc_auc": 0.7565573770491802,
+      "precision_top5": 0.10526315789473684,
+      "precision_top10": 0.07894736842105263,
+      "recall_top10": 0.6,
+      "precision_top10_lift": 5.857894736842105
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Release Purchase Order",
+    "train_cases": 273,
+    "train_positives": 93,
+    "train_prevalence": 0.34065934065934067,
+    "global": {
+      "cases": 9,
+      "positives": 2,
+      "prevalence": 0.2222222222222222,
+      "unstable": true,
+      "average_precision": 0.25,
+      "roc_auc": 0.3571428571428572,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 9,
+      "positives": 2,
+      "prevalence": 0.2222222222222222,
+      "unstable": true,
+      "average_precision": 0.25,
+      "roc_auc": 0.3571428571428572,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Vendor creates debit memo",
+    "train_cases": 283,
+    "train_positives": 186,
+    "train_prevalence": 0.657243816254417,
+    "global": {
+      "cases": 252,
+      "positives": 113,
+      "prevalence": 0.44841269841269843,
+      "unstable": false,
+      "average_precision": 0.6384472942780257,
+      "roc_auc": 0.7728401349716686,
+      "precision_top5": 0.23076923076923078,
+      "precision_top10": 0.46153846153846156,
+      "recall_top10": 0.10619469026548672,
+      "precision_top10_lift": 1.0292716133424098
+    },
+    "selected": {
+      "cases": 252,
+      "positives": 113,
+      "prevalence": 0.44841269841269843,
+      "unstable": false,
+      "average_precision": 0.6384472942780257,
+      "roc_auc": 0.7728401349716686,
+      "precision_top5": 0.23076923076923078,
+      "precision_top10": 0.46153846153846156,
+      "recall_top10": 0.10619469026548672,
+      "precision_top10_lift": 1.0292716133424098
+    }
+  },
+  {
+    "transition": "Create Purchase Order Item -> Vendor creates invoice",
+    "train_cases": 24196,
+    "train_positives": 1257,
+    "train_prevalence": 0.05195073565878658,
+    "global": {
+      "cases": 19189,
+      "positives": 932,
+      "prevalence": 0.04856949293866278,
+      "unstable": false,
+      "average_precision": 0.25154895379437925,
+      "roc_auc": 0.7285336907637989,
+      "precision_top5": 0.28125,
+      "precision_top10": 0.18916102136529442,
+      "recall_top10": 0.3894849785407725,
+      "precision_top10_lift": 3.8946468229384488
+    },
+    "selected": {
+      "cases": 19189,
+      "positives": 932,
+      "prevalence": 0.04856949293866278,
+      "unstable": false,
+      "average_precision": 0.25270027114025617,
+      "roc_auc": 0.7278621275489371,
+      "precision_top5": 0.2760416666666667,
+      "precision_top10": 0.18655549765502866,
+      "recall_top10": 0.38412017167381973,
+      "precision_top10_lift": 3.8410015498952195
+    }
+  },
+  {
+    "transition": "Create Purchase Requisition Item -> Create Purchase Order Item",
+    "train_cases": 542,
+    "train_positives": 120,
+    "train_prevalence": 0.22140221402214022,
+    "global": {
+      "cases": 367,
+      "positives": 66,
+      "prevalence": 0.17983651226158037,
+      "unstable": false,
+      "average_precision": 0.4169402914731076,
+      "roc_auc": 0.7106614315916643,
+      "precision_top5": 0.7368421052631579,
+      "precision_top10": 0.43243243243243246,
+      "recall_top10": 0.24242424242424243,
+      "precision_top10_lift": 2.404586404586405
+    },
+    "selected": {
+      "cases": 367,
+      "positives": 66,
+      "prevalence": 0.17983651226158037,
+      "unstable": false,
+      "average_precision": 0.4169402914731076,
+      "roc_auc": 0.7106614315916643,
+      "precision_top5": 0.7368421052631579,
+      "precision_top10": 0.43243243243243246,
+      "recall_top10": 0.24242424242424243,
+      "precision_top10_lift": 2.404586404586405
+    }
+  },
+  {
+    "transition": "Release Purchase Order -> Change Approval for Purchase Order",
+    "train_cases": 10,
+    "train_positives": 0,
+    "train_prevalence": 0.0,
+    "global": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Release Purchase Order -> Create Purchase Order Item",
+    "train_cases": 0,
+    "train_positives": 0,
+    "train_prevalence": null,
+    "global": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "SRM: Created -> SRM: Complete",
+    "train_cases": 454,
+    "train_positives": 15,
+    "train_prevalence": 0.03303964757709251,
+    "global": {
+      "cases": 209,
+      "positives": 6,
+      "prevalence": 0.028708133971291867,
+      "unstable": true,
+      "average_precision": 0.10070817848521453,
+      "roc_auc": 0.6908866995073891,
+      "precision_top5": 0.09090909090909091,
+      "precision_top10": 0.09523809523809523,
+      "recall_top10": 0.3333333333333333,
+      "precision_top10_lift": 3.317460317460317
+    },
+    "selected": {
+      "cases": 209,
+      "positives": 6,
+      "prevalence": 0.028708133971291867,
+      "unstable": true,
+      "average_precision": 0.10070817848521453,
+      "roc_auc": 0.6908866995073891,
+      "precision_top5": 0.09090909090909091,
+      "precision_top10": 0.09523809523809523,
+      "recall_top10": 0.3333333333333333,
+      "precision_top10_lift": 3.317460317460317
+    }
+  },
+  {
+    "transition": "SRM: Created -> SRM: Incomplete",
+    "train_cases": 4,
+    "train_positives": 1,
+    "train_prevalence": 0.25,
+    "global": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Vendor creates debit memo -> Create Purchase Order Item",
+    "train_cases": 30,
+    "train_positives": 30,
+    "train_prevalence": 1.0,
+    "global": {
+      "cases": 8,
+      "positives": 6,
+      "prevalence": 0.75,
+      "unstable": true,
+      "average_precision": 0.9583333333333333,
+      "roc_auc": 0.8333333333333334,
+      "precision_top5": 1.0,
+      "precision_top10": 1.0,
+      "recall_top10": 0.16666666666666666,
+      "precision_top10_lift": 1.3333333333333333
+    },
+    "selected": {
+      "cases": 8,
+      "positives": 6,
+      "prevalence": 0.75,
+      "unstable": true,
+      "average_precision": 0.9583333333333333,
+      "roc_auc": 0.8333333333333334,
+      "precision_top5": 1.0,
+      "precision_top10": 1.0,
+      "recall_top10": 0.16666666666666666,
+      "precision_top10_lift": 1.3333333333333333
+    }
+  },
+  {
+    "transition": "Vendor creates debit memo -> Vendor creates invoice",
+    "train_cases": 15,
+    "train_positives": 3,
+    "train_prevalence": 0.2,
+    "global": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 1,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Vendor creates invoice -> Create Purchase Order Item",
+    "train_cases": 882,
+    "train_positives": 27,
+    "train_prevalence": 0.030612244897959183,
+    "global": {
+      "cases": 583,
+      "positives": 21,
+      "prevalence": 0.036020583190394515,
+      "unstable": false,
+      "average_precision": 0.20099987145000217,
+      "roc_auc": 0.855660057617353,
+      "precision_top5": 0.23333333333333334,
+      "precision_top10": 0.22033898305084745,
+      "recall_top10": 0.6190476190476191,
+      "precision_top10_lift": 6.117029862792574
+    },
+    "selected": {
+      "cases": 583,
+      "positives": 21,
+      "prevalence": 0.036020583190394515,
+      "unstable": false,
+      "average_precision": 0.20099987145000217,
+      "roc_auc": 0.855660057617353,
+      "precision_top5": 0.23333333333333334,
+      "precision_top10": 0.22033898305084745,
+      "recall_top10": 0.6190476190476191,
+      "precision_top10_lift": 6.117029862792574
+    }
+  },
+  {
+    "transition": "Vendor creates invoice -> Create Purchase Requisition Item",
+    "train_cases": 1,
+    "train_positives": 0,
+    "train_prevalence": 0.0,
+    "global": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    },
+    "selected": {
+      "cases": 2,
+      "positives": 0,
+      "prevalence": 0.0,
+      "unstable": true,
+      "average_precision": null,
+      "roc_auc": null,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": null,
+      "precision_top10_lift": null
+    }
+  },
+  {
+    "transition": "Vendor creates invoice -> SRM: Created",
+    "train_cases": 12,
+    "train_positives": 2,
+    "train_prevalence": 0.16666666666666666,
+    "global": {
+      "cases": 5,
+      "positives": 1,
+      "prevalence": 0.2,
+      "unstable": true,
+      "average_precision": 0.3333333333333333,
+      "roc_auc": 0.5,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 5,
+      "positives": 1,
+      "prevalence": 0.2,
+      "unstable": true,
+      "average_precision": 0.3333333333333333,
+      "roc_auc": 0.5,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Vendor creates invoice -> Vendor creates debit memo",
+    "train_cases": 11,
+    "train_positives": 4,
+    "train_prevalence": 0.36363636363636365,
+    "global": {
+      "cases": 8,
+      "positives": 4,
+      "prevalence": 0.5,
+      "unstable": true,
+      "average_precision": 0.5178571428571428,
+      "roc_auc": 0.4375,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    },
+    "selected": {
+      "cases": 8,
+      "positives": 4,
+      "prevalence": 0.5,
+      "unstable": true,
+      "average_precision": 0.5178571428571428,
+      "roc_auc": 0.4375,
+      "precision_top5": 0.0,
+      "precision_top10": 0.0,
+      "recall_top10": 0.0,
+      "precision_top10_lift": 0.0
+    }
+  },
+  {
+    "transition": "Vendor creates invoice -> Vendor creates invoice",
+    "train_cases": 26,
+    "train_positives": 6,
+    "train_prevalence": 0.23076923076923078,
+    "global": {
+      "cases": 11,
+      "positives": 3,
+      "prevalence": 0.2727272727272727,
+      "unstable": true,
+      "average_precision": 0.8095238095238095,
+      "roc_auc": 0.8333333333333333,
+      "precision_top5": 1.0,
+      "precision_top10": 1.0,
+      "recall_top10": 0.6666666666666666,
+      "precision_top10_lift": 3.666666666666667
+    },
+    "selected": {
+      "cases": 11,
+      "positives": 3,
+      "prevalence": 0.2727272727272727,
+      "unstable": true,
+      "average_precision": 0.8095238095238095,
+      "roc_auc": 0.8333333333333333,
+      "precision_top5": 1.0,
+      "precision_top10": 1.0,
+      "recall_top10": 0.6666666666666666,
+      "precision_top10_lift": 3.666666666666667
+    }
+  }
+]

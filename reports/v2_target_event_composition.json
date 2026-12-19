@@ -1,0 +1,354 @@
+{
+  "audit": "V2 frozen train-validation target event composition",
+  "target_events": [
+    "Change Price",
+    "Change Quantity",
+    "Cancel Goods Receipt",
+    "Cancel Invoice Receipt"
+  ],
+  "split_case_id_hashes": {
+    "train": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+    "validation": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61"
+  },
+  "source_and_implementation_sha256": {
+    "data/processed/events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "data/processed/prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "data/processed/asli_v2_train_validation_handoff/split_manifest.json": "9181f0880f8879708b1dcaa758972f8d623e5e0ab41e5a97345f4e2f4eb403b1",
+    "data/processed/asli_v2_train_validation_handoff/train_case_ids.csv": "1b0b1b2781e4f7092aa9666c94cc96adab737d4153f2a49b0f6c2149922c388c",
+    "data/processed/asli_v2_train_validation_handoff/validation_case_ids.csv": "509879944946cc5e9bfb8132176e41bacf6900e86b9442c8d314538a0bc5b028",
+    "reports/catboost_experiment_v2.json": "05190be5e38f532ff59ca863efd647f9efe60273f4b230a9f7c5e8d21db109fb",
+    "src/features/build_prefixes_v2.py": "07cf5495343d362f8ab89cac76a11827cd0d324dcae449f349eeb26aa4a52921",
+    "src/models/train_catboost_v2.py": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463",
+    "src/models/train_baseline_v2.py": "58a45a0e3d9af243c8db14e84c56ca6420dbbc604fea477fe054de422057d63c"
+  },
+  "methodology": {
+    "scope": "Existing frozen 53,408 training and 42,532 validation cases only; event scanner predicate uses these case IDs.",
+    "target_window": "event_order > 2 AND prediction_time < event_time <= label_available_time; existing label_available_time = prediction_time + 60 days",
+    "first_definition": "First qualifying event in recorded XES event_order, not alphabetical target priority; chronological-first and tied-type sensitivity measured separately.",
+    "denominators": "First-type and multi-type percentages use frozen positive-case count within each partition. Occurrence counts retain repeated events; any-occurrence case counts overlap.",
+    "membership_and_label_check": "Ordered ID hashes and original ID files match; target-bearing case-ID set equals all and only frozen positive cases.",
+    "synthetic_boundary_and_counting_checks": "passed",
+    "held_out_test_labels_or_events_accessed": false,
+    "models_trained_or_tuned": false,
+    "existing_inputs_unchanged_after_analysis": true
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1"
+  },
+  "partitions": {
+    "train": {
+      "cases": 53408,
+      "frozen_positive_cases": 2835,
+      "first_attributed_cases": 2835,
+      "frozen_negative_cases_with_qualifying_targets": 0,
+      "positive_cases_without_qualifying_target": 0,
+      "by_target_type": {
+        "Change Price": {
+          "first_positive_cases": 913,
+          "first_percent_of_positive_cases": 32.204585537918874,
+          "any_occurrence_positive_cases": 975,
+          "qualifying_event_occurrences": 1170,
+          "chronological_first_positive_cases": 913
+        },
+        "Change Quantity": {
+          "first_positive_cases": 1100,
+          "first_percent_of_positive_cases": 38.80070546737213,
+          "any_occurrence_positive_cases": 1273,
+          "qualifying_event_occurrences": 1440,
+          "chronological_first_positive_cases": 1100
+        },
+        "Cancel Goods Receipt": {
+          "first_positive_cases": 299,
+          "first_percent_of_positive_cases": 10.54673721340388,
+          "any_occurrence_positive_cases": 312,
+          "qualifying_event_occurrences": 392,
+          "chronological_first_positive_cases": 299
+        },
+        "Cancel Invoice Receipt": {
+          "first_positive_cases": 523,
+          "first_percent_of_positive_cases": 18.447971781305114,
+          "any_occurrence_positive_cases": 623,
+          "qualifying_event_occurrences": 645,
+          "chronological_first_positive_cases": 523
+        }
+      },
+      "qualifying_event_occurrences": 3647,
+      "distinct_type_case_counts": {
+        "1": 2497,
+        "2": 328,
+        "3": 10,
+        "4": 0
+      },
+      "multiple_distinct_type_cases": 338,
+      "multiple_distinct_type_percent_of_positives": 11.922398589065256,
+      "multiple_qualifying_event_cases": 567,
+      "multiple_events_but_only_one_distinct_type_cases": 229,
+      "type_combinations": [
+        {
+          "types": [
+            "Change Quantity"
+          ],
+          "cases": 1025,
+          "percent_of_positive_cases": 36.15520282186949
+        },
+        {
+          "types": [
+            "Change Price"
+          ],
+          "cases": 757,
+          "percent_of_positive_cases": 26.701940035273367
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt"
+          ],
+          "cases": 509,
+          "percent_of_positive_cases": 17.954144620811288
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt"
+          ],
+          "cases": 206,
+          "percent_of_positive_cases": 7.2663139329806
+        },
+        {
+          "types": [
+            "Change Price",
+            "Change Quantity"
+          ],
+          "cases": 186,
+          "percent_of_positive_cases": 6.560846560846561
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Cancel Invoice Receipt"
+          ],
+          "cases": 65,
+          "percent_of_positive_cases": 2.292768959435626
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Quantity"
+          ],
+          "cases": 28,
+          "percent_of_positive_cases": 0.9876543209876543
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt",
+            "Change Quantity"
+          ],
+          "cases": 24,
+          "percent_of_positive_cases": 0.8465608465608465
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt",
+            "Change Price"
+          ],
+          "cases": 18,
+          "percent_of_positive_cases": 0.6349206349206349
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Price"
+          ],
+          "cases": 7,
+          "percent_of_positive_cases": 0.24691358024691357
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt",
+            "Change Price",
+            "Change Quantity"
+          ],
+          "cases": 4,
+          "percent_of_positive_cases": 0.14109347442680775
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Cancel Invoice Receipt",
+            "Change Quantity"
+          ],
+          "cases": 3,
+          "percent_of_positive_cases": 0.10582010582010581
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Price",
+            "Change Quantity"
+          ],
+          "cases": 3,
+          "percent_of_positive_cases": 0.10582010582010581
+        }
+      ],
+      "earliest_timestamp_shared_by_multiple_distinct_types_cases": 19,
+      "earliest_timestamp_shared_by_multiple_events_cases": 30,
+      "recorded_vs_timestamp_first_event_disagreement_cases": 0,
+      "recorded_vs_timestamp_first_type_disagreement_cases": 0
+    },
+    "validation": {
+      "cases": 42532,
+      "frozen_positive_cases": 1786,
+      "first_attributed_cases": 1786,
+      "frozen_negative_cases_with_qualifying_targets": 0,
+      "positive_cases_without_qualifying_target": 0,
+      "by_target_type": {
+        "Change Price": {
+          "first_positive_cases": 413,
+          "first_percent_of_positive_cases": 23.124300111982084,
+          "any_occurrence_positive_cases": 440,
+          "qualifying_event_occurrences": 461,
+          "chronological_first_positive_cases": 413
+        },
+        "Change Quantity": {
+          "first_positive_cases": 875,
+          "first_percent_of_positive_cases": 48.99216125419933,
+          "any_occurrence_positive_cases": 915,
+          "qualifying_event_occurrences": 1037,
+          "chronological_first_positive_cases": 875
+        },
+        "Cancel Goods Receipt": {
+          "first_positive_cases": 175,
+          "first_percent_of_positive_cases": 9.798432250839866,
+          "any_occurrence_positive_cases": 196,
+          "qualifying_event_occurrences": 281,
+          "chronological_first_positive_cases": 175
+        },
+        "Cancel Invoice Receipt": {
+          "first_positive_cases": 323,
+          "first_percent_of_positive_cases": 18.085106382978722,
+          "any_occurrence_positive_cases": 349,
+          "qualifying_event_occurrences": 368,
+          "chronological_first_positive_cases": 323
+        }
+      },
+      "qualifying_event_occurrences": 2147,
+      "distinct_type_case_counts": {
+        "1": 1675,
+        "2": 108,
+        "3": 3,
+        "4": 0
+      },
+      "multiple_distinct_type_cases": 111,
+      "multiple_distinct_type_percent_of_positives": 6.215005599104143,
+      "multiple_qualifying_event_cases": 222,
+      "multiple_events_but_only_one_distinct_type_cases": 111,
+      "type_combinations": [
+        {
+          "types": [
+            "Change Quantity"
+          ],
+          "cases": 831,
+          "percent_of_positive_cases": 46.52855543113102
+        },
+        {
+          "types": [
+            "Change Price"
+          ],
+          "cases": 379,
+          "percent_of_positive_cases": 21.22060470324748
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt"
+          ],
+          "cases": 320,
+          "percent_of_positive_cases": 17.91713325867861
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt"
+          ],
+          "cases": 145,
+          "percent_of_positive_cases": 8.118701007838746
+        },
+        {
+          "types": [
+            "Change Price",
+            "Change Quantity"
+          ],
+          "cases": 40,
+          "percent_of_positive_cases": 2.2396416573348263
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Quantity"
+          ],
+          "cases": 24,
+          "percent_of_positive_cases": 1.343784994400896
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt",
+            "Change Quantity"
+          ],
+          "cases": 17,
+          "percent_of_positive_cases": 0.9518477043673013
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Price"
+          ],
+          "cases": 16,
+          "percent_of_positive_cases": 0.8958566629339306
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Cancel Invoice Receipt"
+          ],
+          "cases": 8,
+          "percent_of_positive_cases": 0.4479283314669653
+        },
+        {
+          "types": [
+            "Cancel Invoice Receipt",
+            "Change Price"
+          ],
+          "cases": 3,
+          "percent_of_positive_cases": 0.167973124300112
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Change Price",
+            "Change Quantity"
+          ],
+          "cases": 2,
+          "percent_of_positive_cases": 0.11198208286674133
+        },
+        {
+          "types": [
+            "Cancel Goods Receipt",
+            "Cancel Invoice Receipt",
+            "Change Quantity"
+          ],
+          "cases": 1,
+          "percent_of_positive_cases": 0.055991041433370664
+        }
+      ],
+      "earliest_timestamp_shared_by_multiple_distinct_types_cases": 16,
+      "earliest_timestamp_shared_by_multiple_events_cases": 24,
+      "recorded_vs_timestamp_first_event_disagreement_cases": 0,
+      "recorded_vs_timestamp_first_type_disagreement_cases": 0
+    }
+  },
+  "private_case_attribution": {
+    "path": "data/processed/target_event_composition_v2_audit/positive_case_attribution.csv",
+    "rows": 4621,
+    "sha256": "0547239f9b88efb65a4d91ba48cbcbe461f0746159375487e129016a8b6baa2a",
+    "note": "Contains future target outcomes; research audit only, never a dashboard feature source."
+  },
+  "audit_script_sha256": "3b029fa8f78dbefa823dd02f6adec6aeea344f931ad108d86f271f0140283f71"
+}

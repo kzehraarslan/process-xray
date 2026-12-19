@@ -1,0 +1,415 @@
+{
+  "source_provenance": "https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/",
+  "source_code": "src/data/prepare_events.py: read_xes distinguishes event records from trace attributes",
+  "case_counts": {
+    "train": 53408,
+    "validation": 42532
+  },
+  "candidates": [
+    {
+      "source_column": "vendor",
+      "original_xes_key": "Vendor",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 1297,
+      "cardinality_validation": 1123,
+      "raw_cardinality_train": 1297,
+      "raw_cardinality_validation": 1123,
+      "distribution_shift": {
+        "total_variation": 0.15384698784158682,
+        "unseen_validation_rate": 0.012555252515752844
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "company",
+      "original_xes_key": "Company",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 2,
+      "cardinality_validation": 3,
+      "raw_cardinality_train": 2,
+      "raw_cardinality_validation": 3,
+      "distribution_shift": {
+        "total_variation": 0.000284950922935279,
+        "unseen_validation_rate": 2.3511708830997837e-05
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "document_type",
+      "original_xes_key": "Document Type",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 3,
+      "cardinality_validation": 3,
+      "raw_cardinality_train": 3,
+      "raw_cardinality_validation": 3,
+      "distribution_shift": {
+        "total_variation": 0.007699200663883866,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "item_type",
+      "original_xes_key": "Item Type",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 6,
+      "cardinality_validation": 6,
+      "raw_cardinality_train": 6,
+      "raw_cardinality_validation": 6,
+      "distribution_shift": {
+        "total_variation": 0.025817386529732044,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "sub_spend_area",
+      "original_xes_key": "Sub spend area text",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.006684391851408029,
+      "missing_validation": 0.007993981002539265,
+      "cardinality_train": 127,
+      "cardinality_validation": 123,
+      "raw_cardinality_train": 128,
+      "raw_cardinality_validation": 124,
+      "distribution_shift": {
+        "total_variation": 0.05733553130009971,
+        "unseen_validation_rate": 0.00014107025298598703
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "spend_classification",
+      "original_xes_key": "Spend classification text",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.006684391851408029,
+      "missing_validation": 0.007993981002539265,
+      "cardinality_train": 3,
+      "cardinality_validation": 3,
+      "raw_cardinality_train": 4,
+      "raw_cardinality_validation": 4,
+      "distribution_shift": {
+        "total_variation": 0.01780918087291354,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "source_system",
+      "original_xes_key": "Source",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 1,
+      "cardinality_validation": 1,
+      "raw_cardinality_train": 1,
+      "raw_cardinality_validation": 1,
+      "distribution_shift": {
+        "total_variation": 0.0,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions. Constant source adds no signal."
+    },
+    {
+      "source_column": "gr_based_inv_verif",
+      "original_xes_key": "GR-Based Inv. Verif.",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 2,
+      "cardinality_validation": 2,
+      "raw_cardinality_train": 2,
+      "raw_cardinality_validation": 2,
+      "distribution_shift": {
+        "total_variation": 0.0034160935153495497,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions."
+    },
+    {
+      "source_column": "goods_receipt_flag",
+      "original_xes_key": "Goods Receipt",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 2,
+      "cardinality_validation": 2,
+      "raw_cardinality_train": 2,
+      "raw_cardinality_validation": 2,
+      "distribution_shift": {
+        "total_variation": 0.0002849509229353206,
+        "unseen_validation_rate": 0.0
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions. Schema explicitly marks this field as a leakage concern; do not confuse matching requirement with observed receipt outcome."
+    },
+    {
+      "source_column": "purchase_document_id",
+      "original_xes_key": "Purchasing Document",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 16405,
+      "cardinality_validation": 13500,
+      "raw_cardinality_train": 16405,
+      "raw_cardinality_validation": 13500,
+      "distribution_shift": {
+        "total_variation": 0.9986667600279198,
+        "unseen_validation_rate": 0.9976253174080693
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions. Identifier may memorize purchasing-document/item patterns across cases."
+    },
+    {
+      "source_column": "item",
+      "original_xes_key": "Item",
+      "event_order": 1,
+      "source_scope": "trace",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 162,
+      "cardinality_validation": 198,
+      "raw_cardinality_train": 162,
+      "raw_cardinality_validation": 198,
+      "distribution_shift": {
+        "total_variation": 0.029685911392441453,
+        "unseen_validation_rate": 0.0009639800620709113
+      },
+      "known_by_event_two": "not verified: retrospective trace snapshot has no effective timestamp",
+      "selected": false,
+      "leakage_risk": "Trace values were copied onto every event at extraction. Prefix constancy cannot prove availability or rule out later revisions. Identifier may memorize purchasing-document/item patterns across cases."
+    },
+    {
+      "source_column": "user",
+      "original_xes_key": "User",
+      "event_order": 1,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0184429298981426,
+      "missing_validation": 0.014530236057556663,
+      "cardinality_train": 147,
+      "cardinality_validation": 142,
+      "raw_cardinality_train": 148,
+      "raw_cardinality_validation": 143,
+      "distribution_shift": {
+        "total_variation": 0.2151055882809867,
+        "unseen_validation_rate": 0.08840402520455187
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": false,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate. Excluded as duplicate of resource, verified within prefixes."
+    },
+    {
+      "source_column": "user",
+      "original_xes_key": "User",
+      "event_order": 2,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.4686751048532055,
+      "missing_validation": 0.4665898617511521,
+      "cardinality_train": 241,
+      "cardinality_validation": 203,
+      "raw_cardinality_train": 242,
+      "raw_cardinality_validation": 204,
+      "distribution_shift": {
+        "total_variation": 0.10617435857832515,
+        "unseen_validation_rate": 0.007688328787736292
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": false,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate. Excluded as duplicate of resource, verified within prefixes."
+    },
+    {
+      "source_column": "resource",
+      "original_xes_key": "org:resource",
+      "event_order": 1,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0184429298981426,
+      "missing_validation": 0.014530236057556663,
+      "cardinality_train": 147,
+      "cardinality_validation": 142,
+      "raw_cardinality_train": 148,
+      "raw_cardinality_validation": 143,
+      "distribution_shift": {
+        "total_variation": 0.2151055882809867,
+        "unseen_validation_rate": 0.08840402520455187
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": true,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate."
+    },
+    {
+      "source_column": "resource",
+      "original_xes_key": "org:resource",
+      "event_order": 2,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.4686751048532055,
+      "missing_validation": 0.4665898617511521,
+      "cardinality_train": 241,
+      "cardinality_validation": 203,
+      "raw_cardinality_train": 242,
+      "raw_cardinality_validation": 204,
+      "distribution_shift": {
+        "total_variation": 0.10617435857832515,
+        "unseen_validation_rate": 0.007688328787736292
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": true,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate."
+    },
+    {
+      "source_column": "cum_net_worth_eur",
+      "original_xes_key": "Cumulative net worth (EUR)",
+      "event_order": 1,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 7851,
+      "cardinality_validation": 6965,
+      "raw_cardinality_train": 7851,
+      "raw_cardinality_validation": 6965,
+      "distribution_shift": {
+        "psi": 0.0022807476778906426,
+        "training_bin_edges": [
+          "-inf",
+          "33.0",
+          "97.0",
+          "174.0",
+          "277.0",
+          "445.0",
+          "733.0",
+          "1346.9000000000015",
+          "2771.0",
+          "6651.600000000006",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          134.0,
+          445.0,
+          1880.0,
+          8833459.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          141.0,
+          454.0,
+          1855.0,
+          1161943.0
+        ]
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": true,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate."
+    },
+    {
+      "source_column": "cum_net_worth_eur",
+      "original_xes_key": "Cumulative net worth (EUR)",
+      "event_order": 2,
+      "source_scope": "event",
+      "missing_definition": "null, blank or literal NONE; no replacement performed",
+      "missing_train": 0.0,
+      "missing_validation": 0.0,
+      "cardinality_train": 7922,
+      "cardinality_validation": 7027,
+      "raw_cardinality_train": 7922,
+      "raw_cardinality_validation": 7027,
+      "distribution_shift": {
+        "psi": 0.0018376270526579213,
+        "training_bin_edges": [
+          "-inf",
+          "34.0",
+          "100.0",
+          "177.0",
+          "282.0",
+          "450.0",
+          "744.0",
+          "1363.9000000000015",
+          "2810.0",
+          "6717.8000000000175",
+          "inf"
+        ],
+        "train_quantiles": [
+          0.0,
+          136.0,
+          450.0,
+          1903.0,
+          8833459.0
+        ],
+        "validation_quantiles": [
+          0.0,
+          143.0,
+          460.0,
+          1881.0,
+          1161943.0
+        ]
+      },
+      "known_by_event_two": "yes: raw attribute of the observed first/second event",
+      "selected": true,
+      "leakage_risk": "No future aggregation; event timestamp must not exceed prediction time. Actor identity may encode workflow/scheduling shortcuts; anonymized amount is not a real monetary exposure estimate."
+    }
+  ],
+  "unavailable_candidates": [
+    "material identifier/category beyond item_type",
+    "organizational unit beyond company",
+    "vendor Name and Doc. Category name are not in the cleaned-event schema"
+  ],
+  "accepted_features": [
+    "ctxV3_resource_1",
+    "ctxV3_amount_1",
+    "ctxV3_resource_2",
+    "ctxV3_amount_2"
+  ],
+  "decision": "Use only two raw event amounts and two event actors; no retrospective trace business attributes admitted. No values invented or backfilled.",
+  "availability_limit": "Event log supports recorded event-time attributes, not independent confirmation of source-system ingestion latency or immutable historical trace snapshots."
+}

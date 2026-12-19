@@ -1,0 +1,19 @@
+{
+  "complete_pytest_suite": {
+    "passed": 188,
+    "warnings": 4,
+    "note": "Existing sklearn small-fixture MLP and legacy V1 pandas warnings."
+  },
+  "new_inner_specialist_fits": 5,
+  "new_full_specialist_fits": 2,
+  "new_global_fits": 0,
+  "selected_strategy": "75% frozen global + 25% training-weight-normalized specialist",
+  "selected_overall_main_validation_evaluations": 1,
+  "alternative_overall_main_validation_strategies_evaluated": 0,
+  "independent_model_score_and_partition_checks": "Completed before creation of v3_process_specialists_transition_metrics.json.",
+  "global_fallback_rows": "Verified exactly unchanged outside the two specialist cohorts.",
+  "held_out_test_labels_accessed": false,
+  "git_mutations_performed": false,
+  "final_git_status_check": "Not completed; read-only status inspection stalled. No staging, commit or push commands were executed.",
+  "conclusion": "No meaningful global improvement; retain V3 and stop this specialist experiment."
+}

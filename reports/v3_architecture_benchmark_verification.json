@@ -1,0 +1,25 @@
+{
+  "tests": {
+    "passed": 172,
+    "warnings": 4,
+    "note": "Existing small-test MLP batch-size and V1 pandas deprecation warnings."
+  },
+  "settings": 6,
+  "inner_fits": 18,
+  "full_training_refits": 3,
+  "outer_model_evaluations": 3,
+  "all_inner_ap_reproduced_from_saved_scores": true,
+  "outer_ap_roc_f1_topk_reproduced": true,
+  "all_frozen_case_ids_labels_order_and_timestamps_match": true,
+  "all_27_original_v3_feature_names_preserved": true,
+  "neural_early_stopping_uses_inner_evaluations_only": true,
+  "all_final_refits_completed_before_outer_predictions": true,
+  "frozen_selection_precedes_all_final_refits": true,
+  "no_held_out_test_rows_in_saved_scores": true,
+  "42_freeze_protected_files_unchanged": true,
+  "asli_handoff_checksums_unchanged": true,
+  "no_existing_tracked_or_staged_diff": true,
+  "runtime_freeze_sha256": "a3876b58b9839ca635c3312739e25846fd4c99a3b641c3bb7b685463a01944e4",
+  "results_sha256": "7d7f737e8438035c6c659caf364f43925193e47d2e2cdc8377e29a6559d4754a",
+  "metrics_note": "Historically reused main validation; not independent confirmation. No post-outer retuning."
+}

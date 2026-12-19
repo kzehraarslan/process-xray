@@ -1,0 +1,30 @@
+{
+  "tests": {
+    "passed": 194,
+    "warnings": 4,
+    "note": "Existing sklearn small-fixture MLP and legacy V1 pandas warnings."
+  },
+  "frozen_cases": {
+    "train": 53408,
+    "validation": 42532
+  },
+  "combined_positives": {
+    "train": 2835,
+    "validation": 1786
+  },
+  "or_mismatches": 0,
+  "four_labels_independently_reproduced_from_event_records": true,
+  "original_60_day_maturity_and_cutoff_preserved": true,
+  "original_case_ids_order_and_combined_labels_match": true,
+  "new_inner_fits": 12,
+  "new_full_fits": 4,
+  "fixed_catboost_config_and_original_27_feature_schema_verified": true,
+  "all_supported_models_fit_before_any_main_validation_scoring": true,
+  "same_target_global_ap_and_all_specific_ranking_metrics_reproduced": true,
+  "validation_target_audit_was_descriptive_not_tuning": true,
+  "held_out_test_labels_accessed": false,
+  "existing_inputs_checked_before_and_after_by_training_pipeline": true,
+  "git_status": "Read-only Git check timed out; no Git mutation commands were executed",
+  "results_sha256": "7269e2ec8e2f9acd0c34bc1cf44f138cd9cfa6fa3707f477513a59bd428cd95d",
+  "labels_sha256": "386ddb6ed8f004c229747379603a2d862ebaa477da7cf547352d6a36b71151d7"
+}

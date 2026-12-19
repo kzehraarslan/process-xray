@@ -1,0 +1,191 @@
+{
+  "counts": {
+    "2": {
+      "train": {
+        "original_research_cases": 53408,
+        "eligible_cases": 53408,
+        "positive_cases": 2835,
+        "positive_prevalence": 0.05308193529059317,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 0,
+          "target_already_observed": 0,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 0,
+          "original_partition_maturity_or_calendar_failed": 0,
+          "future_target_timestamp_ambiguous": 0
+        }
+      },
+      "validation": {
+        "original_research_cases": 42532,
+        "eligible_cases": 42532,
+        "positive_cases": 1786,
+        "positive_prevalence": 0.041991911972162135,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 0,
+          "target_already_observed": 0,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 0,
+          "original_partition_maturity_or_calendar_failed": 0,
+          "future_target_timestamp_ambiguous": 0
+        }
+      }
+    },
+    "3": {
+      "train": {
+        "original_research_cases": 53408,
+        "eligible_cases": 45312,
+        "positive_cases": 1726,
+        "positive_prevalence": 0.03809145480225989,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 4411,
+          "target_already_observed": 1144,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 42,
+          "original_partition_maturity_or_calendar_failed": 2486,
+          "future_target_timestamp_ambiguous": 13
+        }
+      },
+      "validation": {
+        "original_research_cases": 42532,
+        "eligible_cases": 36044,
+        "positive_cases": 1047,
+        "positive_prevalence": 0.029047830429475088,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 3724,
+          "target_already_observed": 727,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 243,
+          "original_partition_maturity_or_calendar_failed": 1779,
+          "future_target_timestamp_ambiguous": 15
+        }
+      }
+    },
+    "5": {
+      "train": {
+        "original_research_cases": 53408,
+        "eligible_cases": 23162,
+        "positive_cases": 743,
+        "positive_prevalence": 0.03207840428287713,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 6065,
+          "target_already_observed": 2105,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 43,
+          "original_partition_maturity_or_calendar_failed": 22030,
+          "future_target_timestamp_ambiguous": 3
+        }
+      },
+      "validation": {
+        "original_research_cases": 42532,
+        "eligible_cases": 12537,
+        "positive_cases": 364,
+        "positive_prevalence": 0.029034059184812954,
+        "exclusions_sequential_nonoverlapping": {
+          "prefix_not_reached": 4745,
+          "target_already_observed": 1438,
+          "prefix_timestamp_after_prediction": 0,
+          "window_censored_at_observation_cutoff": 416,
+          "original_partition_maturity_or_calendar_failed": 23394,
+          "future_target_timestamp_ambiguous": 2
+        }
+      }
+    }
+  },
+  "common_counts": {
+    "train": 23162,
+    "validation": 12537
+  },
+  "K2_parity_features_labels_ids": true,
+  "delays_validation_native": {
+    "2": {
+      "cases": 42532,
+      "median_additional_days": 0.0,
+      "median_additional_hours": 0.0,
+      "q25_q75_additional_days": [
+        0.0,
+        0.0
+      ],
+      "zero_additional_clock_delay_fraction": 1.0
+    },
+    "3": {
+      "cases": 36044,
+      "median_additional_days": 1.4097222222222223,
+      "median_additional_hours": 33.833333333333336,
+      "q25_q75_additional_days": [
+        0.4907986111111111,
+        3.5381944444444446
+      ],
+      "zero_additional_clock_delay_fraction": 0.04422372655643103
+    },
+    "5": {
+      "cases": 12537,
+      "median_additional_days": 13.060416666666667,
+      "median_additional_hours": 313.45,
+      "q25_q75_additional_days": [
+        5.1305555555555555,
+        26.75486111111111
+      ],
+      "zero_additional_clock_delay_fraction": 0.06046103533540719
+    }
+  },
+  "delays_validation_common": {
+    "2": {
+      "cases": 12537,
+      "median_additional_days": 0.0,
+      "median_additional_hours": 0.0,
+      "q25_q75_additional_days": [
+        0.0,
+        0.0
+      ],
+      "zero_additional_clock_delay_fraction": 1.0
+    },
+    "3": {
+      "cases": 12537,
+      "median_additional_days": 1.4465277777777779,
+      "median_additional_hours": 34.71666666666667,
+      "q25_q75_additional_days": [
+        0.45416666666666666,
+        4.11875
+      ],
+      "zero_additional_clock_delay_fraction": 0.0973917205072984
+    },
+    "5": {
+      "cases": 12537,
+      "median_additional_days": 13.060416666666667,
+      "median_additional_hours": 313.45,
+      "q25_q75_additional_days": [
+        5.1305555555555555,
+        26.75486111111111
+      ],
+      "zero_additional_clock_delay_fraction": 0.06046103533540719
+    }
+  },
+  "matched_label_comparison": {
+    "2": {
+      "positive_cases": 279,
+      "prevalence": 0.022254127781765973,
+      "label_agreement_with_k2": 1.0,
+      "different_labels_vs_k2": 0
+    },
+    "3": {
+      "positive_cases": 293,
+      "prevalence": 0.02337082236579724,
+      "label_agreement_with_k2": 0.9988833054159687,
+      "different_labels_vs_k2": 14
+    },
+    "5": {
+      "positive_cases": 364,
+      "prevalence": 0.029034059184812954,
+      "label_agreement_with_k2": 0.993220068596953,
+      "different_labels_vs_k2": 85
+    }
+  },
+  "feature_table_hashes": {
+    "K2_train.parquet": "ca1d5e60021a1272f27726bf648e47870887a88592df2a3c4a3da14b8c6ae8bf",
+    "K2_validation.parquet": "fb7e867ff5f19a23ecf04e54eb3f4c9bbbbc2c7b4900fd1449b385453dd9f8e6",
+    "K3_train.parquet": "83eddbf5ade417464435caa1c35cb59b7cf2fe056cc313f8062133039eb3221c",
+    "K3_validation.parquet": "84c0203acee1110d26eed21ac1e65d10dd7b17683c143f2852333038271b7ecc",
+    "K5_train.parquet": "ba88f5d97ea7150ff493e5eb2cc979cfebc9091c5357819694678c7be9dca7f2",
+    "K5_validation.parquet": "2c1e2a4d03cbed119bf5f7d0ac056ef8ff1b409460556c281fb4b5a6c673e646"
+  }
+}

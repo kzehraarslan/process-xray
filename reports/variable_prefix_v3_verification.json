@@ -1,0 +1,15 @@
+{
+  "recommendation": "retain K=2",
+  "metrics_reproduced_from_saved_predictions": true,
+  "unique_disjoint_case_and_group_ids": true,
+  "60_day_maturity_calendar_and_nonnegative_delay_verified": true,
+  "original_K2_features_labels_case_ids_exact_parity": true,
+  "code_matches_prespecified_plan": true,
+  "temporally_supported_evaluation_folds": 1,
+  "total_inner_folds": 3,
+  "K5_retained_validation_fraction_vs_K2": 0.29476629361421985,
+  "reason": "Later predictions improve matched-case ranking, but robust timing benefit remains inconclusive: only one adequately supported temporal evaluation fold; K5 performance varies materially across folds, median delay exceeds 13 days, and only 29.48% of original validation cases remain eligible. Common-case labels and survivor population change. K3 native AP/P10 are below original K2. Retain existing V3 event-2 research baseline and stop; no additional models or tuning.",
+  "validation_is_historically_reused_not_independent_confirmation": true,
+  "held_out_test_labels_accessed": false,
+  "results_sha256": "d4c3dc0319c66093c9d9c4fd5b376529342e20e3555d39220bb21eb2afdc5967"
+}

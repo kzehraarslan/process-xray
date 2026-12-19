@@ -1,0 +1,1900 @@
+{
+  "plan_sha256": "988db20efe7a7bcc279eb291a60416df29999313cb6241fc4839b22afdd76504",
+  "selected": {
+    "method": "raw",
+    "cat_weight": 1.0,
+    "xgb_weight": 0.0,
+    "mean_ap": 0.14364382834513997,
+    "mean_p10": 0.1326762971477636,
+    "supported_unseen_mean_ap": 0.09014404766297131
+  },
+  "candidates": [
+    {
+      "method": "raw",
+      "cat_weight": 1.0,
+      "xgb_weight": 0.0,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.08930372439003567,
+            "roc_auc": 0.6215821264654824,
+            "precision_top5": 0.09615384615384616,
+            "precision_top10": 0.12289156626506025,
+            "recall_top10": 0.2383177570093458,
+            "precision_top10_lift": 2.3797320121607926
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.09489016323712213,
+              "roc_auc": 0.6623651286955137,
+              "precision_top5": 0.0967741935483871,
+              "precision_top10": 0.1320754716981132,
+              "recall_top10": 0.2752808988764045,
+              "precision_top10_lift": 2.747615009539962
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.09014404766297131,
+              "roc_auc": 0.5495842781557068,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.8518518518518519,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.08681052252390144,
+            "roc_auc": 0.6907524310537223,
+            "precision_top5": 0.10880829015544041,
+            "precision_top10": 0.09844559585492228,
+            "recall_top10": 0.2235294117647059,
+            "precision_top10_lift": 2.235294117647059
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.08634179535671441,
+              "roc_auc": 0.6666096987823115,
+              "precision_top5": 0.10778443113772455,
+              "precision_top10": 0.0960960960960961,
+              "recall_top10": 0.2064516129032258,
+              "precision_top10_lift": 2.0620362297781654
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.20145835661935402,
+              "roc_auc": 0.8507589971004605,
+              "precision_top5": 0.125,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.13942307692307693,
+              "roc_auc": 0.8676470588235293,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.2548172381214828,
+            "roc_auc": 0.6774364654446835,
+            "precision_top5": 0.2631578947368421,
+            "precision_top10": 0.17669172932330826,
+            "recall_top10": 0.34558823529411764,
+            "precision_top10_lift": 3.4454887218045114
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.2645088506429551,
+              "roc_auc": 0.6811065827088001,
+              "precision_top5": 0.2677165354330709,
+              "precision_top10": 0.1732283464566929,
+              "recall_top10": 0.34108527131782945,
+              "precision_top10_lift": 3.406824146981627
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.01818181818181818,
+              "roc_auc": 0.4193548387096774,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.218958879098198,
+              "roc_auc": 0.23333333333333334,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.14364382834513997,
+      "sd_ap": 0.07861806109226348,
+      "minimum_fold_ap": 0.08681052252390144,
+      "mean_p10": 0.1326762971477636,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.09014404766297131,
+      "fold_ap_wins_vs_cat": 0,
+      "eligible": true
+    },
+    {
+      "method": "raw",
+      "cat_weight": 0.75,
+      "xgb_weight": 0.25,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.10043016432625378,
+            "roc_auc": 0.6688515136382013,
+            "precision_top5": 0.09134615384615384,
+            "precision_top10": 0.10120481927710843,
+            "recall_top10": 0.19626168224299065,
+            "precision_top10_lift": 1.9597793041324174
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.10274681526551196,
+              "roc_auc": 0.6716272212925333,
+              "precision_top5": 0.0967741935483871,
+              "precision_top10": 0.1078167115902965,
+              "recall_top10": 0.2247191011235955,
+              "precision_top10_lift": 2.2429510281958875
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.07861588291396138,
+              "roc_auc": 0.482312925170068,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.8518518518518519,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.10209913468136,
+            "roc_auc": 0.699588713534194,
+            "precision_top5": 0.12435233160621761,
+            "precision_top10": 0.10621761658031088,
+            "recall_top10": 0.2411764705882353,
+            "precision_top10_lift": 2.4117647058823533
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.10318156891729778,
+              "roc_auc": 0.676418347727897,
+              "precision_top5": 0.12574850299401197,
+              "precision_top10": 0.0960960960960961,
+              "recall_top10": 0.2064516129032258,
+              "precision_top10_lift": 2.0620362297781654
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.20833523335277473,
+              "roc_auc": 0.8529762920006823,
+              "precision_top5": 0.125,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.19444444444444442,
+              "roc_auc": 0.9117647058823529,
+              "precision_top5": 0.0,
+              "precision_top10": 0.14285714285714285,
+              "recall_top10": 0.5,
+              "precision_top10_lift": 5.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.24549538328052053,
+            "roc_auc": 0.6843583419059198,
+            "precision_top5": 0.2706766917293233,
+            "precision_top10": 0.18421052631578946,
+            "recall_top10": 0.3602941176470588,
+            "precision_top10_lift": 3.5921052631578947
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.2531017794673664,
+              "roc_auc": 0.685676298642767,
+              "precision_top5": 0.2755905511811024,
+              "precision_top10": 0.1889763779527559,
+              "recall_top10": 0.37209302325581395,
+              "precision_top10_lift": 3.7165354330708658
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.02,
+              "roc_auc": 0.4731182795698925,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.24067071272953625,
+              "roc_auc": 0.28888888888888886,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.14934156076271143,
+      "sd_ap": 0.06799443386092377,
+      "minimum_fold_ap": 0.10043016432625378,
+      "mean_p10": 0.13054432072440292,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.07861588291396138,
+      "fold_ap_wins_vs_cat": 2,
+      "eligible": false
+    },
+    {
+      "method": "raw",
+      "cat_weight": 0.5,
+      "xgb_weight": 0.5,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.10019715762947724,
+            "roc_auc": 0.6742663670305105,
+            "precision_top5": 0.10096153846153846,
+            "precision_top10": 0.0819277108433735,
+            "recall_top10": 0.1588785046728972,
+            "precision_top10_lift": 1.5864880081071953
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.10496358145728134,
+              "roc_auc": 0.6739540999282811,
+              "precision_top5": 0.10215053763440861,
+              "precision_top10": 0.0889487870619946,
+              "recall_top10": 0.1853932584269663,
+              "precision_top10_lift": 1.8504345982616068
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.0759571398673598,
+              "roc_auc": 0.4744520030234316,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.3333333333333333,
+              "roc_auc": 0.9259259259259259,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.11206073857045325,
+            "roc_auc": 0.707661406025825,
+            "precision_top5": 0.12953367875647667,
+            "precision_top10": 0.12176165803108809,
+            "recall_top10": 0.27647058823529413,
+            "precision_top10_lift": 2.7647058823529416
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.11407428140716111,
+              "roc_auc": 0.6860764386934008,
+              "precision_top5": 0.1317365269461078,
+              "precision_top10": 0.1111111111111111,
+              "recall_top10": 0.23870967741935484,
+              "precision_top10_lift": 2.3842293906810035
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.2741493382475827,
+              "roc_auc": 0.8545113423162204,
+              "precision_top5": 0.16666666666666666,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.22619047619047616,
+              "roc_auc": 0.9264705882352942,
+              "precision_top5": 0.0,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.24983159534754784,
+            "roc_auc": 0.6894171420555504,
+            "precision_top5": 0.2781954887218045,
+            "precision_top10": 0.18796992481203006,
+            "recall_top10": 0.36764705882352944,
+            "precision_top10_lift": 3.6654135338345863
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.2553144920896159,
+              "roc_auc": 0.6891369852429885,
+              "precision_top5": 0.28346456692913385,
+              "precision_top10": 0.1889763779527559,
+              "recall_top10": 0.37209302325581395,
+              "precision_top10_lift": 3.7165354330708658
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.024390243902439025,
+              "roc_auc": 0.5698924731182796,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.25968456494772285,
+              "roc_auc": 0.34444444444444444,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.1540298305158261,
+      "sd_ap": 0.06791499464693668,
+      "minimum_fold_ap": 0.10019715762947724,
+      "mean_p10": 0.1305530978954972,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.0759571398673598,
+      "fold_ap_wins_vs_cat": 2,
+      "eligible": false
+    },
+    {
+      "method": "raw",
+      "cat_weight": 0.25,
+      "xgb_weight": 0.75,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.09671904117898038,
+            "roc_auc": 0.6725077881619939,
+            "precision_top5": 0.10576923076923077,
+            "precision_top10": 0.10361445783132531,
+            "recall_top10": 0.20093457943925233,
+            "precision_top10_lift": 2.0064407161355704
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.10558595862833861,
+              "roc_auc": 0.671257470714798,
+              "precision_top5": 0.11827956989247312,
+              "precision_top10": 0.0862533692722372,
+              "recall_top10": 0.1797752808988764,
+              "precision_top10_lift": 1.7943608225567098
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.07537300746375973,
+              "roc_auc": 0.4738473167044595,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.3333333333333333,
+              "roc_auc": 0.9259259259259259,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.1186110229178615,
+            "roc_auc": 0.7134975290929381,
+            "precision_top5": 0.15025906735751296,
+            "precision_top10": 0.11398963730569948,
+            "recall_top10": 0.25882352941176473,
+            "precision_top10_lift": 2.588235294117647
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.12178685864142724,
+              "roc_auc": 0.6973743909014151,
+              "precision_top5": 0.1377245508982036,
+              "precision_top10": 0.10810810810810811,
+              "recall_top10": 0.23225806451612904,
+              "precision_top10_lift": 2.319790758500436
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.2675253542212606,
+              "roc_auc": 0.8422309397919154,
+              "precision_top5": 0.16666666666666666,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.24285714285714285,
+              "roc_auc": 0.9338235294117647,
+              "precision_top5": 0.0,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.24174748307045152,
+            "roc_auc": 0.6931228373702423,
+            "precision_top5": 0.2781954887218045,
+            "precision_top10": 0.19172932330827067,
+            "recall_top10": 0.375,
+            "precision_top10_lift": 3.738721804511278
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.24472642793272364,
+              "roc_auc": 0.6925332869762291,
+              "precision_top5": 0.29133858267716534,
+              "precision_top10": 0.1889763779527559,
+              "recall_top10": 0.37209302325581395,
+              "precision_top10_lift": 3.7165354330708658
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.956989247311828,
+              "precision_top5": 0.2,
+              "precision_top10": 0.1,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.4
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.27018240044555836,
+              "roc_auc": 0.36666666666666664,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.15235918238909782,
+      "sd_ap": 0.06383580990916699,
+      "minimum_fold_ap": 0.09671904117898038,
+      "mean_p10": 0.1364444728150985,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.07537300746375973,
+      "fold_ap_wins_vs_cat": 2,
+      "eligible": false
+    },
+    {
+      "method": "raw",
+      "cat_weight": 0.0,
+      "xgb_weight": 1.0,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.08166165337477513,
+            "roc_auc": 0.6435435542555468,
+            "precision_top5": 0.09134615384615384,
+            "precision_top10": 0.10843373493975904,
+            "recall_top10": 0.2102803738317757,
+            "precision_top10_lift": 2.099763540141876
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.09756999524100275,
+              "roc_auc": 0.6378356841182564,
+              "precision_top5": 0.12365591397849462,
+              "precision_top10": 0.0862533692722372,
+              "recall_top10": 0.1797752808988764,
+              "precision_top10_lift": 1.7943608225567098
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.07535444567896032,
+              "roc_auc": 0.4746031746031746,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.3333333333333333,
+              "roc_auc": 0.9259259259259259,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.12152130358143425,
+            "roc_auc": 0.6880168978160369,
+            "precision_top5": 0.13989637305699482,
+            "precision_top10": 0.11658031088082901,
+            "recall_top10": 0.2647058823529412,
+            "precision_top10_lift": 2.6470588235294117
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.12653328049460966,
+              "roc_auc": 0.6896064129561246,
+              "precision_top5": 0.1317365269461078,
+              "precision_top10": 0.1111111111111111,
+              "recall_top10": 0.23870967741935484,
+              "precision_top10_lift": 2.3842293906810035
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.17928088767371428,
+              "roc_auc": 0.5046904315196998,
+              "precision_top5": 0.125,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.26785714285714285,
+              "roc_auc": 0.9411764705882353,
+              "precision_top5": 0.25,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.22944682000811972,
+            "roc_auc": 0.7031147713457402,
+            "precision_top5": 0.2781954887218045,
+            "precision_top10": 0.18796992481203006,
+            "recall_top10": 0.36764705882352944,
+            "precision_top10_lift": 3.6654135338345863
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.23238116589546712,
+              "roc_auc": 0.7058995853614567,
+              "precision_top5": 0.2755905511811024,
+              "precision_top10": 0.18503937007874016,
+              "recall_top10": 0.3643410852713178,
+              "precision_top10_lift": 3.6391076115485563
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 1.0,
+              "roc_auc": 1.0,
+              "precision_top5": 0.2,
+              "precision_top10": 0.1,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.4
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.2795258347889927,
+              "roc_auc": 0.36666666666666664,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 0.16666666666666666,
+              "precision_top10_lift": 1.1666666666666667
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.14420992565477636,
+      "sd_ap": 0.062429662009344924,
+      "minimum_fold_ap": 0.08166165337477513,
+      "mean_p10": 0.13766132354420604,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.07535444567896032,
+      "fold_ap_wins_vs_cat": 1,
+      "eligible": false
+    },
+    {
+      "method": "rank",
+      "cat_weight": 1.0,
+      "xgb_weight": 0.0,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.08930372439003567,
+            "roc_auc": 0.6215821264654824,
+            "precision_top5": 0.09615384615384616,
+            "precision_top10": 0.12289156626506025,
+            "recall_top10": 0.2383177570093458,
+            "precision_top10_lift": 2.3797320121607926
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.09489016323712213,
+              "roc_auc": 0.6623651286955137,
+              "precision_top5": 0.0967741935483871,
+              "precision_top10": 0.1320754716981132,
+              "recall_top10": 0.2752808988764045,
+              "precision_top10_lift": 2.747615009539962
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.09014404766297131,
+              "roc_auc": 0.5495842781557068,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.8518518518518519,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.08681052252390144,
+            "roc_auc": 0.6907524310537223,
+            "precision_top5": 0.10880829015544041,
+            "precision_top10": 0.09844559585492228,
+            "recall_top10": 0.2235294117647059,
+            "precision_top10_lift": 2.235294117647059
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.08634179535671441,
+              "roc_auc": 0.6666096987823115,
+              "precision_top5": 0.10778443113772455,
+              "precision_top10": 0.0960960960960961,
+              "recall_top10": 0.2064516129032258,
+              "precision_top10_lift": 2.0620362297781654
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.20145835661935402,
+              "roc_auc": 0.8507589971004605,
+              "precision_top5": 0.125,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.13942307692307693,
+              "roc_auc": 0.8676470588235293,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.2548172381214828,
+            "roc_auc": 0.6774364654446835,
+            "precision_top5": 0.2631578947368421,
+            "precision_top10": 0.17669172932330826,
+            "recall_top10": 0.34558823529411764,
+            "precision_top10_lift": 3.4454887218045114
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.2645088506429551,
+              "roc_auc": 0.6811065827088001,
+              "precision_top5": 0.2677165354330709,
+              "precision_top10": 0.1732283464566929,
+              "recall_top10": 0.34108527131782945,
+              "precision_top10_lift": 3.406824146981627
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.01818181818181818,
+              "roc_auc": 0.4193548387096774,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.218958879098198,
+              "roc_auc": 0.23333333333333334,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.14364382834513997,
+      "sd_ap": 0.07861806109226348,
+      "minimum_fold_ap": 0.08681052252390144,
+      "mean_p10": 0.1326762971477636,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.09014404766297131,
+      "fold_ap_wins_vs_cat": 0,
+      "eligible": true
+    },
+    {
+      "method": "rank",
+      "cat_weight": 0.75,
+      "xgb_weight": 0.25,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.09641323555845549,
+            "roc_auc": 0.6484994411547882,
+            "precision_top5": 0.09615384615384616,
+            "precision_top10": 0.08674698795180723,
+            "recall_top10": 0.16822429906542055,
+            "precision_top10_lift": 1.6798108321135006
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.1012946497838943,
+              "roc_auc": 0.6752960395250618,
+              "precision_top5": 0.0913978494623656,
+              "precision_top10": 0.0862533692722372,
+              "recall_top10": 0.1797752808988764,
+              "precision_top10_lift": 1.7943608225567098
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.0889861839638191,
+              "roc_auc": 0.5521164021164021,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.8518518518518519,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.10087922849940173,
+            "roc_auc": 0.7100310856049736,
+            "precision_top5": 0.12435233160621761,
+            "precision_top10": 0.10621761658031088,
+            "recall_top10": 0.2411764705882353,
+            "precision_top10_lift": 2.4117647058823533
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.1010893220701638,
+              "roc_auc": 0.6898566647338278,
+              "precision_top5": 0.1317365269461078,
+              "precision_top10": 0.1021021021021021,
+              "recall_top10": 0.21935483870967742,
+              "precision_top10_lift": 2.1909134941393007
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.2720404953602584,
+              "roc_auc": 0.8567286372164422,
+              "precision_top5": 0.16666666666666666,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.18333333333333335,
+              "roc_auc": 0.9044117647058824,
+              "precision_top5": 0.0,
+              "precision_top10": 0.14285714285714285,
+              "recall_top10": 0.5,
+              "precision_top10_lift": 5.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.25826152193646423,
+            "roc_auc": 0.6888136514542225,
+            "precision_top5": 0.2706766917293233,
+            "precision_top10": 0.19172932330827067,
+            "recall_top10": 0.375,
+            "precision_top10_lift": 3.738721804511278
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.2669240074951898,
+              "roc_auc": 0.6919506039300523,
+              "precision_top5": 0.28346456692913385,
+              "precision_top10": 0.20078740157480315,
+              "recall_top10": 0.3953488372093023,
+              "precision_top10_lift": 3.948818897637795
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.0196078431372549,
+              "roc_auc": 0.4623655913978495,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.2537878787878788,
+              "roc_auc": 0.3555555555555555,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.15185132866477383,
+      "sd_ap": 0.07526545554381074,
+      "minimum_fold_ap": 0.09641323555845549,
+      "mean_p10": 0.1282313092801296,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.0889861839638191,
+      "fold_ap_wins_vs_cat": 3,
+      "eligible": false
+    },
+    {
+      "method": "rank",
+      "cat_weight": 0.5,
+      "xgb_weight": 0.5,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.0966145710087009,
+            "roc_auc": 0.6729941023994673,
+            "precision_top5": 0.09134615384615384,
+            "precision_top10": 0.08674698795180723,
+            "recall_top10": 0.16822429906542055,
+            "precision_top10_lift": 1.6798108321135006
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.0981080464782503,
+              "roc_auc": 0.6811586580604032,
+              "precision_top5": 0.0913978494623656,
+              "precision_top10": 0.09433962264150944,
+              "recall_top10": 0.19662921348314608,
+              "precision_top10_lift": 1.9625821496714015
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.08673227074138237,
+              "roc_auc": 0.5382086167800453,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.5,
+              "roc_auc": 0.9629629629629629,
+              "precision_top5": 0.5,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.10765613643206386,
+            "roc_auc": 0.7169049896381318,
+            "precision_top5": 0.13471502590673576,
+            "precision_top10": 0.11398963730569948,
+            "recall_top10": 0.25882352941176473,
+            "precision_top10_lift": 2.588235294117647
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.10900294754958079,
+              "roc_auc": 0.7015106662190618,
+              "precision_top5": 0.1377245508982036,
+              "precision_top10": 0.1111111111111111,
+              "recall_top10": 0.23870967741935484,
+              "precision_top10_lift": 2.3842293906810035
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.2525612463808134,
+              "roc_auc": 0.8357496162374212,
+              "precision_top5": 0.16666666666666666,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.22619047619047616,
+              "roc_auc": 0.9264705882352942,
+              "precision_top5": 0.0,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.2507615595329899,
+            "roc_auc": 0.6971280861311138,
+            "precision_top5": 0.2631578947368421,
+            "precision_top10": 0.18796992481203006,
+            "recall_top10": 0.36764705882352944,
+            "precision_top10_lift": 3.6654135338345863
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.25826359093439444,
+              "roc_auc": 0.7007021169744263,
+              "precision_top5": 0.2755905511811024,
+              "precision_top10": 0.1889763779527559,
+              "recall_top10": 0.37209302325581395,
+              "precision_top10_lift": 3.7165354330708658
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.02631578947368421,
+              "roc_auc": 0.6021505376344086,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.2534457057676872,
+              "roc_auc": 0.34444444444444444,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.1516774223245849,
+      "sd_ap": 0.07020792323045467,
+      "minimum_fold_ap": 0.0966145710087009,
+      "mean_p10": 0.12956885002317894,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.08673227074138237,
+      "fold_ap_wins_vs_cat": 2,
+      "eligible": false
+    },
+    {
+      "method": "rank",
+      "cat_weight": 0.25,
+      "xgb_weight": 0.75,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.09063709728939927,
+            "roc_auc": 0.6648831181184751,
+            "precision_top5": 0.09134615384615384,
+            "precision_top10": 0.0891566265060241,
+            "recall_top10": 0.17289719626168223,
+            "precision_top10_lift": 1.7264722441166536
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.0903731716936538,
+              "roc_auc": 0.6680747469917923,
+              "precision_top5": 0.11827956989247312,
+              "precision_top10": 0.0889487870619946,
+              "recall_top10": 0.1853932584269663,
+              "precision_top10_lift": 1.8504345982616068
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.08500752368878303,
+              "roc_auc": 0.5224489795918368,
+              "precision_top5": 0.0,
+              "precision_top10": 0.023809523809523808,
+              "recall_top10": 0.02857142857142857,
+              "precision_top10_lift": 0.28095238095238095
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.3333333333333333,
+              "roc_auc": 0.9259259259259259,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.11289293837509227,
+            "roc_auc": 0.7053586800573888,
+            "precision_top5": 0.13989637305699482,
+            "precision_top10": 0.11658031088082901,
+            "recall_top10": 0.2647058823529412,
+            "precision_top10_lift": 2.6470588235294117
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.11709059680379398,
+              "roc_auc": 0.6983865881323689,
+              "precision_top5": 0.1377245508982036,
+              "precision_top10": 0.11711711711711711,
+              "recall_top10": 0.25161290322580643,
+              "precision_top10_lift": 2.513106655042139
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.208432946700531,
+              "roc_auc": 0.6938427426232304,
+              "precision_top5": 0.16666666666666666,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.22619047619047616,
+              "roc_auc": 0.9264705882352942,
+              "precision_top5": 0.0,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.24642299676439422,
+            "roc_auc": 0.7031922168708501,
+            "precision_top5": 0.2932330827067669,
+            "precision_top10": 0.18796992481203006,
+            "recall_top10": 0.36764705882352944,
+            "precision_top10_lift": 3.6654135338345863
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.25192628422499597,
+              "roc_auc": 0.7065031934894023,
+              "precision_top5": 0.2992125984251969,
+              "precision_top10": 0.18503937007874016,
+              "recall_top10": 0.3643410852713178,
+              "precision_top10_lift": 3.6391076115485563
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 0.2,
+              "roc_auc": 0.956989247311828,
+              "precision_top5": 0.2,
+              "precision_top10": 0.1,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.4
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.26958327190525333,
+              "roc_auc": 0.36666666666666664,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.1499843441429619,
+      "sd_ap": 0.06879506234794217,
+      "minimum_fold_ap": 0.09063709728939927,
+      "mean_p10": 0.13123562073296105,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.08500752368878303,
+      "fold_ap_wins_vs_cat": 2,
+      "eligible": false
+    },
+    {
+      "method": "rank",
+      "cat_weight": 0.0,
+      "xgb_weight": 1.0,
+      "folds": [
+        {
+          "fold": 1,
+          "overall": {
+            "cases": 4144,
+            "positives": 214,
+            "prevalence": 0.05164092664092664,
+            "unstable": false,
+            "average_precision": 0.08166165337477513,
+            "roc_auc": 0.6435435542555468,
+            "precision_top5": 0.09134615384615384,
+            "precision_top10": 0.10843373493975904,
+            "recall_top10": 0.2102803738317757,
+            "precision_top10_lift": 2.099763540141876
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3703,
+              "positives": 178,
+              "prevalence": 0.048069133135295705,
+              "unstable": false,
+              "average_precision": 0.09756999524100275,
+              "roc_auc": 0.6378356841182564,
+              "precision_top5": 0.12365591397849462,
+              "precision_top10": 0.0862533692722372,
+              "recall_top10": 0.1797752808988764,
+              "precision_top10_lift": 1.7943608225567098
+            },
+            "unseen": {
+              "cases": 413,
+              "positives": 35,
+              "prevalence": 0.0847457627118644,
+              "unstable": false,
+              "average_precision": 0.07535444567896032,
+              "roc_auc": 0.4746031746031746,
+              "precision_top5": 0.0,
+              "precision_top10": 0.0,
+              "recall_top10": 0.0,
+              "precision_top10_lift": 0.0
+            },
+            "missing": {
+              "cases": 28,
+              "positives": 1,
+              "prevalence": 0.03571428571428571,
+              "unstable": true,
+              "average_precision": 0.3333333333333333,
+              "roc_auc": 0.9259259259259259,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.333333333333334
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "overall": {
+            "cases": 3860,
+            "positives": 170,
+            "prevalence": 0.04404145077720207,
+            "unstable": false,
+            "average_precision": 0.12152130358143425,
+            "roc_auc": 0.6880168978160369,
+            "precision_top5": 0.13989637305699482,
+            "precision_top10": 0.11658031088082901,
+            "recall_top10": 0.2647058823529412,
+            "precision_top10_lift": 2.6470588235294117
+          },
+          "resource1": {
+            "seen": {
+              "cases": 3326,
+              "positives": 155,
+              "prevalence": 0.04660252555622369,
+              "unstable": false,
+              "average_precision": 0.12653328049460966,
+              "roc_auc": 0.6896064129561246,
+              "precision_top5": 0.1317365269461078,
+              "precision_top10": 0.1111111111111111,
+              "recall_top10": 0.23870967741935484,
+              "precision_top10_lift": 2.3842293906810035
+            },
+            "unseen": {
+              "cases": 464,
+              "positives": 13,
+              "prevalence": 0.028017241379310345,
+              "unstable": true,
+              "average_precision": 0.17928088767371428,
+              "roc_auc": 0.5046904315196998,
+              "precision_top5": 0.125,
+              "precision_top10": 0.0851063829787234,
+              "recall_top10": 0.3076923076923077,
+              "precision_top10_lift": 3.037643207855974
+            },
+            "missing": {
+              "cases": 70,
+              "positives": 2,
+              "prevalence": 0.02857142857142857,
+              "unstable": true,
+              "average_precision": 0.26785714285714285,
+              "roc_auc": 0.9411764705882353,
+              "precision_top5": 0.25,
+              "precision_top10": 0.2857142857142857,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 10.0
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "overall": {
+            "cases": 2652,
+            "positives": 136,
+            "prevalence": 0.05128205128205128,
+            "unstable": false,
+            "average_precision": 0.22944682000811972,
+            "roc_auc": 0.7031147713457402,
+            "precision_top5": 0.2781954887218045,
+            "precision_top10": 0.18796992481203006,
+            "recall_top10": 0.36764705882352944,
+            "precision_top10_lift": 3.6654135338345863
+          },
+          "resource1": {
+            "seen": {
+              "cases": 2537,
+              "positives": 129,
+              "prevalence": 0.05084745762711865,
+              "unstable": false,
+              "average_precision": 0.23238116589546712,
+              "roc_auc": 0.7058995853614567,
+              "precision_top5": 0.2755905511811024,
+              "precision_top10": 0.18503937007874016,
+              "recall_top10": 0.3643410852713178,
+              "precision_top10_lift": 3.6391076115485563
+            },
+            "unseen": {
+              "cases": 94,
+              "positives": 1,
+              "prevalence": 0.010638297872340425,
+              "unstable": true,
+              "average_precision": 1.0,
+              "roc_auc": 1.0,
+              "precision_top5": 0.2,
+              "precision_top10": 0.1,
+              "recall_top10": 1.0,
+              "precision_top10_lift": 9.4
+            },
+            "missing": {
+              "cases": 21,
+              "positives": 6,
+              "prevalence": 0.2857142857142857,
+              "unstable": true,
+              "average_precision": 0.2795258347889927,
+              "roc_auc": 0.36666666666666664,
+              "precision_top5": 0.0,
+              "precision_top10": 0.3333333333333333,
+              "recall_top10": 0.16666666666666666,
+              "precision_top10_lift": 1.1666666666666667
+            }
+          }
+        }
+      ],
+      "mean_ap": 0.14420992565477636,
+      "sd_ap": 0.062429662009344924,
+      "minimum_fold_ap": 0.08166165337477513,
+      "mean_p10": 0.13766132354420604,
+      "supported_unseen_folds": [
+        1
+      ],
+      "supported_unseen_mean_ap": 0.07535444567896032,
+      "fold_ap_wins_vs_cat": 1,
+      "eligible": false
+    }
+  ],
+  "inner_complementarity": [
+    {
+      "fold": 1,
+      "cases": 4144,
+      "positives": 214,
+      "top10_k_each_model": 415,
+      "pearson_score_correlation": 0.14293355035936006,
+      "spearman_rank_correlation": 0.23838598957310522,
+      "kendall_tau_b": 0.16166590081273657,
+      "top10_shared_cases": 68,
+      "top10_overlap_fraction": 0.163855421686747,
+      "top10_jaccard": 0.08923884514435695,
+      "cat_top10_positive_cases": 51,
+      "xgb_top10_positive_cases": 45,
+      "shared_top10_positive_cases": 9,
+      "cat_only_top10_positive_cases": 42,
+      "xgb_only_top10_positive_cases": 36,
+      "union_top10_positive_cases": 87,
+      "union_positive_recall": 0.40654205607476634,
+      "cat_score_distribution": {
+        "mean": 0.12299865324246569,
+        "sd": 0.1476122055496603,
+        "quantiles_0_25_50_75_100": [
+          0.0009498477525879701,
+          0.02375617635101638,
+          0.0663046449429974,
+          0.16968569870551298,
+          0.9787436169835478
+        ]
+      },
+      "xgb_score_distribution": {
+        "mean": 0.09991949796676636,
+        "sd": 0.20276834070682526,
+        "quantiles_0_25_50_75_100": [
+          7.818614540155977e-05,
+          0.0010682136053219438,
+          0.010704321786761284,
+          0.07506424747407436,
+          0.951298177242279
+        ]
+      }
+    },
+    {
+      "fold": 2,
+      "cases": 3860,
+      "positives": 170,
+      "top10_k_each_model": 386,
+      "pearson_score_correlation": 0.6350528784805868,
+      "spearman_rank_correlation": 0.47569209122924433,
+      "kendall_tau_b": 0.334245080925553,
+      "top10_shared_cases": 211,
+      "top10_overlap_fraction": 0.5466321243523317,
+      "top10_jaccard": 0.3761140819964349,
+      "cat_top10_positive_cases": 38,
+      "xgb_top10_positive_cases": 45,
+      "shared_top10_positive_cases": 26,
+      "cat_only_top10_positive_cases": 12,
+      "xgb_only_top10_positive_cases": 19,
+      "union_top10_positive_cases": 57,
+      "union_positive_recall": 0.3352941176470588,
+      "cat_score_distribution": {
+        "mean": 0.20051786440864033,
+        "sd": 0.19170443778056967,
+        "quantiles_0_25_50_75_100": [
+          0.0029122988748452503,
+          0.06234453002783419,
+          0.12615089125629608,
+          0.27925749629272406,
+          0.983295509058357
+        ]
+      },
+      "xgb_score_distribution": {
+        "mean": 0.06777191907167435,
+        "sd": 0.12883947789669037,
+        "quantiles_0_25_50_75_100": [
+          6.759875395800918e-05,
+          0.004250270314514637,
+          0.0197153864428401,
+          0.06622699089348316,
+          0.9361082315444946
+        ]
+      }
+    },
+    {
+      "fold": 3,
+      "cases": 2652,
+      "positives": 136,
+      "top10_k_each_model": 266,
+      "pearson_score_correlation": 0.6746438480357797,
+      "spearman_rank_correlation": 0.5372248279513925,
+      "kendall_tau_b": 0.3892385030170845,
+      "top10_shared_cases": 167,
+      "top10_overlap_fraction": 0.6278195488721805,
+      "top10_jaccard": 0.4575342465753425,
+      "cat_top10_positive_cases": 47,
+      "xgb_top10_positive_cases": 50,
+      "shared_top10_positive_cases": 39,
+      "cat_only_top10_positive_cases": 8,
+      "xgb_only_top10_positive_cases": 11,
+      "union_top10_positive_cases": 58,
+      "union_positive_recall": 0.4264705882352941,
+      "cat_score_distribution": {
+        "mean": 0.26899186675816916,
+        "sd": 0.20996770721753724,
+        "quantiles_0_25_50_75_100": [
+          0.0023707867408871938,
+          0.10634008829426742,
+          0.21355038216714284,
+          0.388046678601732,
+          0.9966246141649333
+        ]
+      },
+      "xgb_score_distribution": {
+        "mean": 0.09253812581300735,
+        "sd": 0.15602000057697296,
+        "quantiles_0_25_50_75_100": [
+          0.00013512295845430344,
+          0.007099153473973274,
+          0.03172535449266434,
+          0.09874925017356873,
+          0.9628626704216003
+        ]
+      }
+    }
+  ],
+  "training_only_selection": true,
+  "main_validation_scores_accessed": false
+}

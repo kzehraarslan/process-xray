@@ -1,0 +1,186 @@
+{
+  "phase1_settings": [
+    {
+      "name": "baseline",
+      "configuration": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "l2_leaf_reg": 3.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    },
+    {
+      "name": "shallow_regularized",
+      "configuration": {
+        "iterations": 500,
+        "depth": 4,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    },
+    {
+      "name": "medium_strong_l2",
+      "configuration": {
+        "iterations": 500,
+        "depth": 5,
+        "learning_rate": 0.03,
+        "l2_leaf_reg": 30.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    },
+    {
+      "name": "regularized_balanced",
+      "configuration": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "Balanced",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    },
+    {
+      "name": "regularized_sqrt_balanced",
+      "configuration": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "SqrtBalanced",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    },
+    {
+      "name": "regularized_unweighted",
+      "configuration": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.04,
+        "l2_leaf_reg": 10.0,
+        "loss_function": "Logloss",
+        "auto_class_weights": "None",
+        "random_seed": 42,
+        "task_type": "CPU",
+        "thread_count": 1,
+        "boosting_type": "Plain",
+        "has_time": true,
+        "use_best_model": false,
+        "allow_writing_files": false,
+        "verbose": false
+      }
+    }
+  ],
+  "phase2": "Two variants: 20% and 40% deterministic whole-identity masking on the mean-AP-winning phase1 configuration; train only, no inference transformation. Eight configurations total including baseline.",
+  "folds": [
+    {
+      "evaluation_start": "2018-03-16T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-22T00:00:00+00:00",
+      "fit_cases": 3162,
+      "fit_positives": 137,
+      "evaluation_cases": 4144,
+      "evaluation_positives": 214,
+      "fit_case_id_sha256": "4c72538d35ca93fbc07d2a66898b157223452d66e2258797e9f7c4e5551b616f",
+      "evaluation_case_id_sha256": "613c35fc237afc6028d22d95459d798110b1833846fc1f4e1bcc7da8684d6217",
+      "fit_last_prediction": "2018-01-13T01:09:00+00:00",
+      "fit_last_label_available": "2018-03-14T01:09:00+00:00",
+      "evaluation_last_label_available": "2018-05-20T22:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-22T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-28T00:00:00+00:00",
+      "fit_cases": 6403,
+      "fit_positives": 267,
+      "evaluation_cases": 3860,
+      "evaluation_positives": 170,
+      "fit_case_id_sha256": "376b0fcf179bb059de0d91b576b3db32c3f3c1b95ede56c2703ffdabd7bd7b2b",
+      "evaluation_case_id_sha256": "32598da1c95faf6e3200fbab10386e4666b560506c8f4b71e4aae2c4e94adcb4",
+      "fit_last_prediction": "2018-01-20T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-21T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-26T21:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-28T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-04-02T00:00:00+00:00",
+      "fit_cases": 10367,
+      "fit_positives": 467,
+      "evaluation_cases": 2652,
+      "evaluation_positives": 136,
+      "fit_case_id_sha256": "fb650b48e0152c346ee7d4d443bea63a02b7909365efe59f3470e10f90a14c42",
+      "evaluation_case_id_sha256": "d959e7ea3ee0720f93ea4319272ab05b7cdf9c58951122af5842e0354d92fdd6",
+      "fit_last_prediction": "2018-01-26T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-27T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-31T15:27:00+00:00"
+    }
+  ],
+  "selection_rule": "Require higher mean AP than baseline, AP wins in >=2/3 folds, >=2 stable unseen-resource1 folds and no drop in their mean AP. Eligible candidates ranked by mean AP, P@10, lower AP std, name. No eligible result => retain baseline, skip outer evaluation.",
+  "stable_unseen_rule": ">=200 cases, >=20 positives and >=20 negatives; natural raw unmasked training identities define groups for all configurations.",
+  "class_weights": "Balanced/SqrtBalanced derive only from each fit partition's label counts; None uses unit weights.",
+  "has_time": "True throughout; stable prediction_time/case_id order is preserved by fit selection and masking. Native category statistics and numeric borders fitted on fit rows only; no eval_set or preprocessing fit on evaluation data.",
+  "has_time_limit": "Row ordering is not an online 60-day delayed-label encoder. All fit labels mature before each evaluation start; inner training CTR steps can use earlier rows whose labels were not yet mature at that row's historical prediction time. This offline fitting does not expose evaluation labels.",
+  "catboost_documentation": "https://catboost.ai/docs/en/references/training-parameters/common#has_time",
+  "outer_validation_accessed_for_selection": false,
+  "training_case_id_sha256": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+  "source_and_protected_file_sha256": {
+    "data/processed/prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "data/processed/events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "data/processed/best_baseline_model_v2.joblib": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+    "data/processed/v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+    "reports/v3_business_context_results.json": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "reports/v3_paired_generalization.json": "17a51be915b88178ebaf8f9f416485f2985424d512f03a7dfbe52256962dcd16",
+    "src/features/build_context_v3.py": "addbc715f810de0d265a024e6c42ec36e35c8e8c86abfb9669f7767249ef256a",
+    "src/models/train_catboost_v2.py": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463",
+    "src/models/train_baseline_v2.py": "58a45a0e3d9af243c8db14e84c56ca6420dbbc604fea477fe054de422057d63c"
+  },
+  "seed": 42,
+  "runtime": {
+    "python": "3.12.16",
+    "catboost": "1.2.10",
+    "pandas": "3.1.1"
+  },
+  "claim_limit": "Original training covers mostly January-March 2018, so strict maturity permits only small January fit sets and March inner evaluations. Historical validation/test reuse remains a limitation."
+}

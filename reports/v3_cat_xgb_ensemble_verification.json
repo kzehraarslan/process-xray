@@ -1,0 +1,33 @@
+{
+  "complete_pytest_suite": {
+    "passed": 178,
+    "warnings": 4,
+    "note": "Existing sklearn small-fixture MLP and legacy V1 pandas warnings."
+  },
+  "new_base_model_fits": 0,
+  "inner_blend_settings_including_endpoints": 10,
+  "inner_fold_metric_sets_independently_reproduced": 30,
+  "frozen_selection_precedes_outer_output": true,
+  "selected_candidate": "raw 100% CatBoost fallback",
+  "non_endpoint_main_validation_blends_evaluated": 0,
+  "selected_candidate_outer_evaluations": 1,
+  "outer_ap_roc_topk_and_resource_metrics_reproduced": true,
+  "outer_top_decile_case_and_positive_overlap_reproduced": true,
+  "original_case_ids_labels_order_and_split_hashes_verified": true,
+  "all_input_hashes_unchanged": true,
+  "42_original_freeze_protected_files_and_existing_benchmark_code_unchanged": true,
+  "existing_models_and_asli_handoff_unchanged": true,
+  "no_held_out_test_rows_in_output": true,
+  "no_existing_tracked_or_staged_diff": true,
+  "results_sha256": "2af77333e6bcabc4399da00b4a34e54020af68293c49fa204b9394f8b4fc7123",
+  "additional_dependency_sha256": {
+    "src/models/optimize_catboost_v3.py": "9a4c281394caf04eff43d19abe0ff646f8f7646094f3cbbdd89515ae2a8a09ea",
+    "reports/v3_architecture_benchmark_results.json": "7d7f737e8438035c6c659caf364f43925193e47d2e2cdc8377e29a6559d4754a"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "plan_sha256": "e9fb735278af7c2fadb54d5210e36cc317cacd13a2897376e397e442a9b98084",
+  "inner_folds": [
+    {
+      "fold": 1,
+      "landmark_start": "2018-03-16T00:00:00+00:00",
+      "landmark_end_exclusive": "2018-03-22T00:00:00+00:00",
+      "fit_cases": 592,
+      "evaluation_cases": 954,
+      "Ks": {
+        "2": {
+          "fit_positives": 20,
+          "evaluation_positives": 57,
+          "metrics": {
+            "cases": 954,
+            "positives": 57,
+            "prevalence": 0.059748427672955975,
+            "unstable": false,
+            "average_precision": 0.07089951856699381,
+            "roc_auc": 0.5739893211289093,
+            "precision_top5": 0.0625,
+            "precision_top10": 0.0625,
+            "recall_top10": 0.10526315789473684,
+            "precision_top10_lift": 1.0460526315789473
+          },
+          "fit_seconds": 0.8766081659996416,
+          "fit_case_hash": "0b4194f79ceba5e09352fb082d84e3ad118344ac3c6e28fb1e805627a636761d",
+          "eval_case_hash": "2f4de8e48ac506ae8add5cd7cdee5c0e5d105fbd8f00b7735ece7bb5af385367"
+        },
+        "3": {
+          "fit_positives": 21,
+          "evaluation_positives": 63,
+          "metrics": {
+            "cases": 954,
+            "positives": 63,
+            "prevalence": 0.0660377358490566,
+            "unstable": false,
+            "average_precision": 0.1700779838023005,
+            "roc_auc": 0.8182441700960219,
+            "precision_top5": 0.125,
+            "precision_top10": 0.17708333333333334,
+            "recall_top10": 0.2698412698412698,
+            "precision_top10_lift": 2.681547619047619
+          },
+          "fit_seconds": 0.6941580829879967,
+          "fit_case_hash": "37fee70cc27d6223a843bce976d1a92aa60c72687dcbc2eea87a1d7eca6f98ea",
+          "eval_case_hash": "2f4de8e48ac506ae8add5cd7cdee5c0e5d105fbd8f00b7735ece7bb5af385367"
+        },
+        "5": {
+          "fit_positives": 21,
+          "evaluation_positives": 65,
+          "metrics": {
+            "cases": 954,
+            "positives": 65,
+            "prevalence": 0.06813417190775681,
+            "unstable": false,
+            "average_precision": 0.2971767832348354,
+            "roc_auc": 0.8730552911655274,
+            "precision_top5": 0.2916666666666667,
+            "precision_top10": 0.3541666666666667,
+            "recall_top10": 0.5230769230769231,
+            "precision_top10_lift": 5.198076923076924
+          },
+          "fit_seconds": 0.6891142499953276,
+          "fit_case_hash": "de78a8fbbfbc2737bfc69cd7f0e18b78764690c0c1a650f3e85f4f2e929beac0",
+          "eval_case_hash": "2f4de8e48ac506ae8add5cd7cdee5c0e5d105fbd8f00b7735ece7bb5af385367"
+        }
+      },
+      "supported_fit": true
+    },
+    {
+      "fold": 2,
+      "landmark_start": "2018-03-22T00:00:00+00:00",
+      "landmark_end_exclusive": "2018-03-28T00:00:00+00:00",
+      "fit_cases": 1249,
+      "evaluation_cases": 715,
+      "Ks": {
+        "2": {
+          "fit_positives": 37,
+          "evaluation_positives": 18,
+          "metrics": {
+            "cases": 715,
+            "positives": 18,
+            "prevalence": 0.025174825174825177,
+            "unstable": true,
+            "average_precision": 0.03263792154267964,
+            "roc_auc": 0.5165391359795951,
+            "precision_top5": 0.027777777777777776,
+            "precision_top10": 0.013888888888888888,
+            "recall_top10": 0.05555555555555555,
+            "precision_top10_lift": 0.5516975308641975
+          },
+          "fit_seconds": 0.8985519999987446,
+          "fit_case_hash": "c3906b5f78fdb0e9a02e8ae912f7fbe8dcf9900e3bc7715956775e4c192f242e",
+          "eval_case_hash": "447e7abd43dda8532f86be0ab06766f65bc8d8048fc3c116a5198ee52dd7d07b"
+        },
+        "3": {
+          "fit_positives": 38,
+          "evaluation_positives": 18,
+          "metrics": {
+            "cases": 715,
+            "positives": 18,
+            "prevalence": 0.025174825174825177,
+            "unstable": true,
+            "average_precision": 0.11477273962323664,
+            "roc_auc": 0.6757532281205165,
+            "precision_top5": 0.08333333333333333,
+            "precision_top10": 0.05555555555555555,
+            "recall_top10": 0.2222222222222222,
+            "precision_top10_lift": 2.20679012345679
+          },
+          "fit_seconds": 0.908257125003729,
+          "fit_case_hash": "1cea3b7ea82e8a60369d817015168a6173451b475adaea59c72bead933a995cb",
+          "eval_case_hash": "447e7abd43dda8532f86be0ab06766f65bc8d8048fc3c116a5198ee52dd7d07b"
+        },
+        "5": {
+          "fit_positives": 38,
+          "evaluation_positives": 18,
+          "metrics": {
+            "cases": 715,
+            "positives": 18,
+            "prevalence": 0.025174825174825177,
+            "unstable": true,
+            "average_precision": 0.03699927321850299,
+            "roc_auc": 0.601187629523354,
+            "precision_top5": 0.027777777777777776,
+            "precision_top10": 0.041666666666666664,
+            "recall_top10": 0.16666666666666666,
+            "precision_top10_lift": 1.6550925925925923
+          },
+          "fit_seconds": 0.9101835000037681,
+          "fit_case_hash": "d2860ddfa5069ddce8d12670131be7cb912b5b32fea0961b19a4b5dc2bf4c58a",
+          "eval_case_hash": "447e7abd43dda8532f86be0ab06766f65bc8d8048fc3c116a5198ee52dd7d07b"
+        }
+      },
+      "supported_fit": true
+    },
+    {
+      "fold": 3,
+      "landmark_start": "2018-03-28T00:00:00+00:00",
+      "landmark_end_exclusive": "2018-04-02T00:00:00+00:00",
+      "fit_cases": 2334,
+      "evaluation_cases": 137,
+      "Ks": {
+        "2": {
+          "fit_positives": 116,
+          "evaluation_positives": 6,
+          "metrics": {
+            "cases": 137,
+            "positives": 6,
+            "prevalence": 0.043795620437956206,
+            "unstable": true,
+            "average_precision": 0.047679877905441814,
+            "roc_auc": 0.4694656488549619,
+            "precision_top5": 0.0,
+            "precision_top10": 0.0,
+            "recall_top10": 0.0,
+            "precision_top10_lift": 0.0
+          },
+          "fit_seconds": 1.2918894159956835,
+          "fit_case_hash": "8d6d999bc5c50e4022f6ed8368c2debffc10095ae951a24f09a4ae9cb20dbc04",
+          "eval_case_hash": "bee71a43bfcdf3d78c3e22986a456d982022cfc6e226ab8d2ec38ebc2196e92c"
+        },
+        "3": {
+          "fit_positives": 117,
+          "evaluation_positives": 6,
+          "metrics": {
+            "cases": 137,
+            "positives": 6,
+            "prevalence": 0.043795620437956206,
+            "unstable": true,
+            "average_precision": 0.15152425830013322,
+            "roc_auc": 0.6361323155216284,
+            "precision_top5": 0.14285714285714285,
+            "precision_top10": 0.14285714285714285,
+            "recall_top10": 0.3333333333333333,
+            "precision_top10_lift": 3.2619047619047614
+          },
+          "fit_seconds": 1.2644875000114553,
+          "fit_case_hash": "d38d8acd8994e381db610990e0b05ed691ccfb25d0e8f103b961562ebcbd1170",
+          "eval_case_hash": "bee71a43bfcdf3d78c3e22986a456d982022cfc6e226ab8d2ec38ebc2196e92c"
+        },
+        "5": {
+          "fit_positives": 118,
+          "evaluation_positives": 6,
+          "metrics": {
+            "cases": 137,
+            "positives": 6,
+            "prevalence": 0.043795620437956206,
+            "unstable": true,
+            "average_precision": 0.09032083161949288,
+            "roc_auc": 0.6793893129770993,
+            "precision_top5": 0.0,
+            "precision_top10": 0.14285714285714285,
+            "recall_top10": 0.3333333333333333,
+            "precision_top10_lift": 3.2619047619047614
+          },
+          "fit_seconds": 1.2752857919986127,
+          "fit_case_hash": "a3e9f9fdfc9b8c907c986a9630393b3946197938556406e7d5229b2e8ab839a4",
+          "eval_case_hash": "bee71a43bfcdf3d78c3e22986a456d982022cfc6e226ab8d2ec38ebc2196e92c"
+        }
+      },
+      "supported_fit": true
+    }
+  ],
+  "no_validation_metrics_used_for_configuration": true,
+  "fits": "All three fixed K values, fixed family/configuration. No candidate/parameter search.",
+  "note": "Labels/counts constructed for fixed comparison; later prefixes change prediction times, target windows and eligibility. Native plus matched-training control required."
+}

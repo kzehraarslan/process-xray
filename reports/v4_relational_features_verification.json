@@ -1,0 +1,33 @@
+{
+  "new_inner_metric_sets_verified": 12,
+  "v3_values_preserved_in_training_and_validation": true,
+  "frozen_partition_hashes_and_original_labels_match": true,
+  "selected_v4_outer_evaluations": 1,
+  "alternate_outer_representations_scored": 0,
+  "new_final_fits": 1,
+  "input_model_and_asli_checksums_unchanged": true,
+  "source_and_model_hashes": {
+    "data/processed/prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "data/processed/events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "data/processed/best_baseline_model_v2.joblib": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+    "data/processed/v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+    "data/processed/v3_catboost_optimization/inner_predictions.parquet": "aab6b6441854336bfa1b30149250390c288b4f28ccad8759a7ee1074c93c380e",
+    "reports/v3_business_context_results.json": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "reports/v3_catboost_optimization_plan.json": "3b340d57c245600488abfe29b87fa85099034a0b793df4330abf1dd9800f5a99",
+    "reports/v3_catboost_optimization_selection.json": "4ce0a95ed0bd8a9b3d00ad8f7d2a281badf1bb9c5c99cbab25b7a6108fe6c609",
+    "src/data/prepare_events.py": "632615ed2fb0bc990797583cdeb4564dc7b5ab9e8f5d4101d5dde12529085d8b",
+    "src/features/build_context_v3.py": "addbc715f810de0d265a024e6c42ec36e35c8e8c86abfb9669f7767249ef256a",
+    "src/features/build_prefixes_v2.py": "07cf5495343d362f8ab89cac76a11827cd0d324dcae449f349eeb26aa4a52921",
+    "src/models/train_catboost_v2.py": "59500d625e16c12e915d258a359b97f8a72dc32e6ef7aa867d36cd1169edd463",
+    "src/models/train_baseline_v2.py": "58a45a0e3d9af243c8db14e84c56ca6420dbbc604fea477fe054de422057d63c",
+    "src/models/optimize_catboost_v3.py": "9a4c281394caf04eff43d19abe0ff646f8f7646094f3cbbdd89515ae2a8a09ea"
+  },
+  "results_sha256": "615a1225de748e9156b7463151b9b37aeb2bce030d54039b8854c43f9f004091",
+  "complete_pytest_suite": {
+    "passed": 183,
+    "warnings": 4,
+    "note": "Existing sklearn small-fixture MLP and legacy V1 pandas warnings."
+  },
+  "prior_benchmark_code_ensemble_code_and_xgboost_model_unchanged": true,
+  "no_existing_tracked_or_staged_diff": true
+}

@@ -1,0 +1,150 @@
+{
+  "catboost_configuration": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "xgboost_selection": {
+    "setting": {
+      "name": "xgb_depth4_sqrt",
+      "family": "xgboost",
+      "config": {
+        "max_depth": 4,
+        "n_estimators": 500,
+        "learning_rate": 0.04,
+        "reg_lambda": 10.0,
+        "min_child_weight": 5.0,
+        "imbalance": "sqrt"
+      }
+    },
+    "fixed_final_epochs": null,
+    "mean_inner_ap": 0.14420992565477636,
+    "mean_inner_precision_top10": 0.13766132354420604
+  },
+  "feature_columns": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice",
+    "ctxV3_resource_1",
+    "ctxV3_amount_1",
+    "ctxV3_resource_2",
+    "ctxV3_amount_2"
+  ],
+  "folds": [
+    {
+      "evaluation_start": "2018-03-16T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-22T00:00:00+00:00",
+      "fit_cases": 3162,
+      "fit_positives": 137,
+      "evaluation_cases": 4144,
+      "evaluation_positives": 214,
+      "fit_case_id_sha256": "4c72538d35ca93fbc07d2a66898b157223452d66e2258797e9f7c4e5551b616f",
+      "evaluation_case_id_sha256": "613c35fc237afc6028d22d95459d798110b1833846fc1f4e1bcc7da8684d6217",
+      "fit_last_prediction": "2018-01-13T01:09:00+00:00",
+      "fit_last_label_available": "2018-03-14T01:09:00+00:00",
+      "evaluation_last_label_available": "2018-05-20T22:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-22T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-03-28T00:00:00+00:00",
+      "fit_cases": 6403,
+      "fit_positives": 267,
+      "evaluation_cases": 3860,
+      "evaluation_positives": 170,
+      "fit_case_id_sha256": "376b0fcf179bb059de0d91b576b3db32c3f3c1b95ede56c2703ffdabd7bd7b2b",
+      "evaluation_case_id_sha256": "32598da1c95faf6e3200fbab10386e4666b560506c8f4b71e4aae2c4e94adcb4",
+      "fit_last_prediction": "2018-01-20T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-21T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-26T21:59:00+00:00"
+    },
+    {
+      "evaluation_start": "2018-03-28T00:00:00+00:00",
+      "evaluation_end_exclusive": "2018-04-02T00:00:00+00:00",
+      "fit_cases": 10367,
+      "fit_positives": 467,
+      "evaluation_cases": 2652,
+      "evaluation_positives": 136,
+      "fit_case_id_sha256": "fb650b48e0152c346ee7d4d443bea63a02b7909365efe59f3470e10f90a14c42",
+      "evaluation_case_id_sha256": "d959e7ea3ee0720f93ea4319272ab05b7cdf9c58951122af5842e0354d92fdd6",
+      "fit_last_prediction": "2018-01-26T22:59:00+00:00",
+      "fit_last_label_available": "2018-03-27T22:59:00+00:00",
+      "evaluation_last_label_available": "2018-05-31T15:27:00+00:00"
+    }
+  ],
+  "cat_weights": [
+    1.0,
+    0.75,
+    0.5,
+    0.25,
+    0.0
+  ],
+  "methods": [
+    "raw",
+    "rank"
+  ],
+  "rank_definition": "For each model separately, (average rank-.5)/n over the COMPLETE fixed evaluation cohort, including tied midranks. Blend these percentiles; no labels, training fit, or subgroup-specific reranking used for normalization.",
+  "rank_limit": "Batch-relative voting; adding/removing cases changes scores. Not a calibrated probability or independent per-case scoring function. Inner normalization uses each entire fold; outer uses all frozen validation cases together.",
+  "selection_rule": "Cat-only is fallback. Other candidates require higher macro mean AP than Cat-only, AP wins in >=2/3 folds, no macro mean P@10 loss versus Cat-only, no AP loss on adequately supported unseen folds. Rank eligible candidates by mean AP, mean P@10, minimum fold AP; exact ties prefer raw then higher Cat weight. No main-validation weight selection.",
+  "supported_unseen_rule": ">=200 cases, >=20 positives and negatives. Known feasible support is one fold only; unsupported folds remain descriptive and are never used as robust evidence.",
+  "supported_unseen_fold_numbers": [
+    1
+  ],
+  "input_sha256": {
+    "data/processed/prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "data/processed/events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "reports/v3_business_context_results.json": "bee84d494a65c4727237982d92f5ac9171156714eb56887d7c93a450d956233d",
+    "reports/v3_catboost_optimization_plan.json": "3b340d57c245600488abfe29b87fa85099034a0b793df4330abf1dd9800f5a99",
+    "reports/v3_catboost_optimization_selection.json": "4ce0a95ed0bd8a9b3d00ad8f7d2a281badf1bb9c5c99cbab25b7a6108fe6c609",
+    "reports/v3_architecture_benchmark_plan.json": "1025b75edf1493ea3a743fd45b4a23e927b52387f9ec3d9d7c05a3f15ad963a2",
+    "reports/v3_architecture_benchmark_selection.json": "84c11177c9070cd31ab8916ce10a7b4f39ae766468134bc449776c7c1ef6578c",
+    "data/processed/v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+    "data/processed/best_baseline_model_v2.joblib": "82c1763cd40e24bbc12f3f3b801dd519db99d2b1c7c4529721d1ffd14c456bcd",
+    "data/processed/v3_catboost_optimization/inner_predictions.parquet": "aab6b6441854336bfa1b30149250390c288b4f28ccad8759a7ee1074c93c380e",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold1.json": "9a03e405be410b1d07a294079c6d0fb6225edcaecd789a208f219d8e2235b688",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold1_predictions.parquet": "c5c948b9b2a6f9f3de5da11075606847725a5d89639fdcda3515262e4c7f9b68",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold2.json": "0dc95ebcaf00bff3f1a1c22f6eed460adcff941bd89fbad45c077a9e03b7048d",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold2_predictions.parquet": "c6f776a026bd85cdbf265f8c3f2732cf38934fc96b0ee8d99a3c55fc3555e693",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold3.json": "74bdd065a168c77fa603c68a036436cc191b1077d469e74e7499914effb75373",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_fold3_predictions.parquet": "ebb71d82c96bf5c54de49c2dd9271318d8954893246c9627f69f5c0dfc480963",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_final.json": "c1c8ba13b4512879b85e11cd36c6431b5fe087268c9899ca25246afbecd09368",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_final.ubj": "df830f8726a71465e3dc740b46249f316c029519750b36a6d62fdc616f43e4bc",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_final_preprocessing.json": "33620a8b4920cab37de3dc7e5902b59d7e0ade9c8fb24a4c21676a10e7a5530f",
+    "data/processed/v3_architecture_benchmark/xgb_depth4_sqrt_validation_predictions.parquet": "4e1dd9062082937fdc0a844037278e0703cd9bed949e34fedfc57b0a63fa1070"
+  },
+  "training_case_id_sha256": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+  "code_sha256": "f4533e237e9515a494c644ad22a91d45db0518ffaf3db31293019b4b6182a7a1",
+  "main_validation_scores_loaded_for_selection": false,
+  "new_base_model_fits": 0,
+  "reuse_reason": "Matching frozen inner scores and complete original-training outer scores already exist; no refit is necessary."
+}
