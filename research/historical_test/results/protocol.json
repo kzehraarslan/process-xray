@@ -1,0 +1,93 @@
+{
+  "purpose": "One locked historical post-shift test; prior V2 test inspection, not independent confirmation",
+  "test_predicate": {
+    "prediction_time_gte": "2018-10-01T00:00:00Z",
+    "label_available_time_lte": "2019-01-17T00:00:00Z"
+  },
+  "expected_n": 33086,
+  "expected_pos": 2817,
+  "k2_config": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "Logloss",
+    "auto_class_weights": "Balanced",
+    "random_seed": 42,
+    "task_type": "CPU",
+    "thread_count": 1,
+    "boosting_type": "Plain",
+    "has_time": true,
+    "use_best_model": false,
+    "allow_writing_files": false,
+    "verbose": false
+  },
+  "features": [
+    "featA_flow_type",
+    "featA_spend_area",
+    "featA_first_activity",
+    "featA_last_activity",
+    "featA_elapsed_seconds",
+    "featA_pred_hour",
+    "featA_pred_dayofweek",
+    "featB_unique_activity_count",
+    "featB_repeat_count",
+    "featB_has_repeat",
+    "featB_mean_step_seconds",
+    "featB_max_step_seconds",
+    "featB_last2_transition",
+    "featB_cnt_change_approval_for_purchase_order",
+    "featB_cnt_create_purchase_order_item",
+    "featB_cnt_create_purchase_requisition_item",
+    "featB_cnt_delete_purchase_order_item",
+    "featB_cnt_receive_order_confirmation",
+    "featB_cnt_record_goods_receipt",
+    "featB_cnt_record_service_entry_sheet",
+    "featB_cnt_srm:_complete",
+    "featB_cnt_srm:_created",
+    "featB_cnt_vendor_creates_invoice",
+    "ctxV3_resource_1",
+    "ctxV3_amount_1",
+    "ctxV3_resource_2",
+    "ctxV3_amount_2"
+  ],
+  "training_ids_sha256": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+  "validation_ids_sha256": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61",
+  "checksums": {
+    "K2_train.parquet": "ca1d5e60021a1272f27726bf648e47870887a88592df2a3c4a3da14b8c6ae8bf",
+    "K2_validation.parquet": "fb7e867ff5f19a23ecf04e54eb3f4c9bbbbc2c7b4900fd1449b385453dd9f8e6",
+    "v3_business_context_results.json": "e45fc8bcda86ce88321481a1aa7a38e13c5eb15ba6c143345f378de7815e28e9",
+    "v3_paired_validation_predictions.parquet": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+    "prefix_features_v2.parquet": "4228a55ccf78e963c68c8e57dc9baf5491baafcb2c44d59adb9fed081df0d41e",
+    "events_clean.parquet": "e5c1c02176a294e4e621157ef85cbfea35bdd0c93a15ac8b4cc8ba4a6d236b82",
+    "prepare_frozen_models.py": "1fd697277c306b5040cfd4b6e020110ac5543a0cef394cd29aef364a80ececc7",
+    "run_locked_test.py": "581478456cf2822a685b83f74686e8ff756ef7235108c1bb5170e24018c76782",
+    "benchmark_fixed_deadline.py": "54d5cf52e00fed1518882fed3c664527fac5b5453e58660dd0b90fb06d785f47",
+    "predict_landmark.py": "eb167e9eef3d020246bd66fa026d5216bea6d5743ced1ad525d8a60474074d83"
+  },
+  "updates_manifest": {
+    "model_family": "CatBoost",
+    "catboost_version": "1.2.10",
+    "score_calibrated": false,
+    "models": {
+      "3": {
+        "file": "native_k3.cbm",
+        "sha256": "8ceff900fcf2950c19810aa92a875f8ee99f4d14908b3eece3ddd182c1b8c47a",
+        "prefix_length": 3
+      },
+      "5": {
+        "file": "native_k5.cbm",
+        "sha256": "c2d795eadbd25b0dd5a0c5d28a331da23251dfc99a98d0a2ba1370d7a7c69c4b",
+        "prefix_length": 5
+      }
+    }
+  },
+  "k2_parity_gate": "all original validation scores match within 1e-12; stop before test otherwise",
+  "endpoint": "Original event-2 deadline, same four-event composite label; no new targets including later anchors",
+  "native_stages": "K2 all original eligible test IDs; K3/K5 only still-target-free at anchor, strictly before original deadline; compare original K2 score on same cases, not na\u00efve across-stage comparison",
+  "metrics": "AP, ROC AUC, P@5%, P/R/hits@10%, lift, F1@0.5 diagnostic only, coverage, delay, remaining days; deterministic case_id tie break; seen/unseen/missing resource-1; random and fixed heuristic and smoothed last activity rule; no tuning, no refit after test access",
+  "test_labels_opened": false,
+  "k2_artifact_sha256": "ead106c040048b1df6ceb8c0a754ed1ba68a1b2e2cafe0a0dc4e655e9d3949cb",
+  "k2_artifact_origin": "Mac reconstruction with every saved validation score matched independently in the test runtime",
+  "k2_verifier_sha256": "29740fbc36757e1d295c5b8e199d9cff06b0e6115ad7b9be5d76fcc931539ab7"
+}

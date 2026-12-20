@@ -1,0 +1,509 @@
+{
+  "status": "completed, no model updated",
+  "test_is_independent": false,
+  "historic_test_previously_inspected": "V2 RF outcomes and drift inspected; V3 configuration frozen before this run",
+  "test_dates": [
+    "2018-10-01 03:12:00+00:00",
+    "2018-11-17 23:27:00+00:00"
+  ],
+  "test_case_id_sha256": "6d8f51f1b56f710ecf61235a80860887e32e4492c6992fd72cb895174dd4696d",
+  "k2_model_sha256": "ead106c040048b1df6ceb8c0a754ed1ba68a1b2e2cafe0a0dc4e655e9d3949cb",
+  "stage_model_hashes": {
+    "3": "8ceff900fcf2950c19810aa92a875f8ee99f4d14908b3eece3ddd182c1b8c47a",
+    "5": "c2d795eadbd25b0dd5a0c5d28a331da23251dfc99a98d0a2ba1370d7a7c69c4b"
+  },
+  "cohorts": {
+    "2": {
+      "test": {
+        "cases": 33086,
+        "positives": 2817,
+        "coverage": 1.0,
+        "positive_coverage": 1.0,
+        "median_delay_days": 0.0,
+        "p90_delay_days": 0.0,
+        "zero_delay_share": 1.0,
+        "median_remaining_days": 60.0,
+        "after_original_last_decision": 0,
+        "exclusions": {
+          "not_reached_by_deadline": {
+            "cases": 0,
+            "positives": 0
+          },
+          "at_deadline": {
+            "cases": 0,
+            "positives": 0
+          },
+          "target_already_observed": {
+            "cases": 0,
+            "positives": 0
+          },
+          "prefix_timestamp_order": {
+            "cases": 0,
+            "positives": 0
+          },
+          "eligible": {
+            "cases": 33086,
+            "positives": 2817
+          }
+        }
+      }
+    },
+    "3": {
+      "test": {
+        "cases": 29049,
+        "positives": 963,
+        "coverage": 0.8779846460738681,
+        "positive_coverage": 0.34185303514376997,
+        "median_delay_days": 2.622916666666667,
+        "p90_delay_days": 18.564166666666676,
+        "zero_delay_share": 0.034183620778684295,
+        "median_remaining_days": 57.37708333333333,
+        "after_original_last_decision": 3899,
+        "exclusions": {
+          "not_reached_by_deadline": {
+            "cases": 2182,
+            "positives": 0
+          },
+          "at_deadline": {
+            "cases": 1,
+            "positives": 0
+          },
+          "target_already_observed": {
+            "cases": 1854,
+            "positives": 1854
+          },
+          "prefix_timestamp_order": {
+            "cases": 0,
+            "positives": 0
+          },
+          "eligible": {
+            "cases": 29049,
+            "positives": 963
+          }
+        }
+      }
+    },
+    "5": {
+      "test": {
+        "cases": 20907,
+        "positives": 449,
+        "coverage": 0.6318986882669407,
+        "positive_coverage": 0.15938942137025205,
+        "median_delay_days": 21.041666666666668,
+        "p90_delay_days": 50.12694444444445,
+        "zero_delay_share": 0.02912899985650739,
+        "median_remaining_days": 38.958333333333336,
+        "after_original_last_decision": 10023,
+        "exclusions": {
+          "not_reached_by_deadline": {
+            "cases": 10107,
+            "positives": 308
+          },
+          "at_deadline": {
+            "cases": 12,
+            "positives": 0
+          },
+          "target_already_observed": {
+            "cases": 2060,
+            "positives": 2060
+          },
+          "prefix_timestamp_order": {
+            "cases": 0,
+            "positives": 0
+          },
+          "eligible": {
+            "cases": 20907,
+            "positives": 449
+          }
+        }
+      }
+    }
+  },
+  "native": {
+    "2": {
+      "n": 33086,
+      "positives": 2817,
+      "prevalence": 0.08514175179834371,
+      "ap": 0.17433973647042758,
+      "roc_auc": 0.6802442582850148,
+      "p_at_5": 0.2253776435045317,
+      "p_at_10": 0.18253248715624057,
+      "r_at_10": 0.21441249556265532,
+      "hits_at_10": 604,
+      "budget": 3309,
+      "lift_at_10": 2.1438657685663385,
+      "f1_at_05": 0.22487898757800198,
+      "unstable": false,
+      "k2_same_cases": {
+        "n": 33086,
+        "positives": 2817,
+        "prevalence": 0.08514175179834371,
+        "ap": 0.17433973647042758,
+        "roc_auc": 0.6802442582850148,
+        "p_at_5": 0.2253776435045317,
+        "p_at_10": 0.18253248715624057,
+        "r_at_10": 0.21441249556265532,
+        "hits_at_10": 604,
+        "budget": 3309,
+        "lift_at_10": 2.1438657685663385,
+        "f1_at_05": 0.22487898757800198,
+        "unstable": false
+      }
+    },
+    "3": {
+      "n": 29049,
+      "positives": 963,
+      "prevalence": 0.033150882990808636,
+      "ap": 0.12403824435400353,
+      "roc_auc": 0.6615448811760408,
+      "p_at_5": 0.13145216792842396,
+      "p_at_10": 0.09018932874354561,
+      "r_at_10": 0.2720664589823468,
+      "hits_at_10": 262,
+      "budget": 2905,
+      "lift_at_10": 2.7205709352764864,
+      "f1_at_05": 0.10385259631490787,
+      "unstable": false,
+      "k2_same_cases": {
+        "n": 29049,
+        "positives": 963,
+        "prevalence": 0.033150882990808636,
+        "ap": 0.07428443892218999,
+        "roc_auc": 0.6030602010188407,
+        "p_at_5": 0.07708189951823813,
+        "p_at_10": 0.0657487091222031,
+        "r_at_10": 0.19833852544132918,
+        "hits_at_10": 191,
+        "budget": 2905,
+        "lift_at_10": 1.9833169795336216,
+        "f1_at_05": 0.08447556615017879,
+        "unstable": false
+      }
+    },
+    "5": {
+      "n": 20907,
+      "positives": 449,
+      "prevalence": 0.021476060649543216,
+      "ap": 0.16107133175510888,
+      "roc_auc": 0.7911211323062667,
+      "p_at_5": 0.13097514340344169,
+      "p_at_10": 0.0899091343854615,
+      "r_at_10": 0.41870824053452116,
+      "hits_at_10": 188,
+      "budget": 2091,
+      "lift_at_10": 4.186481676162235,
+      "f1_at_05": 0.10168424366441052,
+      "unstable": false,
+      "k2_same_cases": {
+        "n": 20907,
+        "positives": 449,
+        "prevalence": 0.021476060649543216,
+        "ap": 0.05147885293410425,
+        "roc_auc": 0.483664723706846,
+        "p_at_5": 0.030592734225621414,
+        "p_at_10": 0.02582496413199426,
+        "r_at_10": 0.12026726057906459,
+        "hits_at_10": 54,
+        "budget": 2091,
+        "lift_at_10": 1.2025000559189398,
+        "f1_at_05": 0.0414708886618999,
+        "unstable": false
+      }
+    }
+  },
+  "common_eval_native_models": {
+    "2": {
+      "n": 20907,
+      "positives": 449,
+      "prevalence": 0.021476060649543216,
+      "ap": 0.05147885293410425,
+      "roc_auc": 0.483664723706846,
+      "p_at_5": 0.030592734225621414,
+      "p_at_10": 0.02582496413199426,
+      "r_at_10": 0.12026726057906459,
+      "hits_at_10": 54,
+      "budget": 2091,
+      "lift_at_10": 1.2025000559189398,
+      "f1_at_05": 0.0414708886618999,
+      "unstable": false
+    },
+    "3": {
+      "n": 20907,
+      "positives": 449,
+      "prevalence": 0.021476060649543216,
+      "ap": 0.1219762221724569,
+      "roc_auc": 0.6329595688575714,
+      "p_at_5": 0.08986615678776291,
+      "p_at_10": 0.058823529411764705,
+      "r_at_10": 0.2739420935412027,
+      "hits_at_10": 123,
+      "budget": 2091,
+      "lift_at_10": 2.739027905148696,
+      "f1_at_05": 0.05756650675970344,
+      "unstable": false
+    },
+    "5": {
+      "n": 20907,
+      "positives": 449,
+      "prevalence": 0.021476060649543216,
+      "ap": 0.16107133175510888,
+      "roc_auc": 0.7911211323062667,
+      "p_at_5": 0.13097514340344169,
+      "p_at_10": 0.0899091343854615,
+      "r_at_10": 0.41870824053452116,
+      "hits_at_10": 188,
+      "budget": 2091,
+      "lift_at_10": 4.186481676162235,
+      "f1_at_05": 0.10168424366441052,
+      "unstable": false
+    }
+  },
+  "rules": {
+    "fixed_control_marker": {
+      "n": 33086,
+      "positives": 2817,
+      "prevalence": 0.08514175179834371,
+      "ap": 0.0853024856042352,
+      "roc_auc": 0.5009490279522136,
+      "p_at_5": 0.08882175226586103,
+      "p_at_10": 0.07555152614082805,
+      "r_at_10": 0.08874689385871494,
+      "hits_at_10": 250,
+      "budget": 3309,
+      "lift_at_10": 0.8873616591748089,
+      "f1_at_05": 0.035097813578826235,
+      "unstable": false
+    },
+    "train_only_activity_rate": {
+      "n": 33086,
+      "positives": 2817,
+      "prevalence": 0.08514175179834371,
+      "ap": 0.11393085208621447,
+      "roc_auc": 0.6118862515618885,
+      "p_at_5": 0.10332326283987915,
+      "p_at_10": 0.09579933514656996,
+      "r_at_10": 0.11253106141285055,
+      "hits_at_10": 317,
+      "budget": 3309,
+      "lift_at_10": 1.1251745838336578,
+      "f1_at_05": 0.013389711064129669,
+      "unstable": false
+    }
+  },
+  "resource1": {
+    "2": {
+      "seen": {
+        "n": 13128,
+        "positives": 972,
+        "prevalence": 0.0740402193784278,
+        "ap": 0.2204239228613449,
+        "roc_auc": 0.7313265595949502,
+        "p_at_5": 0.3074581430745814,
+        "p_at_10": 0.22467631378522468,
+        "r_at_10": 0.30349794238683125,
+        "hits_at_10": 295,
+        "budget": 1313,
+        "lift_at_10": 3.0345171269263678,
+        "f1_at_05": 0.23173341485784163,
+        "unstable": false
+      },
+      "unseen": {
+        "n": 19496,
+        "positives": 1798,
+        "prevalence": 0.09222404595814526,
+        "ap": 0.13398863845532305,
+        "roc_auc": 0.6349004889977701,
+        "p_at_5": 0.16,
+        "p_at_10": 0.15333333333333332,
+        "r_at_10": 0.16629588431590656,
+        "hits_at_10": 299,
+        "budget": 1950,
+        "lift_at_10": 1.6626177233963662,
+        "f1_at_05": 0.21571060418058605,
+        "unstable": false
+      },
+      "missing": {
+        "n": 462,
+        "positives": 47,
+        "prevalence": 0.10173160173160173,
+        "ap": 0.805359437784509,
+        "roc_auc": 0.9291720071776468,
+        "p_at_5": 1.0,
+        "p_at_10": 0.6808510638297872,
+        "r_at_10": 0.6808510638297872,
+        "hits_at_10": 32,
+        "budget": 47,
+        "lift_at_10": 6.6926210955183345,
+        "f1_at_05": 0.625,
+        "unstable": false
+      }
+    },
+    "3": {
+      "seen": {
+        "n": 10963,
+        "positives": 416,
+        "prevalence": 0.03794581775061571,
+        "ap": 0.19659011353956268,
+        "roc_auc": 0.6850526215985588,
+        "p_at_5": 0.19672131147540983,
+        "p_at_10": 0.12853236098450319,
+        "r_at_10": 0.3389423076923077,
+        "hits_at_10": 141,
+        "budget": 1097,
+        "lift_at_10": 3.3872602727718952,
+        "f1_at_05": 0.13024142312579415,
+        "unstable": false
+      },
+      "unseen": {
+        "n": 17658,
+        "positives": 534,
+        "prevalence": 0.030241250424736663,
+        "ap": 0.06673028726409913,
+        "roc_auc": 0.634221785662106,
+        "p_at_5": 0.08607021517553794,
+        "p_at_10": 0.06681766704416761,
+        "r_at_10": 0.2209737827715356,
+        "hits_at_10": 118,
+        "budget": 1766,
+        "lift_at_10": 2.2094875742807334,
+        "f1_at_05": 0.08722958827634333,
+        "unstable": false
+      },
+      "missing": {
+        "n": 428,
+        "positives": 13,
+        "prevalence": 0.030373831775700934,
+        "ap": 0.20430140377685774,
+        "roc_auc": 0.9225208526413345,
+        "p_at_5": 0.2727272727272727,
+        "p_at_10": 0.18604651162790697,
+        "r_at_10": 0.6153846153846154,
+        "hits_at_10": 8,
+        "budget": 43,
+        "lift_at_10": 6.125223613595707,
+        "f1_at_05": 0.26666666666666666,
+        "unstable": true
+      }
+    },
+    "5": {
+      "seen": {
+        "n": 6474,
+        "positives": 173,
+        "prevalence": 0.02672227371022552,
+        "ap": 0.3140247534565907,
+        "roc_auc": 0.8609028936594154,
+        "p_at_5": 0.23765432098765432,
+        "p_at_10": 0.1388888888888889,
+        "r_at_10": 0.5202312138728323,
+        "hits_at_10": 90,
+        "budget": 648,
+        "lift_at_10": 5.197495183044316,
+        "f1_at_05": 0.18629173989455183,
+        "unstable": false
+      },
+      "unseen": {
+        "n": 14069,
+        "positives": 268,
+        "prevalence": 0.01904897291918402,
+        "ap": 0.07109170603257707,
+        "roc_auc": 0.7714440712169894,
+        "p_at_5": 0.09659090909090909,
+        "p_at_10": 0.07249466950959488,
+        "r_at_10": 0.3805970149253731,
+        "hits_at_10": 102,
+        "budget": 1407,
+        "lift_at_10": 3.805699646755561,
+        "f1_at_05": 0.0811335403726708,
+        "unstable": false
+      },
+      "missing": {
+        "n": 364,
+        "positives": 8,
+        "prevalence": 0.02197802197802198,
+        "ap": 0.18633373628141206,
+        "roc_auc": 0.9469803370786517,
+        "p_at_5": 0.15789473684210525,
+        "p_at_10": 0.21621621621621623,
+        "r_at_10": 1.0,
+        "hits_at_10": 8,
+        "budget": 37,
+        "lift_at_10": 9.837837837837837,
+        "f1_at_05": 0.25396825396825395,
+        "unstable": true
+      }
+    }
+  },
+  "document_overlap": {
+    "2": {
+      "training_doc_cases": 16,
+      "validation_doc_cases": 59,
+      "train_unseen_document_metrics": {
+        "n": 33070,
+        "positives": 2815,
+        "prevalence": 0.08512246749319625,
+        "ap": 0.1740392886103583,
+        "roc_auc": 0.6800559248753858,
+        "p_at_5": 0.2249093107617896,
+        "p_at_10": 0.18234048986997278,
+        "r_at_10": 0.21420959147424512,
+        "hits_at_10": 603,
+        "budget": 3307,
+        "lift_at_10": 2.142095914742451,
+        "f1_at_05": 0.22475056887799755,
+        "unstable": false
+      }
+    },
+    "3": {
+      "training_doc_cases": 13,
+      "validation_doc_cases": 36,
+      "train_unseen_document_metrics": {
+        "n": 29036,
+        "positives": 961,
+        "prevalence": 0.033096845295495246,
+        "ap": 0.12379165547948717,
+        "roc_auc": 0.6609338187532836,
+        "p_at_5": 0.13085399449035812,
+        "p_at_10": 0.08953168044077135,
+        "r_at_10": 0.27055150884495316,
+        "hits_at_10": 260,
+        "budget": 2904,
+        "lift_at_10": 2.705142427969029,
+        "f1_at_05": 0.10348681269557443,
+        "unstable": false
+      }
+    },
+    "5": {
+      "training_doc_cases": 10,
+      "validation_doc_cases": 30,
+      "train_unseen_document_metrics": {
+        "n": 20897,
+        "positives": 447,
+        "prevalence": 0.021390630234004882,
+        "ap": 0.16142710786754091,
+        "roc_auc": 0.791303665293754,
+        "p_at_5": 0.13110047846889952,
+        "p_at_10": 0.08947368421052632,
+        "r_at_10": 0.41834451901565994,
+        "hits_at_10": 187,
+        "budget": 2090,
+        "lift_at_10": 4.1828446956316965,
+        "f1_at_05": 0.10144927536231885,
+        "unstable": false
+      }
+    }
+  },
+  "v2_rf_historical": {
+    "ap": 0.1347,
+    "roc_auc": 0.6426,
+    "p_at_10": 0.1562,
+    "source": "previous V2 reported test, rounded; not rerun; identical reported cohort counts/date bounds"
+  },
+  "no_tuning_after_test": true,
+  "random_expected_hits_at_10": 281.73405670071935,
+  "calibration_diagnostic": {
+    "mean_raw_score": 0.4769236855642113,
+    "observed_prevalence": 0.08514175179834371,
+    "raw_brier_if_interpreted_as_probability": 0.2592571222481427,
+    "training_prior_brier": 0.07892046573356357
+  }
+}

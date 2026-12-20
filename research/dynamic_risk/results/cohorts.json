@@ -1,0 +1,206 @@
+{
+  "2": {
+    "train": {
+      "cases": 53408,
+      "positives": 2835,
+      "coverage": 1.0,
+      "positive_coverage": 1.0,
+      "median_delay_days": 0.0,
+      "p90_delay_days": 0.0,
+      "zero_delay_share": 1.0,
+      "median_remaining_days": 60.0,
+      "after_original_last_decision": 0,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "at_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 0,
+          "positives": 0
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 53408,
+          "positives": 2835
+        }
+      }
+    },
+    "validation": {
+      "cases": 42532,
+      "positives": 1786,
+      "coverage": 1.0,
+      "positive_coverage": 1.0,
+      "median_delay_days": 0.0,
+      "p90_delay_days": 0.0,
+      "zero_delay_share": 1.0,
+      "median_remaining_days": 60.0,
+      "after_original_last_decision": 0,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "at_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 0,
+          "positives": 0
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 42532,
+          "positives": 1786
+        }
+      }
+    }
+  },
+  "3": {
+    "train": {
+      "cases": 47068,
+      "positives": 1751,
+      "coverage": 0.8812911923307369,
+      "positive_coverage": 0.617636684303351,
+      "median_delay_days": 1.4388888888888889,
+      "p90_delay_days": 7.138888888888889,
+      "zero_delay_share": 0.04678337724143792,
+      "median_remaining_days": 58.56111111111111,
+      "after_original_last_decision": 1779,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 5256,
+          "positives": 0
+        },
+        "at_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 1084,
+          "positives": 1084
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 47068,
+          "positives": 1751
+        }
+      }
+    },
+    "validation": {
+      "cases": 37730,
+      "positives": 1061,
+      "coverage": 0.8870967741935484,
+      "positive_coverage": 0.5940649496080627,
+      "median_delay_days": 1.4392361111111112,
+      "p90_delay_days": 7.555555555555555,
+      "zero_delay_share": 0.04224754836999735,
+      "median_remaining_days": 58.560763888888886,
+      "after_original_last_decision": 1686,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 4077,
+          "positives": 0
+        },
+        "at_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 725,
+          "positives": 725
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 37730,
+          "positives": 1061
+        }
+      }
+    }
+  },
+  "5": {
+    "train": {
+      "cases": 32013,
+      "positives": 814,
+      "coverage": 0.5994045835829839,
+      "positive_coverage": 0.28712522045855376,
+      "median_delay_days": 20.856944444444444,
+      "p90_delay_days": 53.549166666666665,
+      "zero_delay_share": 0.03667260175553681,
+      "median_remaining_days": 39.143055555555556,
+      "after_original_last_decision": 9943,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 19601,
+          "positives": 227
+        },
+        "at_deadline": {
+          "cases": 0,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 1794,
+          "positives": 1794
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 32013,
+          "positives": 814
+        }
+      }
+    },
+    "validation": {
+      "cases": 22723,
+      "positives": 427,
+      "coverage": 0.5342565597667639,
+      "positive_coverage": 0.23908174692049272,
+      "median_delay_days": 24.18125,
+      "p90_delay_days": 54.56944444444444,
+      "zero_delay_share": 0.03335827135501474,
+      "median_remaining_days": 35.81875,
+      "after_original_last_decision": 10191,
+      "exclusions": {
+        "not_reached_by_deadline": {
+          "cases": 18652,
+          "positives": 204
+        },
+        "at_deadline": {
+          "cases": 2,
+          "positives": 0
+        },
+        "target_already_observed": {
+          "cases": 1155,
+          "positives": 1155
+        },
+        "prefix_timestamp_order": {
+          "cases": 0,
+          "positives": 0
+        },
+        "eligible": {
+          "cases": 22723,
+          "positives": 427
+        }
+      }
+    }
+  }
+}

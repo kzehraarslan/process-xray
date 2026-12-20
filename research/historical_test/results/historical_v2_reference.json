@@ -1,0 +1,16 @@
+{
+  "source": "prior V2 RF report, not rerun; count and prevalence match historical test; old report has no case-ID hash",
+  "model": "random_forest",
+  "train_cases": 53408,
+  "validation_cases": 42532,
+  "test_cases": 33086,
+  "test_results": {
+    "pr_auc": 0.13468558459288754,
+    "roc_auc": 0.6425854759922017,
+    "precision": 0.11146468268196486,
+    "recall": 0.8828541001064962,
+    "f1": 0.19793863663496358,
+    "precision_at_top_10_percent": 0.1562405560592324,
+    "positive_rate": 0.08514175179834371
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model_family": "CatBoost",
+  "catboost_version": "1.2.10",
+  "score_calibrated": false,
+  "models": {
+    "3": {
+      "file": "native_k3.cbm",
+      "sha256": "8ceff900fcf2950c19810aa92a875f8ee99f4d14908b3eece3ddd182c1b8c47a",
+      "prefix_length": 3
+    },
+    "5": {
+      "file": "native_k5.cbm",
+      "sha256": "c2d795eadbd25b0dd5a0c5d28a331da23251dfc99a98d0a2ba1370d7a7c69c4b",
+      "prefix_length": 5
+    }
+  }
+}

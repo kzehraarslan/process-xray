@@ -1,0 +1,155 @@
+{
+  "goal": "AS1/H1 + AS3/H2; V3 reproduction/SHAP + raw score calibration diagnostic",
+  "feature_sets": {
+    "A": [
+      "featA_flow_type",
+      "featA_spend_area",
+      "featA_first_activity",
+      "featA_last_activity",
+      "featA_elapsed_seconds",
+      "featA_pred_hour",
+      "featA_pred_dayofweek"
+    ],
+    "A_plus_B": [
+      "featA_flow_type",
+      "featA_spend_area",
+      "featA_first_activity",
+      "featA_last_activity",
+      "featA_elapsed_seconds",
+      "featA_pred_hour",
+      "featA_pred_dayofweek",
+      "featB_unique_activity_count",
+      "featB_repeat_count",
+      "featB_has_repeat",
+      "featB_mean_step_seconds",
+      "featB_max_step_seconds",
+      "featB_last2_transition",
+      "featB_cnt_change_approval_for_purchase_order",
+      "featB_cnt_create_purchase_order_item",
+      "featB_cnt_create_purchase_requisition_item",
+      "featB_cnt_delete_purchase_order_item",
+      "featB_cnt_receive_order_confirmation",
+      "featB_cnt_record_goods_receipt",
+      "featB_cnt_record_service_entry_sheet",
+      "featB_cnt_srm:_complete",
+      "featB_cnt_srm:_created",
+      "featB_cnt_vendor_creates_invoice"
+    ],
+    "A_strict_current": [
+      "featA_flow_type",
+      "featA_spend_area",
+      "featA_last_activity",
+      "featA_elapsed_seconds",
+      "featA_pred_hour",
+      "featA_pred_dayofweek"
+    ],
+    "V3": [
+      "featA_flow_type",
+      "featA_spend_area",
+      "featA_first_activity",
+      "featA_last_activity",
+      "featA_elapsed_seconds",
+      "featA_pred_hour",
+      "featA_pred_dayofweek",
+      "featB_unique_activity_count",
+      "featB_repeat_count",
+      "featB_has_repeat",
+      "featB_mean_step_seconds",
+      "featB_max_step_seconds",
+      "featB_last2_transition",
+      "featB_cnt_change_approval_for_purchase_order",
+      "featB_cnt_create_purchase_order_item",
+      "featB_cnt_create_purchase_requisition_item",
+      "featB_cnt_delete_purchase_order_item",
+      "featB_cnt_receive_order_confirmation",
+      "featB_cnt_record_goods_receipt",
+      "featB_cnt_record_service_entry_sheet",
+      "featB_cnt_srm:_complete",
+      "featB_cnt_srm:_created",
+      "featB_cnt_vendor_creates_invoice",
+      "ctxVP_resource_first",
+      "ctxVP_amount_first",
+      "ctxVP_resource_current",
+      "ctxVP_amount_current"
+    ]
+  },
+  "combinations": [
+    [
+      "logistic_regression",
+      "A"
+    ],
+    [
+      "logistic_regression",
+      "A_plus_B"
+    ],
+    [
+      "random_forest",
+      "A"
+    ],
+    [
+      "random_forest",
+      "A_plus_B"
+    ],
+    [
+      "catboost",
+      "A"
+    ],
+    [
+      "catboost",
+      "A_plus_B"
+    ],
+    [
+      "catboost",
+      "A_strict_current"
+    ],
+    [
+      "catboost",
+      "V3"
+    ]
+  ],
+  "params": {
+    "lr": {
+      "max_iter": 2000,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "rf": {
+      "n_estimators": 150,
+      "max_depth": 18,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "random_state": 42,
+      "n_jobs": 4
+    },
+    "cb": {
+      "iterations": 300,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "auto_class_weights": "Balanced",
+      "random_seed": 42,
+      "has_time": true,
+      "thread_count": 4,
+      "verbose": false,
+      "allow_writing_files": false,
+      "task_type": "CPU"
+    }
+  },
+  "train_hash": "4d8097aae0ca66862b9f6d6d5b4dc69592f051e2c35de53dd83cb3c9d5cd4631",
+  "validation_hash": "5a615b6c0dcbd8d956560abdbc7c8547eebd5417d033c338f32e29e5f5e30e61",
+  "train_file_sha": "ca1d5e60021a1272f27726bf648e47870887a88592df2a3c4a3da14b8c6ae8bf",
+  "validation_file_sha": "fb7e867ff5f19a23ecf04e54eb3f4c9bbbbc2c7b4900fd1449b385453dd9f8e6",
+  "fixed_rule": [
+    "Vendor creates debit memo",
+    "Change Approval for Purchase Order",
+    "Change Delivery Indicator",
+    "Delete Purchase Order Item",
+    "Block Purchase Order Item",
+    "Set Payment Block"
+  ],
+  "empirical_rule": "Training-only last-activity empirical rate, smoothing alpha=20 toward overall training prevalence; unseen -> train prior",
+  "ranking": "Score descending, case_id ascending; ceil 5% and 10%; report boundary ties and expected hits under random tie-break",
+  "no_tuning": true,
+  "test_access": false,
+  "known_limitation": "Historically reused validation, hypothesis checks exploratory; inherited trace attributes not independently as-of audited"
+}

@@ -1,0 +1,23 @@
+{
+  "artifacts": "Uploaded Mac model, reconstructed with exact original validation scores; no refitting here",
+  "uploaded_model_sha256": "ead106c040048b1df6ceb8c0a754ed1ba68a1b2e2cafe0a0dc4e655e9d3949cb",
+  "validated_cases": 42532,
+  "max_abs_score_difference": 1.1102230246251565e-16,
+  "metrics": {
+    "n": 42532,
+    "positives": 1786,
+    "prevalence": 0.041991911972162135,
+    "ap": 0.24953325425058392,
+    "roc_auc": 0.7604048919345143,
+    "p_at_5": 0.2566995768688293,
+    "p_at_10": 0.17465914433474378,
+    "r_at_10": 0.416013437849944,
+    "hits_at_10": 743,
+    "budget": 4254,
+    "lift_at_10": 4.159352030708467,
+    "f1_at_05": 0.19993357688475588,
+    "unstable": false
+  },
+  "passed": true,
+  "runtime": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

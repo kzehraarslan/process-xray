@@ -1,0 +1,117 @@
+{
+  "score_parity_verified": true,
+  "artifact_sha256": "ead106c040048b1df6ceb8c0a754ed1ba68a1b2e2cafe0a0dc4e655e9d3949cb",
+  "sample": "2000 random validation cases seed 42",
+  "scale": "raw log-odds; predictive association, not causation",
+  "max_additivity_error": 5.329070518200751e-15,
+  "mean_abs_shap": [
+    {
+      "feature": "ctxV3_resource_1",
+      "value": 0.39496141039500515
+    },
+    {
+      "feature": "ctxV3_amount_2",
+      "value": 0.24439306480521975
+    },
+    {
+      "feature": "featB_last2_transition",
+      "value": 0.24396127357463604
+    },
+    {
+      "feature": "ctxV3_amount_1",
+      "value": 0.18226895763878861
+    },
+    {
+      "feature": "ctxV3_resource_2",
+      "value": 0.13542710521901324
+    },
+    {
+      "feature": "featA_spend_area",
+      "value": 0.12725475953767088
+    },
+    {
+      "feature": "featA_last_activity",
+      "value": 0.12055581166064601
+    },
+    {
+      "feature": "featB_cnt_delete_purchase_order_item",
+      "value": 0.06458952457789276
+    },
+    {
+      "feature": "featA_elapsed_seconds",
+      "value": 0.06444506915291573
+    },
+    {
+      "feature": "featA_pred_dayofweek",
+      "value": 0.06369789923317368
+    },
+    {
+      "feature": "featB_mean_step_seconds",
+      "value": 0.06233009608258467
+    },
+    {
+      "feature": "featB_max_step_seconds",
+      "value": 0.05422819565680231
+    },
+    {
+      "feature": "featA_pred_hour",
+      "value": 0.05328409996168004
+    },
+    {
+      "feature": "featA_flow_type",
+      "value": 0.04150398027129428
+    },
+    {
+      "feature": "featA_first_activity",
+      "value": 0.024326120830883726
+    },
+    {
+      "feature": "featB_cnt_vendor_creates_invoice",
+      "value": 0.009515241049998365
+    },
+    {
+      "feature": "featB_cnt_record_goods_receipt",
+      "value": 0.008249089502379613
+    },
+    {
+      "feature": "featB_cnt_receive_order_confirmation",
+      "value": 0.003942433447277564
+    },
+    {
+      "feature": "featB_cnt_create_purchase_order_item",
+      "value": 0.001550074170111104
+    },
+    {
+      "feature": "featB_cnt_srm:_complete",
+      "value": 0.001466268467297585
+    },
+    {
+      "feature": "featB_cnt_srm:_created",
+      "value": 0.0011702160351023609
+    },
+    {
+      "feature": "featB_cnt_change_approval_for_purchase_order",
+      "value": 0.0007437158649254981
+    },
+    {
+      "feature": "featB_cnt_create_purchase_requisition_item",
+      "value": 0.00038421396015922784
+    },
+    {
+      "feature": "featB_repeat_count",
+      "value": 0.00026555070590030677
+    },
+    {
+      "feature": "featB_cnt_record_service_entry_sheet",
+      "value": 0.0002162177020807711
+    },
+    {
+      "feature": "featB_has_repeat",
+      "value": 0.00012604960945211273
+    },
+    {
+      "feature": "featB_unique_activity_count",
+      "value": 9.269493980324563e-05
+    }
+  ]
+}

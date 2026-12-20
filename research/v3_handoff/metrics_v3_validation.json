@@ -1,0 +1,79 @@
+{
+  "dataset": "BPI Challenge 2019",
+  "partition": "validation (historically reused; not independent test)",
+  "prediction_horizon_days": 60,
+  "prediction_prefix_events": 2,
+  "validation_cases": 42532,
+  "validation_positives": 1786,
+  "validation_positive_rate": 0.041991911972162135,
+  "prediction_time_min_utc": "2018-06-01T06:26:00+00:00",
+  "prediction_time_max_utc": "2018-08-01T21:59:00+00:00",
+  "target_events": [
+    "Change Price",
+    "Change Quantity",
+    "Cancel Goods Receipt",
+    "Cancel Invoice Receipt"
+  ],
+  "model_version_display_id": "v3_catboost",
+  "model_status": "experimental; no V3 held-out test measured in source",
+  "score_calibrated": false,
+  "ranking_rule": "descending score, ascending case_id; ceil(N*budget)",
+  "metrics": {
+    "v2_catboost": {
+      "average_precision": 0.1580883162352523,
+      "roc_auc": 0.705785518336111,
+      "top_5_percent": {
+        "review_count": 2127,
+        "true_positives": 469,
+        "false_positives": 1658,
+        "missed_positives": 1317,
+        "precision": 0.22049835448989186,
+        "recall": 0.2625979843225084,
+        "lift_vs_random": 5.250972011849989
+      },
+      "top_10_percent": {
+        "review_count": 4254,
+        "true_positives": 636,
+        "false_positives": 3618,
+        "missed_positives": 1150,
+        "precision": 0.14950634696755993,
+        "recall": 0.3561030235162374,
+        "lift_vs_random": 3.560360553876965
+      },
+      "at_score_threshold_0_5": {
+        "precision": 0.09639316599873445,
+        "recall": 0.5117581187010078,
+        "f1": 0.1622293219737309,
+        "alert_count": 9482
+      }
+    },
+    "v3_catboost": {
+      "average_precision": 0.24953325425058392,
+      "roc_auc": 0.7604048919345143,
+      "top_5_percent": {
+        "review_count": 2127,
+        "true_positives": 546,
+        "false_positives": 1581,
+        "missed_positives": 1240,
+        "precision": 0.2566995768688293,
+        "recall": 0.3057110862262038,
+        "lift_vs_random": 6.113071894392525
+      },
+      "top_10_percent": {
+        "review_count": 4254,
+        "true_positives": 743,
+        "false_positives": 3511,
+        "missed_positives": 1043,
+        "precision": 0.17465914433474378,
+        "recall": 0.416013437849944,
+        "lift_vs_random": 4.159352030708467
+      },
+      "at_score_threshold_0_5": {
+        "precision": 0.1246032841175659,
+        "recall": 0.5055991041433371,
+        "f1": 0.19993357688475588,
+        "alert_count": 7247
+      }
+    }
+  }
+}

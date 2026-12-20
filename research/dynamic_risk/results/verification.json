@@ -1,0 +1,40 @@
+{
+  "fixed_deadline_tests_passed": 3,
+  "inference_tests_passed": 6,
+  "artifact_replay": {
+    "stages": {
+      "2": {
+        "rows": 42532,
+        "metrics_reproduced": true,
+        "online_examples_verified": 0
+      },
+      "3": {
+        "rows": 37730,
+        "metrics_reproduced": true,
+        "online_examples_verified": 120
+      },
+      "5": {
+        "rows": 22723,
+        "metrics_reproduced": true,
+        "online_examples_verified": 120
+      }
+    },
+    "total_rows": 102985,
+    "sha256": "e67154298d126a9ac1048836e69913e311c56c3bf1bbedb2b23d04ba737a171b",
+    "columns": [
+      "case_id",
+      "prediction_time",
+      "prediction_time_k2",
+      "forecast_deadline",
+      "prefix_length",
+      "risk_score",
+      "model_version",
+      "score_calibrated"
+    ],
+    "labels_excluded": true,
+    "scores_uncalibrated": true
+  },
+  "byte_identical_regenerated_csv": true,
+  "held_out_test_labels_used": false,
+  "original_project_modified": false
+}

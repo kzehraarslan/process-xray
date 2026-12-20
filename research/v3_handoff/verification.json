@@ -1,0 +1,19 @@
+{
+  "source_file": "v3_paired_validation_predictions.parquet",
+  "source_sha256": "48b131ce45b2bcbe5f608c6a33335728732b309ea90b9533b63b7332082dad36",
+  "source_rows": 42532,
+  "prediction_rows": 42532,
+  "prefix_context_rows": 42532,
+  "unique_case_ids": 42532,
+  "matched_case_ids_and_prediction_times": 42532,
+  "exact_score_parity": true,
+  "case_level_labels_exported": false,
+  "full_event_history_exported": false,
+  "model_artifact_included": false,
+  "files": {
+    "metrics_v3_validation.json": "f695a1a1caee4a93542f91c1bb08f8f299ab624bf276ff389dc88f5fef55ec92",
+    "predictions_v3_validation.csv": "7fd7a1dba811a0b655b9db0585b1b59065011381fa40935a142793cb36675b68",
+    "prefix_context_v3_validation.csv": "be41910a833fefdbec90b2a5ec1e324511ae4c17314f1f6c281bbb4c52d12477",
+    "README.md": "4312a4b992e5c4943834d2797951d695af19e7cd0fde9ac6e5c93ff7452a7990"
+  }
+}
